@@ -110,7 +110,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 22
       },
       "type": "Feature"
@@ -165,7 +165,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 7
       },
       "type": "Feature"
@@ -360,7 +360,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 42
       },
       "type": "Feature"
@@ -659,7 +659,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 68
       },
       "type": "Feature"
@@ -802,7 +802,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 29
       },
       "type": "Feature"
@@ -816,7 +816,7 @@
         "reason": "isolated_component",
         "src_id": "Carteret",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -931,7 +931,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 22
       },
       "type": "Feature"
@@ -1094,7 +1094,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 34
       },
       "type": "Feature"
@@ -1321,7 +1321,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 50
       },
       "type": "Feature"
@@ -1464,7 +1464,7 @@
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 29
       },
       "type": "Feature"
@@ -1567,7 +1567,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 19
       },
       "type": "Feature"
@@ -1734,7 +1734,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 35
       },
       "type": "Feature"
@@ -1829,7 +1829,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 17
       },
       "type": "Feature"
@@ -2068,7 +2068,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 53
       },
       "type": "Feature"
@@ -2082,7 +2082,7 @@
         "reason": "isolated_component",
         "src_id": "Chausey",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -2289,7 +2289,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 45
       },
       "type": "Feature"
@@ -2424,7 +2424,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 27
       },
       "type": "Feature"
@@ -2623,7 +2623,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 43
       },
       "type": "Feature"
@@ -2862,7 +2862,7 @@
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 53
       },
       "type": "Feature"
@@ -3045,7 +3045,7 @@
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 39
       },
       "type": "Feature"
@@ -3340,7 +3340,7 @@
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 67
       },
       "type": "Feature"
@@ -3455,7 +3455,7 @@
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 22
       },
       "type": "Feature"
@@ -3469,7 +3469,7 @@
         "reason": "isolated_component",
         "src_id": "Dielette",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -3568,7 +3568,7 @@
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 18
       },
       "type": "Feature"
@@ -3719,7 +3719,7 @@
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 31
       },
       "type": "Feature"
@@ -3934,7 +3934,7 @@
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 47
       },
       "type": "Feature"
@@ -4049,7 +4049,7 @@
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 22
       },
       "type": "Feature"
@@ -4232,7 +4232,7 @@
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 39
       },
       "type": "Feature"
@@ -4491,7 +4491,7 @@
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 58
       },
       "type": "Feature"
@@ -4505,7 +4505,7 @@
         "reason": "isolated_component",
         "src_id": "Elizabeth Marina",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -4736,7 +4736,7 @@
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 51
       },
       "type": "Feature"
@@ -4799,7 +4799,7 @@
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 9
       },
       "type": "Feature"
@@ -4882,7 +4882,7 @@
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 14
       },
       "type": "Feature"
@@ -5141,7 +5141,7 @@
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 58
       },
       "type": "Feature"
@@ -5396,7 +5396,7 @@
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 57
       },
       "type": "Feature"
@@ -5410,7 +5410,7 @@
         "reason": "isolated_component",
         "src_id": "Granville",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -5765,7 +5765,7 @@
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 82
       },
       "type": "Feature"
@@ -5916,7 +5916,7 @@
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 31
       },
       "type": "Feature"
@@ -6131,7 +6131,7 @@
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 47
       },
       "type": "Feature"
@@ -6386,7 +6386,7 @@
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 57
       },
       "type": "Feature"
@@ -6400,7 +6400,7 @@
         "reason": "isolated_component",
         "src_id": "Guernsey",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -6555,7 +6555,7 @@
         "reason": "validated_route",
         "src_id": "Guernsey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 32
       },
       "type": "Feature"
@@ -6826,7 +6826,7 @@
         "reason": "validated_route",
         "src_id": "Guernsey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 61
       },
       "type": "Feature"
@@ -7045,7 +7045,7 @@
         "reason": "validated_route",
         "src_id": "Guernsey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 48
       },
       "type": "Feature"
@@ -7076,7 +7076,7 @@
         "reason": "validated_route",
         "src_id": "Guernsey",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 1
       },
       "type": "Feature"
@@ -7090,7 +7090,7 @@
         "reason": "isolated_component",
         "src_id": "Saint-Malo",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -7104,7 +7104,7 @@
         "reason": "isolated_component",
         "src_id": "Saint-Malo",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -7118,7 +7118,7 @@
         "reason": "isolated_component",
         "src_id": "Saint-Malo",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -7132,7 +7132,7 @@
         "reason": "isolated_component",
         "src_id": "Saint-Malo",
         "state": "unsupported_no_path",
-        "validation_authority": null,
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": null
       },
       "type": "Feature"
@@ -7375,7 +7375,7 @@
         "reason": "validated_route",
         "src_id": "Sark",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 54
       },
       "type": "Feature"
@@ -7566,7 +7566,7 @@
         "reason": "validated_route",
         "src_id": "Sark",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 41
       },
       "type": "Feature"
@@ -7721,7 +7721,7 @@
         "reason": "validated_route",
         "src_id": "Sark",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 32
       },
       "type": "Feature"
@@ -7816,7 +7816,7 @@
         "reason": "validated_route",
         "src_id": "St Aubin",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 17
       },
       "type": "Feature"
@@ -8087,7 +8087,7 @@
         "reason": "validated_route",
         "src_id": "St Aubin",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 61
       },
       "type": "Feature"
@@ -8306,7 +8306,7 @@
         "reason": "validated_route",
         "src_id": "St Brelade",
         "state": "supported",
-        "validation_authority": "GSHHG independent exact (RouteValidator STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
         "waypoint_count": 48
       },
       "type": "Feature"

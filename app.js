@@ -19,7 +19,7 @@ const CONFIG = Object.freeze({
     attribution: 'Basemap: OpenFreeMap · Map data © OpenStreetMap contributors',
   },
   // #259 sanitized public bundle fixture files (read-only inputs). Paths are
-  // relative to the repo root — serve with `python3 -m http.server` from the
+  // relative to this viewer directory — serve the repository root with
   // repository root and open the published index.html from this tree
   bundle: {
     routes: './data/routes.geojson',

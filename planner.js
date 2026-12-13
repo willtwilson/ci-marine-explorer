@@ -3,7 +3,7 @@
 //
 // This planner is a PLANNING AID only. Route geometry/waypoints/distance/ETA
 // come ONLY from the canonical #288 spine via the sanitized public bundle
-// (the published ./data bundle: routes + destinations + hazards + metadata), read directly — it NEVER re-routes
+// (src/boating/public_bundle/fixture/), read directly — it NEVER re-routes
 // and NEVER modifies geometry in the browser. The direction of a canonical
 // path may be reflected (reversed) deterministically, exactly like Hermes'
 // route_catalogue_runtime._reflect. Unsupported pairs render an explicit
@@ -27,7 +27,7 @@ const PLANNER_CONFIG = Object.freeze({
     attribution: 'Basemap: OpenFreeMap · Map data © OpenStreetMap contributors',
   },
   // Read-only inputs from the #288/#259 canonical spine. Paths are relative to
-  // the repository root (serve with `python3 -m http.server` from the root).
+  // this viewer directory (serve the repository root with `python3 -m http.server`).
   bundle: {
     routes: './data/routes.geojson',
     destinations: './data/destinations.json',

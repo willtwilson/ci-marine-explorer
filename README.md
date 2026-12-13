@@ -82,10 +82,16 @@ Live site: https://willtwilson.github.io/ci-marine-explorer/
 
 * Baseline map: **OpenFreeMap** (openfreemap.org) using **OpenStreetMap**
   data, © OpenStreetMap contributors (ODbL).
-* Route/destination/hazard data: the **#259 sanitized public bundle** of the
-  Channel Islands accepted marine route catalogue (#288) — compiled from
-  clearly-public sources (Wikipedia / OpenStreetMap / Ramsar RIS) and
-  geometrically validated. Public data only.
+* Route and destination data: the **#259 sanitized public bundle** of the
+  Channel Islands accepted marine route catalogue (#288) — our own computed
+  planning geometry, geometrically validated. No third-party chart, ENC or
+  proprietary survey data is included.
+* Conditions: **Open-Meteo** (open-meteo.com), data CC BY 4.0, underlying
+  models by Météo-France, ECMWF and NOAA. Tide is deliberately unavailable:
+  no free/re-distributable prediction source is approved.
+* Hazard overlay: **withheld pending licence review.** The candidate
+  sources (Wikipedia CC BY-SA / Ramsar RIS) impose share-alike terms that
+  would attach to the published bundle. Consult official charts for hazards.
 
 ## Planning aid — NOT an official chart
 

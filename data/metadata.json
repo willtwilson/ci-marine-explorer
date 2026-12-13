@@ -6,7 +6,7 @@
   "compiler_version": "3.3.0",
   "counts": {
     "destinations": 11,
-    "hazards": 5,
+    "hazards": 0,
     "routes": 55
   },
   "files": [
@@ -16,17 +16,17 @@
     },
     {
       "name": "hazards.geojson",
-      "sha256": "5c3d0e4032730cfc5ae66dc1dbf4c44349a3da1810a4c4f8b8772c1dc1170351"
+      "sha256": "a55b431e78049bb7fdc7330ffdf2c9f8e87712545ebba199445408d48694225a"
     },
     {
       "name": "routes.geojson",
-      "sha256": "3a64d25e65e2594ef828e0d27145eb0034f3c62a6642f66d5819126b49138fb6"
+      "sha256": "ab322b01ce428e23fb70366aa848ba820e2694bb9aa1f7f4af364fe5b78e87d2"
     }
   ],
   "freshness": "catalogue artifact as of its canonical build; see catalogue_build_id",
   "generator": "public_bundle.exporter",
   "generator_version": "1.0.0",
-  "hazard_note": "public reef/rock complexes from open sources (Wikipedia/OSM/Ramsar)",
+  "hazard_note": "no third-party hazard overlay published (source licence review pending); consult official charts",
   "schema_version": "1.0",
-  "source": "Compiled from the accepted Channel Islands route catalogue (#288) via route_catalogue_runtime; hazard overlay from clearly-public sources (Wikipedia / OpenStreetMap / Ramsar RIS). Public data only."
+  "source": "Compiled from the accepted Channel Islands route catalogue (#288) via route_catalogue_runtime. No third-party chart, ENC or proprietary survey data is included. The hazard overlay is withheld pending licence review; consult official charts."
 }
