@@ -48,18 +48,27 @@ const KM_PER_NM = 1.852;
 // ---------------------------------------------------------------------------
 function $(id) { return document.getElementById(id); }
 
+// Accept EITHER an element or an id string. Every caller of clearRows/addRow
+// passes an element; taking only ids silently no-oped every row in the UI
+// (metrics and conditions rendered blank). Coerce instead of changing 20 call
+// sites and risking the next one repeating the mistake.
+function asEl(target) {
+  if (!target) return null;
+  return typeof target === 'string' ? $(target) : target;
+}
+
 function setText(id, value) {
-  const el = $(id);
+  const el = asEl(id);
   if (el) el.textContent = value;
 }
 
 function clearRows(id) {
-  const el = $(id);
+  const el = asEl(id);
   if (el) el.textContent = '';
 }
 
 function addRow(id, label, value) {
-  const el = $(id);
+  const el = asEl(id);
   if (!el) return;
   const div = document.createElement('div');
   div.className = 'planner-row';
