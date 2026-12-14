@@ -496,6 +496,54 @@ function renderGuideDestination(bundle, origin, destination, ext) {
     `distance only — not a passage plan. Guide: ${ext.url}`);
 }
 
+// St Helier tides + marina gate windows, from the private Ports of Jersey
+// table. Personal use only (predictions are UKHO-licensed upstream), so this
+// section simply does not exist on the public deployment.
+function renderTides(tides) {
+  const section = $('tide-section');
+  const values = $('tide-values');
+  if (!section || !values) return;
+  if (!tides || !Array.isArray(tides.days) || !tides.days.length) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+  values.textContent = '';
+
+  const today = new Date().toLocaleDateString('en-CA',
+    { timeZone: 'Europe/Jersey' });
+  const upcoming = tides.days.filter((d) => d.date >= today).slice(0, 3);
+
+  for (const day of upcoming) {
+    const label = day.date === today ? 'Today' : day.date;
+    const highs = day.events.filter((e) => e.type === 'high');
+    const lows = day.events.filter((e) => e.type === 'low');
+    if (highs.length) {
+      addRow(values, `${label} — HW`,
+        highs.map((e) => `${e.time} · ${e.height_m.toFixed(1)} m`).join('  ·  '));
+    }
+    if (lows.length) {
+      addRow(values, `${label} — LW`,
+        lows.map((e) => `${e.time} · ${e.height_m.toFixed(1)} m`).join('  ·  '));
+    }
+    if (day.gates) {
+      const windows = [day.gates.morning, day.gates.afternoon]
+        .filter((g) => g && g.open && g.closed)
+        .map((g) => `${g.open} → ${g.closed} (HW ${g.high || '—'})`);
+      if (windows.length) addRow(values, `${label} — gate`, windows.join('  ·  '));
+    }
+  }
+
+  setText('tide-source',
+    `Source: Ports of Jersey (ports.je) · St Helier · ${tides.month} · ` +
+    `retrieved ${new Date(tides.retrieved_at).toLocaleString('en-GB', {
+      timeZone: 'Europe/Jersey' })}`);
+  setText('tide-note',
+    'Predicted heights; weather can shift the actual height by more than ' +
+    '0.5 m, and gates may close earlier or open later on neaps. Personal use ' +
+    'only — not for redistribution.');
+}
+
 function renderRoute(mapInstance, bundle, origin, destination) {
   const metricsEl = $('planner-metrics');
   const diagEl = $('planner-diagnostic');
@@ -778,15 +826,26 @@ async function loadPlannerBundle() {
   } catch (_e) {
     externalDestinations = null;
   }
-  return { bundle: validateBundle(bundle), conditions, externalDestinations };
+  // Optional private tide table (Ports of Jersey, personal use). Absent from
+  // the public bundle by licence: a 404 there simply hides the section.
+  let tides = null;
+  try {
+    const tideRes = await fetch('./data/tides-local.json', { cache: 'no-store' });
+    if (tideRes.ok) tides = await tideRes.json();
+  } catch (_e) {
+    tides = null;
+  }
+  return { bundle: validateBundle(bundle), conditions, externalDestinations, tides };
 }
 
 async function start() {
   const errorBox = $('planner-error');
   try {
-    const { bundle, conditions, externalDestinations } = await loadPlannerBundle();
+    const { bundle, conditions, externalDestinations, tides } =
+      await loadPlannerBundle();
     updateHeader(bundle);
     renderConditions(conditions);
+    renderTides(tides);
     const plMap = addPlannerMap();
     plMap.on('load', () => {
       bindPlanner(plMap, bundle, externalDestinations);
