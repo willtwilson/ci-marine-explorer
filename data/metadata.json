@@ -20,7 +20,7 @@
     },
     {
       "name": "routes.geojson",
-      "sha256": "22501c5bb994406ea49c84bab65fa295dd8ce05d6527978b7861d22f523d9da5"
+      "sha256": "0b0ddb80334fbcd17ab7bc0442605197f7dd087d240d552219eabb6d0c255cce"
     }
   ],
   "freshness": "catalogue artifact as of its canonical build; see catalogue_build_id",

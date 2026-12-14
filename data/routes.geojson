@@ -86,8 +86,16 @@
             49.368991
           ],
           [
-            -2.029885,
-            49.158028
+            -1.824342,
+            49.247859
+          ],
+          [
+            -2.043588,
+            49.153537
+          ],
+          [
+            -2.070994,
+            49.153537
           ],
           [
             -2.077845,
@@ -117,15 +125,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 40.378,
-        "distance_nm": 21.803,
+        "distance_km": 42.673,
+        "distance_nm": 23.041,
         "dst_id": "Elizabeth Marina",
         "pair_id": "Carteret->Elizabeth Marina",
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 6
+        "waypoint_count": 8
       },
       "type": "Feature"
     },
@@ -229,6 +237,22 @@
             49.360148
           ],
           [
+            -1.810639,
+            49.36464
+          ],
+          [
+            -1.817491,
+            49.369131
+          ],
+          [
+            -1.844896,
+            49.387097
+          ],
+          [
+            -1.906559,
+            49.409555
+          ],
+          [
             -2.339447,
             49.4333
           ]
@@ -236,15 +260,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 41.984,
-        "distance_nm": 22.67,
+        "distance_km": 43.03,
+        "distance_nm": 23.234,
         "dst_id": "Sark",
         "pair_id": "Carteret->Sark",
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 1
+        "waypoint_count": 5
       },
       "type": "Feature"
     },
@@ -256,8 +280,16 @@
             49.368991
           ],
           [
-            -2.029885,
-            49.158028
+            -1.824342,
+            49.247859
+          ],
+          [
+            -2.043588,
+            49.153537
+          ],
+          [
+            -2.070994,
+            49.153537
           ],
           [
             -2.077845,
@@ -271,15 +303,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 35.719,
-        "distance_nm": 19.286,
+        "distance_km": 38.013,
+        "distance_nm": 20.525,
         "dst_id": "St Aubin",
         "pair_id": "Carteret->St Aubin",
         "reason": "validated_route",
         "src_id": "Carteret",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 2
+        "waypoint_count": 4
       },
       "type": "Feature"
     },
@@ -291,11 +323,11 @@
             49.368991
           ],
           [
-            -2.029885,
-            49.158028
+            -1.824342,
+            49.247859
           ],
           [
-            -2.077845,
+            -2.043588,
             49.153537
           ],
           [
@@ -318,8 +350,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 44.244,
-        "distance_nm": 23.89,
+        "distance_km": 46.534,
+        "distance_nm": 25.126,
         "dst_id": "St Brelade",
         "pair_id": "Carteret->St Brelade",
         "reason": "validated_route",
@@ -432,12 +464,40 @@
             48.861585
           ],
           [
-            -2.091548,
-            49.16252
+            -1.906559,
+            48.870569
           ],
           [
-            -2.125805,
-            49.16252
+            -1.906559,
+            48.924467
+          ],
+          [
+            -1.906559,
+            48.978366
+          ],
+          [
+            -1.906559,
+            49.086163
+          ],
+          [
+            -1.906559,
+            49.140062
+          ],
+          [
+            -1.988776,
+            49.140062
+          ],
+          [
+            -2.029885,
+            49.149045
+          ],
+          [
+            -2.077845,
+            49.153537
+          ],
+          [
+            -2.132657,
+            49.167011
           ],
           [
             -2.139508,
@@ -459,15 +519,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 47.404,
-        "distance_nm": 25.596,
+        "distance_km": 57.23,
+        "distance_nm": 30.902,
         "dst_id": "Elizabeth Marina",
         "pair_id": "Chausey->Elizabeth Marina",
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 8
+        "waypoint_count": 15
       },
       "type": "Feature"
     },
@@ -599,8 +659,16 @@
             49.234385
           ],
           [
-            -2.235428,
-            49.409555
+            -2.023034,
+            49.238876
+          ],
+          [
+            -2.331348,
+            49.427521
+          ],
+          [
+            -2.3382,
+            49.432013
           ],
           [
             -2.339447,
@@ -610,15 +678,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 81.919,
-        "distance_nm": 44.233,
+        "distance_km": 81.031,
+        "distance_nm": 43.753,
         "dst_id": "Sark",
         "pair_id": "Chausey->Sark",
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 6
+        "waypoint_count": 8
       },
       "type": "Feature"
     },
@@ -642,8 +710,36 @@
             48.861585
           ],
           [
-            -2.098399,
-            49.167011
+            -1.906559,
+            48.870569
+          ],
+          [
+            -1.906559,
+            48.924467
+          ],
+          [
+            -1.906559,
+            48.978366
+          ],
+          [
+            -1.906559,
+            49.086163
+          ],
+          [
+            -1.906559,
+            49.140062
+          ],
+          [
+            -1.988776,
+            49.140062
+          ],
+          [
+            -2.029885,
+            49.149045
+          ],
+          [
+            -2.077845,
+            49.153537
           ],
           [
             -2.105677,
@@ -653,15 +749,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 42.532,
-        "distance_nm": 22.966,
+        "distance_km": 52.57,
+        "distance_nm": 28.386,
         "dst_id": "St Aubin",
         "pair_id": "Chausey->St Aubin",
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 4
+        "waypoint_count": 11
       },
       "type": "Feature"
     },
@@ -683,6 +779,42 @@
           [
             -1.858599,
             48.861585
+          ],
+          [
+            -1.906559,
+            48.870569
+          ],
+          [
+            -1.906559,
+            48.924467
+          ],
+          [
+            -1.906559,
+            48.978366
+          ],
+          [
+            -1.906559,
+            49.086163
+          ],
+          [
+            -1.906559,
+            49.140062
+          ],
+          [
+            -1.988776,
+            49.140062
+          ],
+          [
+            -2.029885,
+            49.149045
+          ],
+          [
+            -2.173765,
+            49.158028
+          ],
+          [
+            -2.194319,
+            49.16252
           ],
           [
             -2.201171,
@@ -696,15 +828,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 47.704,
-        "distance_nm": 25.758,
+        "distance_km": 61.09,
+        "distance_nm": 32.986,
         "dst_id": "St Brelade",
         "pair_id": "Chausey->St Brelade",
         "reason": "validated_route",
         "src_id": "Chausey",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 4
+        "waypoint_count": 13
       },
       "type": "Feature"
     },
@@ -775,8 +907,16 @@
             49.357207
           ],
           [
-            -2.023034,
-            49.158028
+            -1.824342,
+            49.247859
+          ],
+          [
+            -2.043588,
+            49.153537
+          ],
+          [
+            -2.070994,
+            49.153537
           ],
           [
             -2.077845,
@@ -806,15 +946,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 38.137,
-        "distance_nm": 20.592,
+        "distance_km": 41.121,
+        "distance_nm": 22.203,
         "dst_id": "Elizabeth Marina",
         "pair_id": "Dielette->Elizabeth Marina",
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 6
+        "waypoint_count": 8
       },
       "type": "Feature"
     },
@@ -906,6 +1046,14 @@
             49.357207
           ],
           [
+            -1.844896,
+            49.382606
+          ],
+          [
+            -1.906559,
+            49.409555
+          ],
+          [
             -2.339447,
             49.4333
           ]
@@ -913,45 +1061,10 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 39.117,
-        "distance_nm": 21.121,
+        "distance_km": 40.634,
+        "distance_nm": 21.94,
         "dst_id": "Sark",
         "pair_id": "Dielette->Sark",
-        "reason": "validated_route",
-        "src_id": "Dielette",
-        "state": "supported",
-        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 0
-      },
-      "type": "Feature"
-    },
-    {
-      "geometry": {
-        "coordinates": [
-          [
-            -1.8167,
-            49.357207
-          ],
-          [
-            -2.023034,
-            49.158028
-          ],
-          [
-            -2.077845,
-            49.153537
-          ],
-          [
-            -2.105677,
-            49.1667
-          ]
-        ],
-        "type": "LineString"
-      },
-      "properties": {
-        "distance_km": 33.478,
-        "distance_nm": 18.076,
-        "dst_id": "St Aubin",
-        "pair_id": "Dielette->St Aubin",
         "reason": "validated_route",
         "src_id": "Dielette",
         "state": "supported",
@@ -968,11 +1081,54 @@
             49.357207
           ],
           [
-            -2.023034,
-            49.158028
+            -1.824342,
+            49.247859
+          ],
+          [
+            -2.043588,
+            49.153537
+          ],
+          [
+            -2.070994,
+            49.153537
           ],
           [
             -2.077845,
+            49.153537
+          ],
+          [
+            -2.105677,
+            49.1667
+          ]
+        ],
+        "type": "LineString"
+      },
+      "properties": {
+        "distance_km": 36.461,
+        "distance_nm": 19.687,
+        "dst_id": "St Aubin",
+        "pair_id": "Dielette->St Aubin",
+        "reason": "validated_route",
+        "src_id": "Dielette",
+        "state": "supported",
+        "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
+        "waypoint_count": 4
+      },
+      "type": "Feature"
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            -1.8167,
+            49.357207
+          ],
+          [
+            -1.824342,
+            49.247859
+          ],
+          [
+            -2.043588,
             49.153537
           ],
           [
@@ -995,8 +1151,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 42.003,
-        "distance_nm": 22.68,
+        "distance_km": 44.982,
+        "distance_nm": 24.288,
         "dst_id": "St Brelade",
         "pair_id": "Dielette->St Brelade",
         "reason": "validated_route",
@@ -1058,6 +1214,22 @@
             49.175994
           ],
           [
+            -2.125805,
+            49.16252
+          ],
+          [
+            -1.742125,
+            49.140062
+          ],
+          [
+            -1.62565,
+            48.834636
+          ],
+          [
+            -1.618799,
+            48.830145
+          ],
+          [
             -1.611947,
             48.825653
           ],
@@ -1069,15 +1241,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 59.064,
-        "distance_nm": 31.892,
+        "distance_km": 70.543,
+        "distance_nm": 38.09,
         "dst_id": "Granville",
         "pair_id": "Elizabeth Marina->Granville",
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 4
+        "waypoint_count": 8
       },
       "type": "Feature"
     },
@@ -1260,18 +1432,6 @@
             49.180486
           ],
           [
-            -2.139508,
-            49.175994
-          ],
-          [
-            -2.146359,
-            49.171503
-          ],
-          [
-            -2.153211,
-            49.167011
-          ],
-          [
             -2.160062,
             49.16252
           ],
@@ -1280,32 +1440,12 @@
             49.158028
           ],
           [
-            -2.173765,
-            49.158028
-          ],
-          [
-            -2.180617,
-            49.16252
-          ],
-          [
-            -2.187468,
-            49.16252
-          ],
-          [
             -2.194319,
             49.16252
-          ],
-          [
-            -2.201171,
-            49.167011
           ],
           [
             -2.201171,
             49.171503
-          ],
-          [
-            -2.194319,
-            49.175994
           ],
           [
             -2.191097,
@@ -1315,15 +1455,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 8.892,
-        "distance_nm": 4.801,
+        "distance_km": 9.206,
+        "distance_nm": 4.971,
         "dst_id": "St Brelade",
         "pair_id": "Elizabeth Marina->St Brelade",
         "reason": "validated_route",
         "src_id": "Elizabeth Marina",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 14
+        "waypoint_count": 6
       },
       "type": "Feature"
     },
@@ -1398,8 +1538,12 @@
             49.193961
           ],
           [
-            -2.516337,
-            49.440996
+            -1.906559,
+            49.193961
+          ],
+          [
+            -2.406714,
+            49.405064
           ],
           [
             -2.523501,
@@ -1409,15 +1553,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 108.457,
-        "distance_nm": 58.562,
+        "distance_km": 109.931,
+        "distance_nm": 59.358,
         "dst_id": "Guernsey",
         "pair_id": "Granville->Guernsey",
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 5
+        "waypoint_count": 6
       },
       "type": "Feature"
     },
@@ -1447,7 +1591,27 @@
             48.825653
           ],
           [
-            -2.153211,
+            -1.618799,
+            48.830145
+          ],
+          [
+            -1.790085,
+            49.346673
+          ],
+          [
+            -1.810639,
+            49.360148
+          ],
+          [
+            -1.817491,
+            49.36464
+          ],
+          [
+            -1.844896,
+            49.382606
+          ],
+          [
+            -1.906559,
             49.409555
           ],
           [
@@ -1458,15 +1622,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 92.312,
-        "distance_nm": 49.845,
+        "distance_km": 104.555,
+        "distance_nm": 56.455,
         "dst_id": "Sark",
         "pair_id": "Granville->Sark",
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 2
+        "waypoint_count": 7
       },
       "type": "Feature"
     },
@@ -1480,6 +1644,38 @@
           [
             -1.611947,
             48.825653
+          ],
+          [
+            -1.618799,
+            48.830145
+          ],
+          [
+            -1.639353,
+            48.843619
+          ],
+          [
+            -1.742125,
+            49.140062
+          ],
+          [
+            -1.824342,
+            49.140062
+          ],
+          [
+            -1.906559,
+            49.140062
+          ],
+          [
+            -1.988776,
+            49.140062
+          ],
+          [
+            -2.029885,
+            49.149045
+          ],
+          [
+            -2.077845,
+            49.153537
           ],
           [
             -2.105677,
@@ -1489,15 +1685,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 54.823,
-        "distance_nm": 29.602,
+        "distance_km": 66.273,
+        "distance_nm": 35.785,
         "dst_id": "St Aubin",
         "pair_id": "Granville->St Aubin",
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 1
+        "waypoint_count": 9
       },
       "type": "Feature"
     },
@@ -1511,6 +1707,42 @@
           [
             -1.611947,
             48.825653
+          ],
+          [
+            -1.618799,
+            48.830145
+          ],
+          [
+            -1.639353,
+            48.843619
+          ],
+          [
+            -1.742125,
+            49.140062
+          ],
+          [
+            -1.824342,
+            49.140062
+          ],
+          [
+            -1.906559,
+            49.140062
+          ],
+          [
+            -1.988776,
+            49.140062
+          ],
+          [
+            -2.029885,
+            49.149045
+          ],
+          [
+            -2.173765,
+            49.158028
+          ],
+          [
+            -2.194319,
+            49.16252
           ],
           [
             -2.201171,
@@ -1524,15 +1756,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 61.535,
-        "distance_nm": 33.226,
+        "distance_km": 74.793,
+        "distance_nm": 40.385,
         "dst_id": "St Brelade",
         "pair_id": "Granville->St Brelade",
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 2
+        "waypoint_count": 11
       },
       "type": "Feature"
     },
@@ -1560,8 +1792,12 @@
             49.193961
           ],
           [
-            -2.516337,
-            49.440996
+            -1.906559,
+            49.193961
+          ],
+          [
+            -2.406714,
+            49.405064
           ],
           [
             -2.523501,
@@ -1571,15 +1807,15 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 108.457,
-        "distance_nm": 58.562,
+        "distance_km": 109.931,
+        "distance_nm": 59.358,
         "dst_id": "St Peter Port",
         "pair_id": "Granville->St Peter Port",
         "reason": "validated_route",
         "src_id": "Granville",
         "state": "supported",
         "validation_authority": "independent shoreline validation (STRtree + prepared intersects, coastal_tolerance_km=0.0)",
-        "waypoint_count": 5
+        "waypoint_count": 6
       },
       "type": "Feature"
     },
