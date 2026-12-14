@@ -437,7 +437,10 @@ function renderRoute(mapInstance, bundle, origin, destination) {
   const metricsEl = $('planner-metrics');
   const diagEl = $('planner-diagnostic');
   clearRows(metricsEl);
-  clearRows(diagEl);
+  // The diagnostic container OWNS the #planner-diagnostic-txt span that later
+  // writes target. Clearing the container destroys that span and every
+  // subsequent diagnostic silently writes nowhere. Clear the text instead.
+  setText('planner-diagnostic-txt', '');
   diagEl.hidden = false;
   clearRoute(mapInstance);
 
