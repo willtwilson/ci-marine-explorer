@@ -492,8 +492,9 @@ function renderGuideDestination(bundle, origin, destination, ext) {
   diagEl.hidden = false;
   setText('planner-diagnostic-txt',
     `No validated route for ${origin} → ${destination}. ` +
-    `This is a marina guide entry (${ext.region}) showing direct-line ` +
-    `distance only — not a passage plan. Guide: ${ext.url}`);
+    `Routing coverage stops at the Cotentin coast, so this ${ext.region} ` +
+    'destination lies outside the graph. Direct-line distance only — not a ' +
+    `passage plan. Guide: ${ext.url}`);
 }
 
 // St Helier tides + marina gate windows, from the private Ports of Jersey
