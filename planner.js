@@ -727,8 +727,16 @@ function bindPlanner(mapInstance, bundle, external) {
   const destSel = $('planner-destination');
   const supported = [...bundle.destinations].sort((x, y) =>
     x.name.localeCompare(y.name));
+  // Drop guide entries that duplicate a routed destination (same harbour, a
+  // different name): showing both would offer the same place twice, once with
+  // a validated route and once as "no validated route".
+  const routedPoints = supported
+    .filter((d) => Array.isArray(d.display_point))
+    .map((d) => d.display_point);
   const extras = (external && Array.isArray(external.destinations))
-    ? [...external.destinations].sort((a, b) => a.name.localeCompare(b.name))
+    ? external.destinations.filter((d) => routedPoints.every((pt) =>
+      haversineKm(pt, [d.lon, d.lat]) / KM_PER_NM >= 2))
+      .sort((a, b) => a.name.localeCompare(b.name))
     : [];
   bundle.externalDestinations = extras;
 
