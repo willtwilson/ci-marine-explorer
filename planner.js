@@ -668,7 +668,7 @@ function humanHours(h) {
 // Destination dropdowns (exactly the 11 supported public destinations)
 // ---------------------------------------------------------------------------
 function fillDestinationSelect(selectEl, destinations, placeholder, selectedName,
-                               extras) {
+                               extras, originName) {
   selectEl.textContent = '';
   const ph = document.createElement('option');
   ph.value = '';
@@ -684,16 +684,40 @@ function fillDestinationSelect(selectEl, destinations, placeholder, selectedName
     selectEl.appendChild(opt);
   }
   if (Array.isArray(extras) && extras.length) {
-    const group = document.createElement('optgroup');
-    group.label = `Marina guides (${extras.length}) — no validated route`;
+    // Group by region, nearest group first. "Nearby" is measured from the
+    // current origin (Elizabeth Marina by default) rather than guessed from
+    // the region names, so the ordering stays right if the origin moves.
+    const originRec = destinations.find((d) => d.name === originName);
+    const originPt = originRec && Array.isArray(originRec.display_point)
+      ? originRec.display_point : null;
+    const nmFrom = (d) => originPt
+      ? haversineKm(originPt, [d.lon, d.lat]) / KM_PER_NM : 0;
+
+    const regions = new Map();
     for (const d of extras) {
-      const opt = document.createElement('option');
-      opt.value = d.name;
-      opt.textContent = d.name;
-      opt.dataset.external = '1';
-      group.appendChild(opt);
+      const key = d.region || 'Other';
+      if (!regions.has(key)) regions.set(key, []);
+      regions.get(key).push(d);
     }
-    selectEl.appendChild(group);
+    const ordered = [...regions.entries()].map(([region, items]) => {
+      items.sort((a, b) => nmFrom(a) - nmFrom(b));
+      return { region, items, nearest: originPt ? nmFrom(items[0]) : 0 };
+    }).sort((a, b) => a.nearest - b.nearest);
+
+    for (const g of ordered) {
+      const group = document.createElement('optgroup');
+      group.label = `${g.region} (${g.items.length}) — no validated route`;
+      for (const d of g.items) {
+        const opt = document.createElement('option');
+        opt.value = d.name;
+        opt.textContent = originPt
+          ? `${d.name} · ${Math.round(nmFrom(d))} nm`
+          : d.name;
+        opt.dataset.external = '1';
+        group.appendChild(opt);
+      }
+      selectEl.appendChild(group);
+    }
   }
   return selectEl.options.length - 1; // number of real destinations
 }
@@ -713,7 +737,7 @@ function bindPlanner(mapInstance, bundle, external) {
   fillDestinationSelect(originSel, supported, 'Select origin…',
     'Elizabeth Marina');
   fillDestinationSelect(destSel, supported, 'Select destination…',
-    'St Brelade', extras);
+    'St Brelade', extras, 'Elizabeth Marina');
   $('planner-destination-count').textContent = extras.length
     ? `${supported.length} routed destinations · ${extras.length} marina guides`
     : `${supported.length} supported public destinations`;
