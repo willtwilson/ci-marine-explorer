@@ -299,18 +299,15 @@ function renderDimension(container, key, dim) {
       + '(single provider point — no interpolation by Hermes)');
   }
   if (key === 'weather') {
-    for (const s of (dim.series || [])) {
-      addSeriesRow(container, s, [
+    addSeriesGroup(container, dim.series || [], [
         { label: 'Valid at (FCT)', render: (x) => stampText(x.valid_at) },
         { label: 'Wind (FCT)', render: (x) => fmtInt(x.wind_kt, 'kt') },
         { label: 'Gust (FCT)', render: (x) => fmtInt(x.gust_kt, 'kt') },
         { label: 'Wind from (FCT)',
           render: (x) => fmtDir(x.wind_dir_from_deg, x.wind_dir_from_cardinal) },
-      ], `Hourly weather — ${formatUtc(s.valid_at)} UTC`);
-    }
+      ], 'Hourly weather');
   } else if (key === 'sea_state') {
-    for (const s of (dim.series || [])) {
-      addSeriesRow(container, s, [
+    addSeriesGroup(container, dim.series || [], [
         { label: 'Valid at (FCT)', render: (x) => stampText(x.valid_at) },
         { label: 'Hs (FCT)', render: (x) => fmtTenths(x.hs_m, 'm') },
         { label: 'Wave period (FCT)',
@@ -324,8 +321,7 @@ function renderDimension(container, key, dim) {
           render: (x) => fmtDir(x.swell_dir_from_deg, x.swell_dir_from_cardinal) },
         { label: 'Wind-wave Hs (FCT)',
           render: (x) => fmtTenths(x.wind_wave_hs_m, 'm') },
-      ], `Hourly sea state — ${formatUtc(s.valid_at)} UTC`);
-    }
+      ], 'Hourly sea state');
     addRow(container, 'Wave height meaning',
       'Hs = significant wave height (mean of the highest third). It is NOT a '
       + 'maximum wave height; individual waves can exceed it.');
@@ -367,6 +363,42 @@ function renderTide(container, dim) {
   container.appendChild(wrap);
   addRow(container, 'Reuse', 'links are reference-only — official forecast '
     + 'text is never auto-republished');
+}
+
+// The snapshot carries 168 hourly points per dimension. Rendering every one
+// buries the page in near-identical rows, so show a 3-hourly window for the
+// next day and keep the full series one click away.
+const COMPACT_STEP_H = 3;
+const COMPACT_ROWS = 8;
+
+function compactSeries(series) {
+  if (!Array.isArray(series) || !series.length) return { shown: [], rest: [] };
+  const upcoming = series.filter((s) => Date.parse(s.valid_at) >= Date.now() - 3600e3);
+  const base = upcoming.length ? upcoming : series;
+  const shown = [];
+  for (let i = 0; i < base.length && shown.length < COMPACT_ROWS; i += COMPACT_STEP_H) {
+    shown.push(base[i]);
+  }
+  const keep = new Set(shown);
+  return { shown, rest: series.filter((s) => !keep.has(s)) };
+}
+
+function addSeriesGroup(container, series, fields, titlePrefix) {
+  const { shown, rest } = compactSeries(series);
+  for (const s of shown) {
+    addSeriesRow(container, s, fields, `${titlePrefix} — ${formatUtc(s.valid_at)} UTC`);
+  }
+  if (rest.length) {
+    const det = document.createElement('details');
+    det.className = 'cond-series-more';
+    const sum = document.createElement('summary');
+    sum.textContent = `${rest.length} further hourly rows — 3-hourly shown above`;
+    det.appendChild(sum);
+    for (const s of rest) {
+      addSeriesRow(det, s, fields, `${titlePrefix} — ${formatUtc(s.valid_at)} UTC`);
+    }
+    container.appendChild(det);
+  }
 }
 
 function renderConditions(conditions) {
