@@ -38,7 +38,7 @@ const PLANNER_CONFIG = Object.freeze({
   // Default planning speed used ONLY to derive a planning ETA from the
   // canonical distance. This is a planning estimate, not a schedule and not
   // a "go / no-go" recommendation. The user can change it.
-  planningSpeedKnots: 6,
+  planningSpeedKnots: 27,
 });
 
 const KM_PER_NM = 1.852;
@@ -465,6 +465,37 @@ function clearRoute(mapInstance) {
   }
 }
 
+// Destination imported from the Digimap marina guide export: coordinates only,
+// no validated route. Show the straight-line distance and ETA, and say plainly
+// that this is not a passage plan — never draw it as if it were a route.
+function renderGuideDestination(bundle, origin, destination, ext) {
+  const metricsEl = $('planner-metrics');
+  const originRec = (bundle.destinations || []).find((d) => d.name === origin);
+  const originPt = originRec && Array.isArray(originRec.display_point)
+    ? originRec.display_point : null;
+  const speedInput = $('planning-speed');
+  const speedKnots = speedInput && Number(speedInput.value)
+    ? Number(speedInput.value) : PLANNER_CONFIG.planningSpeedKnots;
+
+  let km = null;
+  if (originPt) km = haversineKm(originPt, [ext.lon, ext.lat]);
+
+  addRow(metricsEl, 'Origin', origin);
+  addRow(metricsEl, 'Destination', destination);
+  addRow(metricsEl, 'Direct line', km != null
+    ? `${km.toFixed(1)} km / ${(km / KM_PER_NM).toFixed(1)} nm` : '—');
+  addRow(metricsEl, 'Planning ETA', km != null
+    ? `${humanHours(km / (speedKnots * KM_PER_NM))} @ ${speedKnots} kn` : '—');
+  addRow(metricsEl, 'Route', 'No validated route — straight line only');
+
+  const diagEl = $('planner-diagnostic');
+  diagEl.hidden = false;
+  setText('planner-diagnostic-txt',
+    `No validated route for ${origin} → ${destination}. ` +
+    `This is a marina guide entry (${ext.region}) showing direct-line ` +
+    `distance only — not a passage plan. Guide: ${ext.url}`);
+}
+
 function renderRoute(mapInstance, bundle, origin, destination) {
   const metricsEl = $('planner-metrics');
   const diagEl = $('planner-diagnostic');
@@ -489,6 +520,12 @@ function renderRoute(mapInstance, bundle, origin, destination) {
 
   const feature = findPairFeature(bundle.routes.features, origin, destination);
   if (!feature) {
+    const ext = (bundle.externalDestinations || [])
+      .find((d) => d.name === destination);
+    if (ext) {
+      renderGuideDestination(bundle, origin, destination, ext);
+      return;
+    }
     setText('planner-diagnostic-txt',
       `No catalogue entry for ${origin} -> ${destination}. ` +
       'This pair is not between two supported public destinations.');
@@ -582,7 +619,8 @@ function humanHours(h) {
 // ---------------------------------------------------------------------------
 // Destination dropdowns (exactly the 11 supported public destinations)
 // ---------------------------------------------------------------------------
-function fillDestinationSelect(selectEl, destinations, placeholder, selectedName) {
+function fillDestinationSelect(selectEl, destinations, placeholder, selectedName,
+                               extras) {
   selectEl.textContent = '';
   const ph = document.createElement('option');
   ph.value = '';
@@ -597,19 +635,40 @@ function fillDestinationSelect(selectEl, destinations, placeholder, selectedName
     if (d.name === selectedName) opt.selected = true;
     selectEl.appendChild(opt);
   }
+  if (Array.isArray(extras) && extras.length) {
+    const group = document.createElement('optgroup');
+    group.label = `Marina guides (${extras.length}) — no validated route`;
+    for (const d of extras) {
+      const opt = document.createElement('option');
+      opt.value = d.name;
+      opt.textContent = d.name;
+      opt.dataset.external = '1';
+      group.appendChild(opt);
+    }
+    selectEl.appendChild(group);
+  }
   return selectEl.options.length - 1; // number of real destinations
 }
 
-function bindPlanner(mapInstance, bundle) {
+function bindPlanner(mapInstance, bundle, external) {
   const originSel = $('planner-origin');
   const destSel = $('planner-destination');
   const supported = [...bundle.destinations].sort((x, y) =>
     x.name.localeCompare(y.name));
+  const extras = (external && Array.isArray(external.destinations))
+    ? [...external.destinations].sort((a, b) => a.name.localeCompare(b.name))
+    : [];
+  bundle.externalDestinations = extras;
 
-  fillDestinationSelect(originSel, supported, 'Select origin…', 'St Aubin');
-  fillDestinationSelect(destSel, supported, 'Select destination…', 'St Brelade');
-  $('planner-destination-count').textContent =
-    `${supported.length} supported public destinations`;
+  // Starting point is always Elizabeth Marina: it is the home berth for this
+  // planner, so it is the default rather than merely first alphabetically.
+  fillDestinationSelect(originSel, supported, 'Select origin…',
+    'Elizabeth Marina');
+  fillDestinationSelect(destSel, supported, 'Select destination…',
+    'St Brelade', extras);
+  $('planner-destination-count').textContent = extras.length
+    ? `${supported.length} routed destinations · ${extras.length} marina guides`
+    : `${supported.length} supported public destinations`;
 
   const update = () =>
     renderRoute(mapInstance, bundle, originSel.value, destSel.value);
@@ -709,18 +768,28 @@ async function loadPlannerBundle() {
     hazards: await hazRes.json(),
     metadata: await metaRes.json(),
   };
-  return { bundle: validateBundle(bundle), conditions };
+  // Optional private destination export (Digimap marinas). Deliberately absent
+  // from the public bundle: a 404 there simply means the group never appears.
+  let externalDestinations = null;
+  try {
+    const extRes = await fetch('./data/destinations-digimap.json',
+      { cache: 'no-store' });
+    if (extRes.ok) externalDestinations = await extRes.json();
+  } catch (_e) {
+    externalDestinations = null;
+  }
+  return { bundle: validateBundle(bundle), conditions, externalDestinations };
 }
 
 async function start() {
   const errorBox = $('planner-error');
   try {
-    const { bundle, conditions } = await loadPlannerBundle();
+    const { bundle, conditions, externalDestinations } = await loadPlannerBundle();
     updateHeader(bundle);
     renderConditions(conditions);
     const plMap = addPlannerMap();
     plMap.on('load', () => {
-      bindPlanner(plMap, bundle);
+      bindPlanner(plMap, bundle, externalDestinations);
     });
   } catch (error) {
     errorBox.hidden = false;
