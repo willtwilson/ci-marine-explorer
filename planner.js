@@ -640,6 +640,15 @@ function renderRoute(mapInstance, bundle, origin, destination) {
     ? `${humanHours(etaHours)} @ ${speedKnots} kn`
     : 'No canonical distance');
 
+  if (props.reason === 'guide_route') {
+    diagEl.hidden = false;
+    setText('planner-diagnostic-txt',
+      'Guide route: geometry computed from the routing graph and validated ' +
+      'against the land snapshot and charted hazards. It is not part of the ' +
+      'public catalogue — treat it as a planning candidate, not a charted ' +
+      'passage.');
+  }
+
   // Fit the camera to the canonical geometry.
   const bounds = new maplibregl.LngLatBounds();
   coords.forEach((c) => bounds.extend(c));
@@ -867,7 +876,22 @@ async function loadPlannerBundle() {
   } catch (_e) {
     tides = null;
   }
-  return { bundle: validateBundle(bundle), conditions, externalDestinations, tides };
+  // Optional private routed overlay for the guide destinations. Public
+  // deployment 404s here, so its bundle stays exactly the canonical 45 pairs.
+  let guideRoutes = null;
+  try {
+    const gr = await fetch('./data/routes-digimap.json', { cache: 'no-store' });
+    if (gr.ok) guideRoutes = await gr.json();
+  } catch (_e) {
+    guideRoutes = null;
+  }
+
+  const validated = validateBundle(bundle);
+  if (guideRoutes && Array.isArray(guideRoutes.features)) {
+    validated.routes.features =
+      validated.routes.features.concat(guideRoutes.features);
+  }
+  return { bundle: validated, conditions, externalDestinations, tides };
 }
 
 async function start() {
