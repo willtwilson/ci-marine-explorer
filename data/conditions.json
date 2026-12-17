@@ -16,7 +16,7 @@
         "values": "fct"
       },
       "metadata_reason": null,
-      "metadata_retrieved_at": "2026-12-17T11:17:08Z",
+      "metadata_retrieved_at": "2026-12-17T12:17:07Z",
       "metadata_url": "https://marine-api.open-meteo.com/data/meteofrance_wave/static/meta.json",
       "metadata_verified": true,
       "model": "meteofrance_wave",
@@ -31,7 +31,7 @@
         }
       ],
       "request_url": "https://marine-api.open-meteo.com/v1/marine?latitude=49.18&longitude=-2.11&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height&models=meteofrance_wave&wind_speed_unit=kn&timezone=UTC&forecast_days=7",
-      "retrieved_at": "2026-12-17T11:17:08Z",
+      "retrieved_at": "2026-12-17T12:17:07Z",
       "sample": {
         "lat": 49.18,
         "lon": -2.11
@@ -47,8 +47,8 @@
           "valid_at": "2026-12-17T00:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 10,
-          "wind_wave_hs_m": 0.2
+          "wave_period_s": 9,
+          "wind_wave_hs_m": 0.1
         },
         {
           "hs_m": 1.1,
@@ -87,7 +87,7 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
           "wave_period_s": 10,
-          "wind_wave_hs_m": 0.2
+          "wind_wave_hs_m": 0.3
         },
         {
           "hs_m": 1.0,
@@ -99,7 +99,7 @@
           "valid_at": "2026-12-17T04:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 10,
+          "wave_period_s": 9,
           "wind_wave_hs_m": 0.3
         },
         {
@@ -120,13 +120,13 @@
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.9,
+          "swell_hs_m": 0.8,
           "swell_period_s": 9,
           "valid_at": "2026-12-17T06:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.4
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 0.5
         },
         {
           "hs_m": 1.0,
@@ -152,7 +152,7 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 0.6
+          "wind_wave_hs_m": 0.5
         },
         {
           "hs_m": 1.1,
@@ -173,12 +173,12 @@
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
           "swell_hs_m": 0.8,
-          "swell_period_s": 10,
+          "swell_period_s": 9,
           "valid_at": "2026-12-17T10:00:00Z",
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 250,
-          "wave_period_s": 7,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 0.6
         },
         {
           "hs_m": 1.1,
@@ -194,7 +194,7 @@
           "wind_wave_hs_m": 0.7
         },
         {
-          "hs_m": 1.2,
+          "hs_m": 1.1,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -204,15 +204,15 @@
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 240,
           "wave_period_s": 7,
-          "wind_wave_hs_m": 0.8
+          "wind_wave_hs_m": 0.7
         },
         {
-          "hs_m": 1.2,
+          "hs_m": 1.1,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
           "swell_hs_m": 0.8,
-          "swell_period_s": 10,
+          "swell_period_s": 9,
           "valid_at": "2026-12-17T13:00:00Z",
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 240,
@@ -230,7 +230,7 @@
           "wave_dir_from_cardinal": "SW",
           "wave_dir_from_deg": 230,
           "wave_period_s": 7,
-          "wind_wave_hs_m": 0.9
+          "wind_wave_hs_m": 0.8
         },
         {
           "hs_m": 1.2,
@@ -246,7 +246,7 @@
           "wind_wave_hs_m": 0.9
         },
         {
-          "hs_m": 1.3,
+          "hs_m": 1.2,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -269,7 +269,7 @@
           "wave_dir_from_cardinal": "SW",
           "wave_dir_from_deg": 220,
           "wave_period_s": 6,
-          "wind_wave_hs_m": 1.0
+          "wind_wave_hs_m": 0.9
         },
         {
           "hs_m": 1.3,
@@ -285,7 +285,7 @@
           "wind_wave_hs_m": 1.0
         },
         {
-          "hs_m": 1.4,
+          "hs_m": 1.3,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -308,10 +308,10 @@
           "wave_dir_from_cardinal": "SW",
           "wave_dir_from_deg": 220,
           "wave_period_s": 6,
-          "wind_wave_hs_m": 1.1
+          "wind_wave_hs_m": 1.0
         },
         {
-          "hs_m": 1.5,
+          "hs_m": 1.4,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -328,12 +328,12 @@
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.9,
-          "swell_period_s": 9,
+          "swell_hs_m": 1.0,
+          "swell_period_s": 8,
           "valid_at": "2026-12-17T22:00:00Z",
           "wave_dir_from_cardinal": "SW",
           "wave_dir_from_deg": 220,
-          "wave_period_s": 6,
+          "wave_period_s": 7,
           "wind_wave_hs_m": 1.1
         },
         {
@@ -341,35 +341,22 @@
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.9,
-          "swell_period_s": 9,
+          "swell_hs_m": 1.0,
+          "swell_period_s": 8,
           "valid_at": "2026-12-17T23:00:00Z",
           "wave_dir_from_cardinal": "SW",
           "wave_dir_from_deg": 220,
-          "wave_period_s": 6,
-          "wind_wave_hs_m": 1.2
-        },
-        {
-          "hs_m": 1.6,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 0.9,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-18T00:00:00Z",
-          "wave_dir_from_cardinal": "SW",
-          "wave_dir_from_deg": 220,
           "wave_period_s": 7,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.1
         },
         {
-          "hs_m": 1.6,
+          "hs_m": 1.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.9,
+          "swell_hs_m": 1.0,
           "swell_period_s": 9,
-          "valid_at": "2026-12-18T01:00:00Z",
+          "valid_at": "2026-12-18T00:00:00Z",
           "wave_dir_from_cardinal": "SW",
           "wave_dir_from_deg": 220,
           "wave_period_s": 7,
@@ -382,11 +369,37 @@
           "swell_dir_from_deg": 270,
           "swell_hs_m": 1.0,
           "swell_period_s": 9,
-          "valid_at": "2026-12-18T02:00:00Z",
+          "valid_at": "2026-12-18T01:00:00Z",
           "wave_dir_from_cardinal": "SW",
-          "wave_dir_from_deg": 230,
+          "wave_dir_from_deg": 220,
           "wave_period_s": 7,
-          "wind_wave_hs_m": 1.1
+          "wind_wave_hs_m": 1.2
+        },
+        {
+          "hs_m": 1.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.0,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-18T02:00:00Z",
+          "wave_dir_from_cardinal": "SSW",
+          "wave_dir_from_deg": 210,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.2
+        },
+        {
+          "hs_m": 1.7,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.1,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-18T03:00:00Z",
+          "wave_dir_from_cardinal": "SSW",
+          "wave_dir_from_deg": 210,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.3
         },
         {
           "hs_m": 1.6,
@@ -395,9 +408,9 @@
           "swell_dir_from_deg": 270,
           "swell_hs_m": 1.1,
           "swell_period_s": 9,
-          "valid_at": "2026-12-18T03:00:00Z",
-          "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 240,
+          "valid_at": "2026-12-18T04:00:00Z",
+          "wave_dir_from_cardinal": "SW",
+          "wave_dir_from_deg": 220,
           "wave_period_s": 8,
           "wind_wave_hs_m": 1.0
         },
@@ -408,11 +421,11 @@
           "swell_dir_from_deg": 270,
           "swell_hs_m": 1.2,
           "swell_period_s": 9,
-          "valid_at": "2026-12-18T04:00:00Z",
+          "valid_at": "2026-12-18T05:00:00Z",
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 240,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 0.9
+          "wind_wave_hs_m": 0.6
         },
         {
           "hs_m": 1.5,
@@ -421,27 +434,14 @@
           "swell_dir_from_deg": 270,
           "swell_hs_m": 1.2,
           "swell_period_s": 9,
-          "valid_at": "2026-12-18T05:00:00Z",
+          "valid_at": "2026-12-18T06:00:00Z",
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 250,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 0.7
+          "wind_wave_hs_m": 0.3
         },
         {
           "hs_m": 1.5,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.3,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-18T06:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 260,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.5
-        },
-        {
-          "hs_m": 1.6,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -451,27 +451,27 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 0.6
+          "wind_wave_hs_m": 0.4
         },
         {
-          "hs_m": 1.6,
+          "hs_m": 1.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.4,
+          "swell_hs_m": 1.3,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T08:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 10,
-          "wind_wave_hs_m": 0.6
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 9,
+          "wind_wave_hs_m": 0.5
         },
         {
-          "hs_m": 1.6,
+          "hs_m": 1.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.4,
+          "swell_hs_m": 1.3,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T09:00:00Z",
           "wave_dir_from_cardinal": "W",
@@ -480,124 +480,124 @@
           "wind_wave_hs_m": 0.6
         },
         {
+          "hs_m": 1.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.4,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-18T10:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.7
+        },
+        {
+          "hs_m": 1.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.4,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-18T11:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.7
+        },
+        {
           "hs_m": 1.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
           "swell_hs_m": 1.5,
           "swell_period_s": 10,
-          "valid_at": "2026-12-18T10:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 10,
-          "wind_wave_hs_m": 0.6
-        },
-        {
-          "hs_m": 1.7,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-18T11:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 10,
-          "wind_wave_hs_m": 0.6
-        },
-        {
-          "hs_m": 1.7,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 10,
           "valid_at": "2026-12-18T12:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 0.6
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.7
         },
         {
-          "hs_m": 1.8,
+          "hs_m": 1.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.5,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T13:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 0.6
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.7
         },
         {
           "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
+          "swell_hs_m": 1.6,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T14:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.8
         },
         {
-          "hs_m": 1.9,
+          "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
+          "swell_hs_m": 1.6,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T15:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.8
         },
         {
-          "hs_m": 1.9,
+          "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
+          "swell_hs_m": 1.6,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T16:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.8
         },
         {
           "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
+          "swell_hs_m": 1.6,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T17:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.8
         },
         {
           "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
+          "swell_hs_m": 1.6,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T18:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.8
         },
         {
-          "hs_m": 1.8,
+          "hs_m": 1.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -605,9 +605,9 @@
           "swell_period_s": 10,
           "valid_at": "2026-12-18T19:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
+          "wave_dir_from_deg": 260,
           "wave_period_s": 10,
-          "wind_wave_hs_m": 0.8
+          "wind_wave_hs_m": 0.9
         },
         {
           "hs_m": 1.9,
@@ -620,19 +620,19 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 10,
-          "wind_wave_hs_m": 0.9
+          "wind_wave_hs_m": 1.0
         },
         {
           "hs_m": 1.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
+          "swell_hs_m": 1.5,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T21:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
-          "wave_period_s": 10,
+          "wave_period_s": 9,
           "wind_wave_hs_m": 1.0
         },
         {
@@ -643,23 +643,23 @@
           "swell_hs_m": 1.5,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T22:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 260,
+          "wave_dir_from_cardinal": "WSW",
+          "wave_dir_from_deg": 250,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 1.0
+          "wind_wave_hs_m": 1.1
         },
         {
           "hs_m": 1.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.5,
+          "swell_hs_m": 1.4,
           "swell_period_s": 10,
           "valid_at": "2026-12-18T23:00:00Z",
           "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 250,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.1
+          "wave_dir_from_deg": 240,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.2
         },
         {
           "hs_m": 1.9,
@@ -672,10 +672,10 @@
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 240,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.1
+          "wind_wave_hs_m": 1.3
         },
         {
-          "hs_m": 1.8,
+          "hs_m": 1.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -685,49 +685,49 @@
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 240,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.1
+          "wind_wave_hs_m": 1.2
         },
         {
           "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.4,
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.3,
           "swell_period_s": 10,
           "valid_at": "2026-12-19T02:00:00Z",
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 240,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.1
         },
         {
-          "hs_m": 1.8,
+          "hs_m": 1.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
+          "swell_dir_from_deg": 280,
           "swell_hs_m": 1.3,
           "swell_period_s": 10,
           "valid_at": "2026-12-19T03:00:00Z",
           "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 240,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 1.2
+          "wave_dir_from_deg": 250,
+          "wave_period_s": 9,
+          "wind_wave_hs_m": 1.0
         },
         {
           "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
+          "swell_dir_from_deg": 280,
           "swell_hs_m": 1.3,
           "swell_period_s": 10,
           "valid_at": "2026-12-19T04:00:00Z",
           "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 240,
+          "wave_dir_from_deg": 250,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.1
         },
         {
-          "hs_m": 1.8,
+          "hs_m": 1.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -737,23 +737,23 @@
           "wave_dir_from_cardinal": "WSW",
           "wave_dir_from_deg": 250,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.2
-        },
-        {
-          "hs_m": 1.9,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.3,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-19T06:00:00Z",
-          "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 250,
-          "wave_period_s": 8,
           "wind_wave_hs_m": 1.3
         },
         {
-          "hs_m": 1.9,
+          "hs_m": 2.0,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.4,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-19T06:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.4
+        },
+        {
+          "hs_m": 2.0,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -763,10 +763,10 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.4
         },
         {
-          "hs_m": 2.0,
+          "hs_m": 2.1,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -776,10 +776,10 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.4
         },
         {
-          "hs_m": 2.1,
+          "hs_m": 2.2,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -789,27 +789,27 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.3
         },
         {
-          "hs_m": 2.1,
+          "hs_m": 2.2,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.7,
+          "swell_hs_m": 1.8,
           "swell_period_s": 9,
           "valid_at": "2026-12-19T10:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.3
         },
         {
-          "hs_m": 2.1,
+          "hs_m": 2.2,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.8,
+          "swell_hs_m": 1.9,
           "swell_period_s": 9,
           "valid_at": "2026-12-19T11:00:00Z",
           "wave_dir_from_cardinal": "W",
@@ -818,29 +818,29 @@
           "wind_wave_hs_m": 1.2
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.3,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.8,
-          "swell_period_s": 9,
+          "swell_hs_m": 1.9,
+          "swell_period_s": 10,
           "valid_at": "2026-12-19T12:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 1.1
+          "wind_wave_hs_m": 1.2
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.3,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.9,
+          "swell_hs_m": 2.0,
           "swell_period_s": 10,
           "valid_at": "2026-12-19T13:00:00Z",
-          "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 250,
-          "wave_period_s": 9,
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 10,
           "wind_wave_hs_m": 1.2
         },
         {
@@ -848,35 +848,9 @@
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.9,
+          "swell_hs_m": 2.0,
           "swell_period_s": 10,
           "valid_at": "2026-12-19T14:00:00Z",
-          "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 250,
-          "wave_period_s": 10,
-          "wind_wave_hs_m": 1.2
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.0,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-19T15:00:00Z",
-          "wave_dir_from_cardinal": "WSW",
-          "wave_dir_from_deg": 250,
-          "wave_period_s": 10,
-          "wind_wave_hs_m": 1.2
-        },
-        {
-          "hs_m": 2.4,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.0,
-          "swell_period_s": 11,
-          "valid_at": "2026-12-19T16:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 10,
@@ -889,40 +863,66 @@
           "swell_dir_from_deg": 270,
           "swell_hs_m": 2.1,
           "swell_period_s": 11,
+          "valid_at": "2026-12-19T15:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 11,
+          "wind_wave_hs_m": 1.1
+        },
+        {
+          "hs_m": 2.5,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.0,
+          "swell_period_s": 11,
+          "valid_at": "2026-12-19T16:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 11,
+          "wind_wave_hs_m": 1.4
+        },
+        {
+          "hs_m": 2.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.9,
+          "swell_period_s": 12,
           "valid_at": "2026-12-19T17:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 11,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.6
         },
         {
-          "hs_m": 2.5,
+          "hs_m": 2.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.2,
-          "swell_period_s": 11,
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.9,
+          "swell_period_s": 12,
           "valid_at": "2026-12-19T18:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 11,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.8
         },
         {
-          "hs_m": 2.5,
+          "hs_m": 2.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.2,
-          "swell_period_s": 11,
+          "swell_hs_m": 2.0,
+          "swell_period_s": 12,
           "valid_at": "2026-12-19T19:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 12,
-          "wind_wave_hs_m": 1.0
+          "wind_wave_hs_m": 1.6
         },
         {
-          "hs_m": 2.4,
+          "hs_m": 2.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
@@ -932,7 +932,137 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 260,
           "wave_period_s": 12,
-          "wind_wave_hs_m": 0.9
+          "wind_wave_hs_m": 1.4
+        },
+        {
+          "hs_m": 2.7,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.4,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-19T21:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 12,
+          "wind_wave_hs_m": 1.2
+        },
+        {
+          "hs_m": 2.7,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.4,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-19T22:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 260,
+          "wave_period_s": 13,
+          "wind_wave_hs_m": 1.0
+        },
+        {
+          "hs_m": 2.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.4,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-19T23:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 13,
+          "wind_wave_hs_m": 0.8
+        },
+        {
+          "hs_m": 2.5,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.3,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T00:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 13,
+          "wind_wave_hs_m": 0.6
+        },
+        {
+          "hs_m": 2.4,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.3,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T01:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 14,
+          "wind_wave_hs_m": 0.4
+        },
+        {
+          "hs_m": 2.3,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.2,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T02:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 14,
+          "wind_wave_hs_m": 0.3
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.1,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T03:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 14,
+          "wind_wave_hs_m": 0.1
+        },
+        {
+          "hs_m": 2.2,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.2,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T04:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 14,
+          "wind_wave_hs_m": 0.3
+        },
+        {
+          "hs_m": 2.3,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.2,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T05:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 14,
+          "wind_wave_hs_m": 0.5
+        },
+        {
+          "hs_m": 2.3,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.2,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T06:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 13,
+          "wind_wave_hs_m": 0.7
         },
         {
           "hs_m": 2.4,
@@ -941,310 +1071,193 @@
           "swell_dir_from_deg": 270,
           "swell_hs_m": 2.2,
           "swell_period_s": 12,
-          "valid_at": "2026-12-19T21:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 12,
-          "wind_wave_hs_m": 0.7
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.2,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-19T22:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 13,
-          "wind_wave_hs_m": 0.5
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.2,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-19T23:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 13,
-          "wind_wave_hs_m": 0.4
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-20T00:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.2
-        },
-        {
-          "hs_m": 2.1,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-20T01:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.1
-        },
-        {
-          "hs_m": 2.1,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-20T02:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.1
-        },
-        {
-          "hs_m": 2.1,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.0,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-20T03:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.0
-        },
-        {
-          "hs_m": 2.1,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-20T04:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.1
-        },
-        {
-          "hs_m": 2.1,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-20T05:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.3
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-20T06:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.4
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 12,
           "valid_at": "2026-12-20T07:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
-          "wave_period_s": 14,
-          "wind_wave_hs_m": 0.5
+          "wave_period_s": 13,
+          "wind_wave_hs_m": 0.9
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
+          "swell_hs_m": 2.2,
           "swell_period_s": 12,
           "valid_at": "2026-12-20T08:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
-          "wave_period_s": 13,
-          "wind_wave_hs_m": 0.6
+          "wave_period_s": 12,
+          "wind_wave_hs_m": 1.0
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
-          "swell_hs_m": 2.1,
-          "swell_period_s": 11,
+          "swell_hs_m": 2.2,
+          "swell_period_s": 12,
           "valid_at": "2026-12-20T09:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
-          "wave_period_s": 13,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 12,
+          "wind_wave_hs_m": 1.2
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 2.1,
+          "swell_period_s": 12,
+          "valid_at": "2026-12-20T10:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 11,
+          "wind_wave_hs_m": 1.3
+        },
+        {
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
           "swell_hs_m": 2.1,
           "swell_period_s": 11,
-          "valid_at": "2026-12-20T10:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 12,
-          "wind_wave_hs_m": 0.8
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 2.0,
-          "swell_period_s": 11,
           "valid_at": "2026-12-20T11:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 12,
-          "wind_wave_hs_m": 0.9
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 11,
+          "wind_wave_hs_m": 1.4
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
+          "swell_dir_from_deg": 270,
           "swell_hs_m": 2.0,
           "swell_period_s": 11,
           "valid_at": "2026-12-20T12:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 1.0
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
+          "swell_dir_from_deg": 270,
           "swell_hs_m": 2.0,
           "swell_period_s": 11,
           "valid_at": "2026-12-20T13:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 1.0
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.9,
+          "swell_hs_m": 2.0,
           "swell_period_s": 11,
           "valid_at": "2026-12-20T14:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 1.0
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.9,
+          "swell_hs_m": 2.0,
           "swell_period_s": 11,
           "valid_at": "2026-12-20T15:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 11,
-          "wind_wave_hs_m": 1.0
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.8,
+          "swell_hs_m": 2.0,
           "swell_period_s": 11,
           "valid_at": "2026-12-20T16:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 10,
-          "wind_wave_hs_m": 1.1
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.8,
+          "swell_hs_m": 2.0,
           "swell_period_s": 11,
           "valid_at": "2026-12-20T17:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 10,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
-          "swell_period_s": 11,
+          "swell_hs_m": 2.0,
+          "swell_period_s": 10,
           "valid_at": "2026-12-20T18:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 10,
-          "wind_wave_hs_m": 1.2
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.7,
+          "swell_hs_m": 1.9,
           "swell_period_s": 10,
           "valid_at": "2026-12-20T19:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 10,
-          "wind_wave_hs_m": 1.3
+          "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.2,
+          "hs_m": 2.4,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
+          "swell_hs_m": 1.8,
           "swell_period_s": 10,
           "valid_at": "2026-12-20T20:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 1.5
+        },
+        {
+          "hs_m": 2.4,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.7,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-20T21:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 1.4
+          "wind_wave_hs_m": 1.6
         },
         {
           "hs_m": 2.3,
@@ -1252,19 +1265,6 @@
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 1.6,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-20T21:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.5
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.5,
           "swell_period_s": 10,
           "valid_at": "2026-12-20T22:00:00Z",
           "wave_dir_from_cardinal": "WNW",
@@ -1273,25 +1273,25 @@
           "wind_wave_hs_m": 1.5
         },
         {
-          "hs_m": 2.1,
+          "hs_m": 2.2,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.5,
+          "swell_hs_m": 1.6,
           "swell_period_s": 10,
           "valid_at": "2026-12-20T23:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 1.4
+          "wind_wave_hs_m": 1.5
         },
         {
           "hs_m": 2.1,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.4,
-          "swell_period_s": 11,
+          "swell_hs_m": 1.5,
+          "swell_period_s": 10,
           "valid_at": "2026-12-21T00:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
@@ -1303,7 +1303,7 @@
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.4,
+          "swell_hs_m": 1.5,
           "swell_period_s": 10,
           "valid_at": "2026-12-21T01:00:00Z",
           "wave_dir_from_cardinal": "WNW",
@@ -1312,12 +1312,12 @@
           "wind_wave_hs_m": 1.3
         },
         {
-          "hs_m": 1.9,
+          "hs_m": 2.0,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 1.4,
-          "swell_period_s": 10,
+          "swell_period_s": 9,
           "valid_at": "2026-12-21T02:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
@@ -1325,39 +1325,52 @@
           "wind_wave_hs_m": 1.2
         },
         {
+          "hs_m": 1.9,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.3,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-21T03:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 9,
+          "wind_wave_hs_m": 1.1
+        },
+        {
           "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.4,
+          "swell_hs_m": 1.3,
           "swell_period_s": 9,
-          "valid_at": "2026-12-21T03:00:00Z",
+          "valid_at": "2026-12-21T04:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 9,
           "wind_wave_hs_m": 1.0
         },
         {
-          "hs_m": 1.7,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.4,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-21T04:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.9
-        },
-        {
           "hs_m": 1.6,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.4,
+          "swell_hs_m": 1.3,
           "swell_period_s": 9,
           "valid_at": "2026-12-21T05:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 9,
+          "wind_wave_hs_m": 0.8
+        },
+        {
+          "hs_m": 1.5,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.4,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-21T06:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
           "wave_period_s": 9,
@@ -1368,21 +1381,8 @@
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.4,
-          "swell_period_s": 8,
-          "valid_at": "2026-12-21T06:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.6
-        },
-        {
-          "hs_m": 1.4,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
           "swell_hs_m": 1.3,
-          "swell_period_s": 8,
+          "swell_period_s": 9,
           "valid_at": "2026-12-21T07:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
@@ -1400,7 +1400,20 @@
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
           "wave_period_s": 9,
-          "wind_wave_hs_m": 0.5
+          "wind_wave_hs_m": 0.4
+        },
+        {
+          "hs_m": 1.3,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.3,
+          "swell_period_s": 8,
+          "valid_at": "2026-12-21T09:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 10,
+          "wind_wave_hs_m": 0.2
         },
         {
           "hs_m": 1.3,
@@ -1409,313 +1422,300 @@
           "swell_dir_from_deg": 280,
           "swell_hs_m": 1.2,
           "swell_period_s": 8,
-          "valid_at": "2026-12-21T09:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.5
-        },
-        {
-          "hs_m": 1.4,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.2,
-          "swell_period_s": 8,
           "valid_at": "2026-12-21T10:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.7
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 9,
+          "wind_wave_hs_m": 0.3
         },
         {
-          "hs_m": 1.4,
+          "hs_m": 1.2,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 1.1,
-          "swell_period_s": 8,
+          "swell_period_s": 9,
           "valid_at": "2026-12-21T11:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 9,
+          "wind_wave_hs_m": 0.4
+        },
+        {
+          "hs_m": 1.2,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.0,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-21T12:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 0.6
+        },
+        {
+          "hs_m": 1.3,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.0,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-21T13:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 270,
           "wave_period_s": 8,
           "wind_wave_hs_m": 0.8
         },
         {
-          "hs_m": 1.5,
+          "hs_m": 1.4,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.1,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-21T12:00:00Z",
+          "swell_hs_m": 0.9,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-21T14:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 260,
+          "wave_dir_from_deg": 270,
           "wave_period_s": 7,
           "wind_wave_hs_m": 1.0
+        },
+        {
+          "hs_m": 1.5,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 0.8,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-21T15:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 270,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.2
+        },
+        {
+          "hs_m": 1.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 0.8,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-21T16:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.4
         },
         {
           "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 0.8,
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 0.7,
           "swell_period_s": 10,
-          "valid_at": "2026-12-21T13:00:00Z",
+          "valid_at": "2026-12-21T17:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
+          "wave_dir_from_deg": 280,
           "wave_period_s": 7,
+          "wind_wave_hs_m": 1.6
+        },
+        {
+          "hs_m": 1.9,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 0.7,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-21T18:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.8
+        },
+        {
+          "hs_m": 2.0,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 0.7,
+          "swell_period_s": 10,
+          "valid_at": "2026-12-21T19:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.8
+        },
+        {
+          "hs_m": 2.0,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 260,
+          "swell_hs_m": 0.7,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-21T20:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.8
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 260,
+          "swell_hs_m": 0.7,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-21T21:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.9
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 260,
+          "swell_hs_m": 0.9,
+          "swell_period_s": 8,
+          "valid_at": "2026-12-21T22:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.8
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.1,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-21T23:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.7
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.3,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T00:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.6
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.4,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T01:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.6
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.4,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T02:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.5
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.5,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T03:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.5
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.5,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T04:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.5
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.5,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T05:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.5
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.5,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T06:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 1.5
+        },
+        {
+          "hs_m": 2.1,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 1.5,
+          "swell_period_s": 9,
+          "valid_at": "2026-12-22T07:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 8,
           "wind_wave_hs_m": 1.4
         },
         {
           "hs_m": 2.0,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 0.5,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-21T14:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 7,
-          "wind_wave_hs_m": 1.8
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.3,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-21T15:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 7,
-          "wind_wave_hs_m": 2.2
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.5,
-          "swell_period_s": 12,
-          "valid_at": "2026-12-21T16:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 7,
-          "wind_wave_hs_m": 2.2
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.8,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-21T17:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 2.2
-        },
-        {
-          "hs_m": 2.4,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 260,
-          "swell_hs_m": 1.0,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-21T18:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 2.1
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 260,
-          "swell_hs_m": 1.2,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-21T19:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 2.0
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.3,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-21T20:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 1.9
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
           "swell_hs_m": 1.5,
           "swell_period_s": 9,
-          "valid_at": "2026-12-21T21:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 1.7
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-21T22:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 1.7
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-21T23:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.6
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.7,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-22T00:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.5
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.7,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-22T01:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.6
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.7,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-22T02:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.6
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.7,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-22T03:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.6
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-22T04:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 1.6
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 10,
-          "valid_at": "2026-12-22T05:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 1.6
-        },
-        {
-          "hs_m": 2.3,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-22T06:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 1.6
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 9,
-          "valid_at": "2026-12-22T07:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 1.5
-        },
-        {
-          "hs_m": 2.2,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
-          "swell_period_s": 9,
           "valid_at": "2026-12-22T08:00:00Z",
           "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 300,
+          "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.4
+          "wind_wave_hs_m": 1.3
         },
         {
-          "hs_m": 2.1,
+          "hs_m": 2.0,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -1723,9 +1723,9 @@
           "swell_period_s": 9,
           "valid_at": "2026-12-22T09:00:00Z",
           "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 300,
+          "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.3
+          "wind_wave_hs_m": 1.2
         },
         {
           "hs_m": 2.0,
@@ -1736,16 +1736,16 @@
           "swell_period_s": 9,
           "valid_at": "2026-12-22T10:00:00Z",
           "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 300,
+          "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.3
+          "wind_wave_hs_m": 1.2
         },
         {
-          "hs_m": 2.0,
+          "hs_m": 1.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.6,
+          "swell_hs_m": 1.5,
           "swell_period_s": 9,
           "valid_at": "2026-12-22T11:00:00Z",
           "wave_dir_from_cardinal": "WNW",
@@ -1764,7 +1764,7 @@
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.1
+          "wind_wave_hs_m": 1.2
         },
         {
           "hs_m": 1.9,
@@ -1784,16 +1784,16 @@
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.5,
+          "swell_hs_m": 1.4,
           "swell_period_s": 9,
           "valid_at": "2026-12-22T14:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.0
+          "wind_wave_hs_m": 1.1
         },
         {
-          "hs_m": 1.7,
+          "hs_m": 1.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -1803,23 +1803,23 @@
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 1.0
+          "wind_wave_hs_m": 1.1
         },
         {
           "hs_m": 1.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.4,
-          "swell_period_s": 8,
+          "swell_hs_m": 1.3,
+          "swell_period_s": 9,
           "valid_at": "2026-12-22T16:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 0.9
+          "wind_wave_hs_m": 1.1
         },
         {
-          "hs_m": 1.6,
+          "hs_m": 1.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -1829,33 +1829,33 @@
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 0.9
+          "wind_wave_hs_m": 1.1
         },
         {
           "hs_m": 1.6,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.3,
+          "swell_hs_m": 1.2,
           "swell_period_s": 8,
           "valid_at": "2026-12-22T18:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 0.8
+          "wind_wave_hs_m": 1.0
         },
         {
-          "hs_m": 1.5,
+          "hs_m": 1.6,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.3,
+          "swell_hs_m": 1.2,
           "swell_period_s": 8,
           "valid_at": "2026-12-22T19:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
           "wave_period_s": 8,
-          "wind_wave_hs_m": 0.8
+          "wind_wave_hs_m": 1.0
         },
         {
           "hs_m": 1.5,
@@ -1867,21 +1867,21 @@
           "valid_at": "2026-12-22T20:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.8
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 1.0
         },
         {
-          "hs_m": 1.4,
+          "hs_m": 1.5,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.2,
+          "swell_hs_m": 1.1,
           "swell_period_s": 8,
           "valid_at": "2026-12-22T21:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.8
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.9
         },
         {
           "hs_m": 1.4,
@@ -1893,11 +1893,11 @@
           "valid_at": "2026-12-22T22:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.9
         },
         {
-          "hs_m": 1.3,
+          "hs_m": 1.4,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -1906,20 +1906,20 @@
           "valid_at": "2026-12-22T23:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.7
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.8
         },
         {
           "hs_m": 1.3,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 1.0,
-          "swell_period_s": 8,
+          "swell_hs_m": 1.1,
+          "swell_period_s": 7,
           "valid_at": "2026-12-23T00:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
+          "wave_period_s": 7,
           "wind_wave_hs_m": 0.7
         },
         {
@@ -1928,11 +1928,24 @@
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 1.0,
-          "swell_period_s": 8,
+          "swell_period_s": 7,
           "valid_at": "2026-12-23T01:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.6
+        },
+        {
+          "hs_m": 1.2,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 1.0,
+          "swell_period_s": 7,
+          "valid_at": "2026-12-23T02:00:00Z",
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
           "wind_wave_hs_m": 0.6
         },
         {
@@ -1941,24 +1954,24 @@
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 1.0,
-          "swell_period_s": 8,
-          "valid_at": "2026-12-23T02:00:00Z",
+          "swell_period_s": 7,
+          "valid_at": "2026-12-23T03:00:00Z",
           "wave_dir_from_cardinal": "WNW",
           "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.6
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.5
         },
         {
           "hs_m": 1.1,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 0.9,
-          "swell_period_s": 8,
-          "valid_at": "2026-12-23T03:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
+          "swell_hs_m": 1.0,
+          "swell_period_s": 7,
+          "valid_at": "2026-12-23T04:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 7,
           "wind_wave_hs_m": 0.5
         },
         {
@@ -1968,10 +1981,10 @@
           "swell_dir_from_deg": 280,
           "swell_hs_m": 0.9,
           "swell_period_s": 7,
-          "valid_at": "2026-12-23T04:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
+          "valid_at": "2026-12-23T05:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 7,
           "wind_wave_hs_m": 0.4
         },
         {
@@ -1981,40 +1994,27 @@
           "swell_dir_from_deg": 280,
           "swell_hs_m": 0.9,
           "swell_period_s": 7,
-          "valid_at": "2026-12-23T05:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.3
-        },
-        {
-          "hs_m": 0.9,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 0.8,
-          "swell_period_s": 7,
           "valid_at": "2026-12-23T06:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.3
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.4
         },
         {
           "hs_m": 0.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
-          "swell_hs_m": 0.8,
+          "swell_hs_m": 0.9,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T07:00:00Z",
-          "wave_dir_from_cardinal": "WNW",
-          "wave_dir_from_deg": 290,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.2
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.4
         },
         {
-          "hs_m": 0.8,
+          "hs_m": 0.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -2023,11 +2023,11 @@
           "valid_at": "2026-12-23T08:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.1
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.4
         },
         {
-          "hs_m": 0.8,
+          "hs_m": 0.9,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
@@ -2036,8 +2036,21 @@
           "valid_at": "2026-12-23T09:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.1
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
+        },
+        {
+          "hs_m": 0.8,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 280,
+          "swell_hs_m": 0.8,
+          "swell_period_s": 7,
+          "valid_at": "2026-12-23T10:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
           "hs_m": 0.8,
@@ -2046,50 +2059,37 @@
           "swell_dir_from_deg": 280,
           "swell_hs_m": 0.7,
           "swell_period_s": 7,
-          "valid_at": "2026-12-23T10:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.1
-        },
-        {
-          "hs_m": 0.7,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
-          "swell_hs_m": 0.7,
-          "swell_period_s": 7,
           "valid_at": "2026-12-23T11:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
-          "hs_m": 0.7,
+          "hs_m": 0.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 0.7,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T12:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 8,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
-          "hs_m": 0.7,
+          "hs_m": 0.8,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 0.7,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T13:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
           "hs_m": 0.7,
@@ -2099,101 +2099,75 @@
           "swell_hs_m": 0.6,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T14:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
-          "hs_m": 0.6,
+          "hs_m": 0.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 0.6,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T15:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
-          "hs_m": 0.6,
+          "hs_m": 0.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 280,
           "swell_hs_m": 0.6,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T16:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
-          "hs_m": 0.6,
+          "hs_m": 0.7,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
+          "swell_dir_from_deg": 270,
           "swell_hs_m": 0.6,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T17:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
           "hs_m": 0.6,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
+          "swell_dir_from_deg": 270,
           "swell_hs_m": 0.6,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T18:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
+          "wave_dir_from_cardinal": "WNW",
+          "wave_dir_from_deg": 290,
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.3
         },
         {
           "hs_m": 0.6,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 280,
+          "swell_dir_from_deg": 270,
           "swell_hs_m": 0.6,
           "swell_period_s": 7,
           "valid_at": "2026-12-23T19:00:00Z",
           "wave_dir_from_cardinal": "W",
           "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
-        },
-        {
-          "hs_m": 0.6,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.6,
-          "swell_period_s": 7,
-          "valid_at": "2026-12-23T20:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
-        },
-        {
-          "hs_m": 0.6,
-          "label": "fct",
-          "swell_dir_from_cardinal": "W",
-          "swell_dir_from_deg": 270,
-          "swell_hs_m": 0.6,
-          "swell_period_s": 7,
-          "valid_at": "2026-12-23T21:00:00Z",
-          "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 280,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.0
+          "wave_period_s": 7,
+          "wind_wave_hs_m": 0.2
         },
         {
           "hs_m": 0.6,
@@ -2202,29 +2176,55 @@
           "swell_dir_from_deg": 270,
           "swell_hs_m": 0.5,
           "swell_period_s": 7,
-          "valid_at": "2026-12-23T22:00:00Z",
+          "valid_at": "2026-12-23T20:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 9,
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 8,
           "wind_wave_hs_m": 0.1
         },
         {
-          "hs_m": 0.5,
+          "hs_m": 0.6,
           "label": "fct",
           "swell_dir_from_cardinal": "W",
           "swell_dir_from_deg": 270,
           "swell_hs_m": 0.5,
           "swell_period_s": 8,
+          "valid_at": "2026-12-23T21:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 0.1
+        },
+        {
+          "hs_m": 0.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 0.6,
+          "swell_period_s": 8,
+          "valid_at": "2026-12-23T22:00:00Z",
+          "wave_dir_from_cardinal": "W",
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 0.1
+        },
+        {
+          "hs_m": 0.6,
+          "label": "fct",
+          "swell_dir_from_cardinal": "W",
+          "swell_dir_from_deg": 270,
+          "swell_hs_m": 0.6,
+          "swell_period_s": 8,
           "valid_at": "2026-12-23T23:00:00Z",
           "wave_dir_from_cardinal": "W",
-          "wave_dir_from_deg": 270,
-          "wave_period_s": 9,
-          "wind_wave_hs_m": 0.1
+          "wave_dir_from_deg": 280,
+          "wave_period_s": 8,
+          "wind_wave_hs_m": 0.0
         }
       ],
       "source": "Open-Meteo Marine (marine-api.open-meteo.com) — free endpoint, non-commercial use, data CC-BY-4.0; underlying wave models: Météo-France wave, ECMWF WAM, NOAA GFS Wave. Attribution required.",
-      "source_available_at": "2026-12-17T00:04:37Z",
-      "source_run_at": "2026-12-16T12:00:00Z",
+      "source_available_at": "2026-12-17T12:05:32Z",
+      "source_run_at": "2026-12-17T00:00:00Z",
       "status": "fresh",
       "units": {
         "hs_m": "m (0.1)",
@@ -2275,7 +2275,7 @@
         "values": "fct"
       },
       "metadata_reason": null,
-      "metadata_retrieved_at": "2026-12-17T11:17:08Z",
+      "metadata_retrieved_at": "2026-12-17T12:17:07Z",
       "metadata_url": "https://api.open-meteo.com/data/meteofrance_arome_france_hd/static/meta.json",
       "metadata_verified": true,
       "model": "meteofrance_arome_france_hd",
@@ -2290,7 +2290,7 @@
         }
       ],
       "request_url": "https://api.open-meteo.com/v1/forecast?latitude=49.18&longitude=-2.11&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&models=meteofrance_arome_france_hd&wind_speed_unit=kn&timezone=UTC&forecast_days=7",
-      "retrieved_at": "2026-12-17T11:17:08Z",
+      "retrieved_at": "2026-12-17T12:17:07Z",
       "sample": {
         "lat": 49.18,
         "lon": -2.11
@@ -2348,8 +2348,8 @@
           "gust_kt": 13,
           "label": "fct",
           "valid_at": "2026-12-17T06:00:00Z",
-          "wind_dir_from_cardinal": "SW",
-          "wind_dir_from_deg": 230,
+          "wind_dir_from_cardinal": "SSW",
+          "wind_dir_from_deg": 210,
           "wind_kt": 6
         },
         {
@@ -2369,15 +2369,15 @@
           "wind_kt": 6
         },
         {
-          "gust_kt": 12,
+          "gust_kt": 13,
           "label": "fct",
           "valid_at": "2026-12-17T09:00:00Z",
           "wind_dir_from_cardinal": "SSW",
           "wind_dir_from_deg": 210,
-          "wind_kt": 7
+          "wind_kt": 6
         },
         {
-          "gust_kt": 13,
+          "gust_kt": 12,
           "label": "fct",
           "valid_at": "2026-12-17T10:00:00Z",
           "wind_dir_from_cardinal": "SSW",
@@ -2398,7 +2398,7 @@
           "valid_at": "2026-12-17T12:00:00Z",
           "wind_dir_from_cardinal": "S",
           "wind_dir_from_deg": 190,
-          "wind_kt": 8
+          "wind_kt": 7
         },
         {
           "gust_kt": 14,
@@ -2409,7 +2409,7 @@
           "wind_kt": 8
         },
         {
-          "gust_kt": 15,
+          "gust_kt": 14,
           "label": "fct",
           "valid_at": "2026-12-17T14:00:00Z",
           "wind_dir_from_cardinal": "S",
@@ -2433,11 +2433,11 @@
           "wind_kt": 8
         },
         {
-          "gust_kt": 15,
+          "gust_kt": 16,
           "label": "fct",
           "valid_at": "2026-12-17T17:00:00Z",
           "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 180,
+          "wind_dir_from_deg": 170,
           "wind_kt": 8
         },
         {
@@ -2446,14 +2446,14 @@
           "valid_at": "2026-12-17T18:00:00Z",
           "wind_dir_from_cardinal": "S",
           "wind_dir_from_deg": 170,
-          "wind_kt": 8
+          "wind_kt": 9
         },
         {
           "gust_kt": 17,
           "label": "fct",
           "valid_at": "2026-12-17T19:00:00Z",
           "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 180,
+          "wind_dir_from_deg": 170,
           "wind_kt": 9
         },
         {
@@ -2461,11 +2461,11 @@
           "label": "fct",
           "valid_at": "2026-12-17T20:00:00Z",
           "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 180,
+          "wind_dir_from_deg": 170,
           "wind_kt": 10
         },
         {
-          "gust_kt": 20,
+          "gust_kt": 19,
           "label": "fct",
           "valid_at": "2026-12-17T21:00:00Z",
           "wind_dir_from_cardinal": "S",
@@ -2473,7 +2473,7 @@
           "wind_kt": 10
         },
         {
-          "gust_kt": 20,
+          "gust_kt": 19,
           "label": "fct",
           "valid_at": "2026-12-17T22:00:00Z",
           "wind_dir_from_cardinal": "S",
@@ -2485,7 +2485,7 @@
           "label": "fct",
           "valid_at": "2026-12-17T23:00:00Z",
           "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 180,
+          "wind_dir_from_deg": 170,
           "wind_kt": 11
         },
         {
@@ -2497,12 +2497,12 @@
           "wind_kt": 11
         },
         {
-          "gust_kt": 22,
+          "gust_kt": 21,
           "label": "fct",
           "valid_at": "2026-12-18T01:00:00Z",
           "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 180,
-          "wind_kt": 12
+          "wind_dir_from_deg": 170,
+          "wind_kt": 11
         },
         {
           "gust_kt": 22,
@@ -2510,10 +2510,10 @@
           "valid_at": "2026-12-18T02:00:00Z",
           "wind_dir_from_cardinal": "S",
           "wind_dir_from_deg": 180,
-          "wind_kt": 12
+          "wind_kt": 11
         },
         {
-          "gust_kt": 22,
+          "gust_kt": 23,
           "label": "fct",
           "valid_at": "2026-12-18T03:00:00Z",
           "wind_dir_from_cardinal": "S",
@@ -2521,59 +2521,59 @@
           "wind_kt": 12
         },
         {
-          "gust_kt": 22,
+          "gust_kt": 23,
           "label": "fct",
           "valid_at": "2026-12-18T04:00:00Z",
-          "wind_dir_from_cardinal": "SSW",
-          "wind_dir_from_deg": 210,
-          "wind_kt": 10
-        },
-        {
-          "gust_kt": 17,
-          "label": "fct",
-          "valid_at": "2026-12-18T05:00:00Z",
           "wind_dir_from_cardinal": "SW",
           "wind_dir_from_deg": 220,
-          "wind_kt": 4
+          "wind_kt": 9
         },
         {
-          "gust_kt": 9,
+          "gust_kt": 16,
+          "label": "fct",
+          "valid_at": "2026-12-18T05:00:00Z",
+          "wind_dir_from_cardinal": "WSW",
+          "wind_dir_from_deg": 240,
+          "wind_kt": 6
+        },
+        {
+          "gust_kt": 11,
           "label": "fct",
           "valid_at": "2026-12-18T06:00:00Z",
-          "wind_dir_from_cardinal": "SSW",
-          "wind_dir_from_deg": 200,
-          "wind_kt": 4
-        },
-        {
-          "gust_kt": 15,
-          "label": "fct",
-          "valid_at": "2026-12-18T07:00:00Z",
-          "wind_dir_from_cardinal": "WNW",
-          "wind_dir_from_deg": 300,
+          "wind_dir_from_cardinal": "SW",
+          "wind_dir_from_deg": 230,
           "wind_kt": 5
         },
         {
-          "gust_kt": 9,
+          "gust_kt": 12,
+          "label": "fct",
+          "valid_at": "2026-12-18T07:00:00Z",
+          "wind_dir_from_cardinal": "SW",
+          "wind_dir_from_deg": 230,
+          "wind_kt": 7
+        },
+        {
+          "gust_kt": 12,
           "label": "fct",
           "valid_at": "2026-12-18T08:00:00Z",
-          "wind_dir_from_cardinal": "W",
-          "wind_dir_from_deg": 270,
+          "wind_dir_from_cardinal": "NW",
+          "wind_dir_from_deg": 320,
           "wind_kt": 3
+        },
+        {
+          "gust_kt": 5,
+          "label": "fct",
+          "valid_at": "2026-12-18T09:00:00Z",
+          "wind_dir_from_cardinal": "WNW",
+          "wind_dir_from_deg": 300,
+          "wind_kt": 1
         },
         {
           "gust_kt": 7,
           "label": "fct",
-          "valid_at": "2026-12-18T09:00:00Z",
-          "wind_dir_from_cardinal": "W",
-          "wind_dir_from_deg": 280,
-          "wind_kt": 4
-        },
-        {
-          "gust_kt": 9,
-          "label": "fct",
           "valid_at": "2026-12-18T10:00:00Z",
-          "wind_dir_from_cardinal": "W",
-          "wind_dir_from_deg": 270,
+          "wind_dir_from_cardinal": "WNW",
+          "wind_dir_from_deg": 290,
           "wind_kt": 4
         },
         {
@@ -2581,71 +2581,71 @@
           "label": "fct",
           "valid_at": "2026-12-18T11:00:00Z",
           "wind_dir_from_cardinal": "W",
+          "wind_dir_from_deg": 280,
+          "wind_kt": 5
+        },
+        {
+          "gust_kt": 10,
+          "label": "fct",
+          "valid_at": "2026-12-18T12:00:00Z",
+          "wind_dir_from_cardinal": "W",
           "wind_dir_from_deg": 270,
           "wind_kt": 5
         },
         {
-          "gust_kt": 11,
+          "gust_kt": 10,
           "label": "fct",
-          "valid_at": "2026-12-18T12:00:00Z",
-          "wind_dir_from_cardinal": "WSW",
-          "wind_dir_from_deg": 250,
+          "valid_at": "2026-12-18T13:00:00Z",
+          "wind_dir_from_cardinal": "W",
+          "wind_dir_from_deg": 260,
           "wind_kt": 6
         },
         {
-          "gust_kt": 14,
-          "label": "fct",
-          "valid_at": "2026-12-18T13:00:00Z",
-          "wind_dir_from_cardinal": "WSW",
-          "wind_dir_from_deg": 240,
-          "wind_kt": 8
-        },
-        {
-          "gust_kt": 14,
+          "gust_kt": 10,
           "label": "fct",
           "valid_at": "2026-12-18T14:00:00Z",
-          "wind_dir_from_cardinal": "SW",
-          "wind_dir_from_deg": 230,
-          "wind_kt": 8
+          "wind_dir_from_cardinal": "W",
+          "wind_dir_from_deg": 260,
+          "wind_kt": 6
         },
         {
           "gust_kt": 14,
           "label": "fct",
           "valid_at": "2026-12-18T15:00:00Z",
           "wind_dir_from_cardinal": "WSW",
-          "wind_dir_from_deg": 250,
+          "wind_dir_from_deg": 240,
           "wind_kt": 7
         },
         {
           "gust_kt": 14,
           "label": "fct",
           "valid_at": "2026-12-18T16:00:00Z",
-          "wind_dir_from_cardinal": "SW",
-          "wind_dir_from_deg": 220,
-          "wind_kt": 7
-        },
-        {
-          "gust_kt": 13,
-          "label": "fct",
-          "valid_at": "2026-12-18T17:00:00Z",
-          "wind_dir_from_cardinal": "SW",
-          "wind_dir_from_deg": 220,
-          "wind_kt": 7
+          "wind_dir_from_cardinal": "W",
+          "wind_dir_from_deg": 260,
+          "wind_kt": 3
         },
         {
           "gust_kt": 14,
           "label": "fct",
-          "valid_at": "2026-12-18T18:00:00Z",
-          "wind_dir_from_cardinal": "SSW",
-          "wind_dir_from_deg": 210,
+          "valid_at": "2026-12-18T17:00:00Z",
+          "wind_dir_from_cardinal": "SW",
+          "wind_dir_from_deg": 220,
           "wind_kt": 8
         },
         {
-          "gust_kt": 16,
+          "gust_kt": 15,
+          "label": "fct",
+          "valid_at": "2026-12-18T18:00:00Z",
+          "wind_dir_from_cardinal": "SW",
+          "wind_dir_from_deg": 220,
+          "wind_kt": 9
+        },
+        {
+          "gust_kt": 17,
           "label": "fct",
           "valid_at": "2026-12-18T19:00:00Z",
           "wind_dir_from_cardinal": "SSW",
-          "wind_dir_from_deg": 200,
+          "wind_dir_from_deg": 210,
           "wind_kt": 9
         },
         {
@@ -2657,23 +2657,23 @@
           "wind_kt": 11
         },
         {
-          "gust_kt": 20,
+          "gust_kt": 19,
           "label": "fct",
           "valid_at": "2026-12-18T21:00:00Z",
-          "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 190,
-          "wind_kt": 11
+          "wind_dir_from_cardinal": "SSW",
+          "wind_dir_from_deg": 200,
+          "wind_kt": 10
         },
         {
           "gust_kt": 20,
           "label": "fct",
           "valid_at": "2026-12-18T22:00:00Z",
           "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 170,
+          "wind_dir_from_deg": 180,
           "wind_kt": 11
         },
         {
-          "gust_kt": 22,
+          "gust_kt": 23,
           "label": "fct",
           "valid_at": "2026-12-18T23:00:00Z",
           "wind_dir_from_cardinal": "S",
@@ -2681,23 +2681,23 @@
           "wind_kt": 12
         },
         {
-          "gust_kt": 25,
+          "gust_kt": 24,
           "label": "fct",
           "valid_at": "2026-12-19T00:00:00Z",
+          "wind_dir_from_cardinal": "S",
+          "wind_dir_from_deg": 180,
+          "wind_kt": 12
+        },
+        {
+          "gust_kt": 25,
+          "label": "fct",
+          "valid_at": "2026-12-19T01:00:00Z",
           "wind_dir_from_cardinal": "S",
           "wind_dir_from_deg": 180,
           "wind_kt": 13
         },
         {
-          "gust_kt": 27,
-          "label": "fct",
-          "valid_at": "2026-12-19T01:00:00Z",
-          "wind_dir_from_cardinal": "S",
-          "wind_dir_from_deg": 180,
-          "wind_kt": 14
-        },
-        {
-          "gust_kt": 26,
+          "gust_kt": 25,
           "label": "fct",
           "valid_at": "2026-12-19T02:00:00Z",
           "wind_dir_from_cardinal": "S",
@@ -2710,14 +2710,14 @@
           "valid_at": "2026-12-19T03:00:00Z",
           "wind_dir_from_cardinal": "SW",
           "wind_dir_from_deg": 230,
-          "wind_kt": 8
+          "wind_kt": 9
         },
         {
-          "gust_kt": 16,
+          "gust_kt": 17,
           "label": "fct",
           "valid_at": "2026-12-19T04:00:00Z",
-          "wind_dir_from_cardinal": "SW",
-          "wind_dir_from_deg": 230,
+          "wind_dir_from_cardinal": "WSW",
+          "wind_dir_from_deg": 240,
           "wind_kt": 9
         },
         {
@@ -2725,40 +2725,40 @@
           "label": "fct",
           "valid_at": "2026-12-19T05:00:00Z",
           "wind_dir_from_cardinal": "SW",
-          "wind_dir_from_deg": 230,
-          "wind_kt": 10
+          "wind_dir_from_deg": 220,
+          "wind_kt": 9
         },
         {
-          "gust_kt": 19,
+          "gust_kt": 18,
           "label": "fct",
           "valid_at": "2026-12-19T06:00:00Z",
           "wind_dir_from_cardinal": "SW",
           "wind_dir_from_deg": 220,
-          "wind_kt": 7
+          "wind_kt": 10
         },
         {
-          "gust_kt": null,
+          "gust_kt": 18,
           "label": "fct",
           "valid_at": "2026-12-19T07:00:00Z",
-          "wind_dir_from_cardinal": null,
-          "wind_dir_from_deg": null,
-          "wind_kt": null
+          "wind_dir_from_cardinal": "SW",
+          "wind_dir_from_deg": 230,
+          "wind_kt": 10
         },
         {
-          "gust_kt": null,
+          "gust_kt": 23,
           "label": "fct",
           "valid_at": "2026-12-19T08:00:00Z",
-          "wind_dir_from_cardinal": null,
-          "wind_dir_from_deg": null,
-          "wind_kt": null
+          "wind_dir_from_cardinal": "WSW",
+          "wind_dir_from_deg": 240,
+          "wind_kt": 10
         },
         {
-          "gust_kt": null,
+          "gust_kt": 20,
           "label": "fct",
           "valid_at": "2026-12-19T09:00:00Z",
-          "wind_dir_from_cardinal": null,
-          "wind_dir_from_deg": null,
-          "wind_kt": null
+          "wind_dir_from_cardinal": "SW",
+          "wind_dir_from_deg": 230,
+          "wind_kt": 12
         },
         {
           "gust_kt": null,
@@ -3642,8 +3642,8 @@
         }
       ],
       "source": "Open-Meteo (open-meteo.com) — free endpoint, non-commercial use, data CC-BY-4.0; underlying models: Météo-France AROME, ECMWF IFS, NOAA GFS. Attribution required.",
-      "source_available_at": "2026-12-17T05:47:52Z",
-      "source_run_at": "2026-12-17T03:00:00Z",
+      "source_available_at": "2026-12-17T11:20:26Z",
+      "source_run_at": "2026-12-17T06:00:00Z",
       "status": "fresh",
       "units": {
         "gust_kt": "kt (integer)",
@@ -3666,7 +3666,7 @@
     "run_stale_intervals": 4,
     "target_refresh": "hourly"
   },
-  "generated_at": "2026-12-17T11:17:08Z",
+  "generated_at": "2026-12-17T12:17:07Z",
   "limitations": "Single explicit provider point; no local interpolation by Hermes (brief §7). Provider-side post-processing/interpolation is not disclosed by the API. Model identity is preserved per series — series from different models are never stitched into one homogeneous forecast. Providers are never averaged.",
   "note": "Weekend weather + sea-state context for the planner. This snapshot is refreshed ONLY by refresh_conditions.py (updates conditions data, never route geometry). Every value is FCT (forecast/model output) from an explicitly named model, with retrieval + model-run timestamps so freshness is auditable. Tide has no approved source and stays unavailable. Planning context only — not a navigation product and not a go/no-go decision.",
   "provenance_policy": {
