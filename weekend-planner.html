@@ -197,7 +197,7 @@
       color: #7b1d1d;
       font-size: 0.85rem;
     }
-    #planner-map { min-height: 100dvh; width: 100%; }
+    #planner-map { position: sticky; top: 0; height: 100dvh; width: 100%; }
     .maplibregl-ctrl-attrib { font-size: 10px; }
 
     @media (max-width: 700px) {
@@ -213,7 +213,7 @@
       }
       h1 { font-size: 1.2rem; }
       .notice, .nonauth, #conditions-note { padding: 8px 10px; font-size: 0.76rem; }
-      #planner-map { min-height: 48dvh; flex: 1 1 auto; }
+      #planner-map { position: static; height: auto; min-height: 48dvh; flex: 1 1 auto; }
     }
     @media (prefers-color-scheme: dark) {
       :root { color: #edf2f4; background: #11181d; }
