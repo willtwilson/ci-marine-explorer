@@ -342,6 +342,75 @@ function renderDimension(container, key, dim) {
   }
 }
 
+// Initial bearing (degrees true) from point A to B, [lon, lat] pairs.
+function bearingDeg(a, b) {
+  const lat1 = a[1] * Math.PI / 180, lat2 = b[1] * Math.PI / 180;
+  const dLon = (b[0] - a[0]) * Math.PI / 180;
+  const y = Math.sin(dLon) * Math.cos(lat2);
+  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+
+// Comfort score — port of src/boating/comfort_score.py (aura). Keep the two in
+// step: same weights, same thresholds, same "drop what you don't have" rule.
+const COMFORT_WEIGHTS = Object.freeze({
+  sea_height: 0.26, steepness: 0.14, direction: 0.12, wind: 0.14,
+  gust: 0.08, swell: 0.14,
+});
+const AURA_LOA_M = 13.25;
+
+function comfortRamp(value, good, bad) {
+  if (good === bad) return 100;
+  return Math.max(0, Math.min(100, 100 * (bad - value) / (bad - good)));
+}
+
+function comfortAngle(a, b) {
+  const d = Math.abs((a - b) % 360);
+  return d <= 180 ? d : 360 - d;
+}
+
+function comfortScore(sample, { courseDeg, speedKt, distanceNm, loaM = AURA_LOA_M }) {
+  const ref = 0.09 * loaM;
+  const parts = {};
+  const add = (k, v) => { if (v != null && Number.isFinite(v)) parts[k] = Math.max(0, Math.min(100, v)); };
+
+  if (sample.hs_m != null) add('sea_height', comfortRamp(sample.hs_m, 0.5 * ref, 2.0 * ref));
+  if (sample.hs_m != null && sample.wave_period_s) {
+    const st = sample.hs_m / (1.56 * sample.wave_period_s * sample.wave_period_s);
+    add('steepness', comfortRamp(st, 0.020, 0.060));
+  }
+  if (sample.wave_dir_from_deg != null) {
+    const rel = comfortAngle(sample.wave_dir_from_deg, courseDeg);
+    const head = Math.cos(rel * Math.PI / 180);
+    const beam = Math.abs(Math.sin(rel * Math.PI / 180));
+    const discomfort = 0.55 * Math.max(head, 0) + 0.45 * beam + 0.25 * Math.max(-head, 0);
+    add('direction', 100 * (1 - discomfort));
+  }
+  if (sample.wind_kt != null) add('wind', comfortRamp(sample.wind_kt, 12, 30));
+  if (sample.gust_kt != null) add('gust', comfortRamp(sample.gust_kt, 16, 35));
+  if (sample.swell_hs_m != null) {
+    let base = comfortRamp(sample.swell_hs_m, 0.5 * ref, 2.2 * ref);
+    if (sample.swell_period_s) {
+      base *= 0.75 + 0.25 * Math.max(0, Math.min(1, (sample.swell_period_s - 5) / 4));
+    }
+    add('swell', base);
+  }
+
+  const keys = Object.keys(parts);
+  if (!keys.length) return null;
+  let total = 0, wsum = 0;
+  for (const k of keys) { total += parts[k] * COMFORT_WEIGHTS[k]; wsum += COMFORT_WEIGHTS[k]; }
+  total /= wsum;
+  if (Number.isFinite(distanceNm) && Number.isFinite(speedKt) && speedKt > 0) {
+    const hours = distanceNm / speedKt;
+    total -= Math.min(12, Math.max(0, hours - 1) * 2);
+  }
+  total = Math.max(0, Math.min(100, total));
+  const band = total >= 80 ? 'comfortable' : total >= 60 ? 'lively'
+    : total >= 40 ? 'uncomfortable' : 'rough';
+  return { score: Math.round(total * 10) / 10, band, components: parts };
+}
+
 function nextHourLocal() {
   const d = new Date();
   d.setMinutes(0, 0, 0);
@@ -436,6 +505,33 @@ function refreshPassageCheck() {
       + `(${humanHours(hours)} @ ${speed} kn) — wind ${fmtW(wArr)}, ${fmtS(sArr)}`);
   }
   addRow(out, 'Limits (planning, editable)', `wind ${L.wind_kt} kt · gust ${L.gust_kt} kt · Hs ${L.hs_m} m`);
+  // Comfort score (same model as src/boating/comfort_score.py), departure and
+  // arrival. Weakest component named so the number is explainable.
+  const comfortSample = (w, s2) => ({
+    wind_kt: w && w.wind_kt, gust_kt: w && w.gust_kt,
+    wind_dir_from_deg: w && w.wind_dir_from_deg,
+    hs_m: s2 && s2.hs_m, wave_period_s: s2 && s2.wave_period_s,
+    wave_dir_from_deg: s2 && s2.wave_dir_from_deg,
+    swell_hs_m: s2 && s2.swell_hs_m, swell_period_s: s2 && s2.swell_period_s,
+  });
+  const distNm = typeof props.distance_km === 'number' ? props.distance_km / KM_PER_NM : null;
+  const describe = (c) => {
+    if (!c) return 'no data';
+    const weakest = Object.entries(c.components).sort((a, b) => a[1] - b[1])[0];
+    const weakTxt = weakest ? ` (weakest: ${weakest[0]} ${Math.round(weakest[1])}/100)` : '';
+    return `${c.score} — ${c.band}${weakTxt}`;
+  };
+  if (Number.isFinite(props.course_deg)) {
+    const depC = comfortScore(comfortSample(wDep, sDep),
+      { courseDeg: props.course_deg, speedKt: speed, distanceNm: distNm });
+    addRow(out, 'Comfort at departure', describe(depC));
+    if (wArr && sArr) {
+      const arrC = comfortScore(comfortSample(wArr, sArr),
+        { courseDeg: props.course_deg, speedKt: speed, distanceNm: distNm });
+      addRow(out, 'Comfort at arrival', describe(arrC));
+    }
+  }
+
   if (!exceeds.length) {
     addRow(out, 'Result', 'Within the planning limits at departure and arrival.');
   } else {
@@ -638,7 +734,8 @@ function renderGuideDestination(bundle, origin, destination, ext) {
   addRow(metricsEl, 'Planning ETA', km != null
     ? `${humanHours(km / (speedKnots * KM_PER_NM))} @ ${speedKnots} kn` : '—');
   addRow(metricsEl, 'Route', 'No validated route — straight line only');
-  PLANNER_STATE.feature = { distance_km: km, distance_nm: km != null ? km / KM_PER_NM : null };
+  PLANNER_STATE.feature = { distance_km: km, distance_nm: km != null ? km / KM_PER_NM : null,
+    course_deg: originPt && km != null ? bearingDeg(originPt, [ext.lon, ext.lat]) : null };
   refreshPassageCheck();
 
   const diagEl = $('planner-diagnostic');
@@ -804,7 +901,8 @@ function renderRoute(mapInstance, bundle, origin, destination) {
       'passage.');
   }
 
-  PLANNER_STATE.feature = props;
+  PLANNER_STATE.feature = Object.assign({}, props, {
+    course_deg: bearingDeg(coords[0], coords[coords.length - 1]) });
   refreshPassageCheck();
 
   // Fit the camera to the canonical geometry.
