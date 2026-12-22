@@ -20,6 +20,15 @@
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.9.0/dist/maplibre-gl.mjs';
 import { validateBundle, haversineKm, initialBearing } from './app.js';
 
+// Band colours, with a short RGB ramp across each threshold so a colour change
+// reads as a fade rather than a cut.
+const TRAFFIC_STOPS = [
+  { at: 60, lo: [217, 48, 37], hi: [249, 171, 0] },   // red -> amber
+  { at: 80, lo: [249, 171, 0], hi: [24, 128, 56] },   // amber -> green
+];
+const TRAFFIC_RED = '#d93025', TRAFFIC_AMBER = '#f9ab00', TRAFFIC_GREEN = '#188038';
+const TRAFFIC_FEATHER = 3;
+
 const PLANNER_CONFIG = Object.freeze({
   basemap: {
     provider: 'OpenFreeMap',
@@ -532,6 +541,17 @@ function buildTrafficLine(segs, stepNm) {
       geometry: { type: 'LineString', coordinates: chain } },
     gradient,
   };
+}
+
+function trafficColour(score) {
+  for (const st of TRAFFIC_STOPS) {
+    if (Math.abs(score - st.at) <= TRAFFIC_FEATHER) {
+      const t = (score - (st.at - TRAFFIC_FEATHER)) / (2 * TRAFFIC_FEATHER);
+      const c = st.lo.map((v, i) => Math.round(v + (st.hi[i] - v) * t));
+      return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+    }
+  }
+  return score >= 80 ? TRAFFIC_GREEN : score >= 60 ? TRAFFIC_AMBER : TRAFFIC_RED;
 }
 
 // On-map key, so a screenshot explains itself the way a traffic map does.
