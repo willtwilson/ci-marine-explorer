@@ -64,7 +64,7 @@ const PLANNER_CONFIG = Object.freeze({
 // Latest bundle/conditions/route the passage check reads. Kept in one object
 // so the departure-time handler can re-run the check without re-rendering.
 const PLANNER_STATE = { bundle: null, conditions: null, feature: null,
-  segments: null };
+  segments: null, pilotageMarks: null };
 
 const KM_PER_NM = 1.852;
 
@@ -944,6 +944,10 @@ function clearRoute(mapInstance) {
     mapInstance.getSource(endpointSourceId).setData({
       type: 'FeatureCollection', features: [] });
   }
+  if (mapInstance.getSource('planner-pilotage-marks')) {
+    mapInstance.getSource('planner-pilotage-marks').setData({
+      type: 'FeatureCollection', features: [] });
+  }
 }
 
 // Destination imported from the Digimap marina guide export: coordinates only,
@@ -1136,6 +1140,14 @@ function renderRoute(mapInstance, bundle, origin, destination) {
   }
   if (props.reason === 'pilotage_route') {
     diagEl.hidden = false;
+    const allMarks = (PLANNER_STATE.pilotageMarks
+      && PLANNER_STATE.pilotageMarks.features) || [];
+    const routeName = props.src_id === 'Elizabeth Marina'
+      ? props.dst_id : props.src_id;
+    mapInstance.getSource('planner-pilotage-marks').setData({
+      type: 'FeatureCollection',
+      features: allMarks.filter((f) => f.properties.route === routeName),
+    });
     setText('planner-diagnostic-txt',
       'Pilotage route: waypoints follow the published pilotage notes for this ' +
       'reef, not a graph route. It is a planning sketch — the approach marks, ' +
@@ -1347,6 +1359,32 @@ function addPlannerMap() {
         'line-opacity': 0,
       },
     });
+    map.addSource('planner-pilotage-marks', {
+      type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({
+      id: 'planner-pilotage-marks-point', type: 'circle',
+      source: 'planner-pilotage-marks',
+      paint: {
+        'circle-radius': 4, 'circle-color': '#6b3fa0',
+        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.2,
+      },
+    });
+    map.addLayer({
+      id: 'planner-pilotage-marks-label', type: 'symbol',
+      source: 'planner-pilotage-marks',
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': 11,
+        'text-offset': [0, 0.9],
+        'text-anchor': 'top',
+        'text-max-width': 10,
+      },
+      paint: {
+        'text-color': '#3d1f6b',
+        'text-halo-color': '#ffffff',
+        'text-halo-width': 1.4,
+      },
+    });
     map.addLayer({
       id: 'planner-endpoints', type: 'circle', source: endpointSourceId,
       paint: {
@@ -1460,13 +1498,22 @@ async function loadPlannerBundle() {
   } catch (_e) {
     guideRoutes = null;
   }
+  // Optional pilotage marks (named leading marks for the offshore reefs).
+  let pilotageMarks = null;
+  try {
+    const pm = await fetch('./data/pilotage-marks.json', { cache: 'no-store' });
+    if (pm.ok) pilotageMarks = await pm.json();
+  } catch (_e) {
+    pilotageMarks = null;
+  }
 
   const validated = validateBundle(bundle);
   if (guideRoutes && Array.isArray(guideRoutes.features)) {
     validated.routes.features =
       validated.routes.features.concat(guideRoutes.features);
   }
-  return { bundle: validated, conditions, externalDestinations, tides, routeSegments };
+  return { bundle: validated, conditions, externalDestinations, tides,
+    routeSegments, pilotageMarks };
 }
 
 // Tabs below the route selector: Route / Passage / Conditions / Map. The Map
@@ -1506,9 +1553,10 @@ function initPlannerTabs() {
 async function start() {
   const errorBox = $('planner-error');
   try {
-    const { bundle, conditions, externalDestinations, tides, routeSegments } =
-      await loadPlannerBundle();
+    const { bundle, conditions, externalDestinations, tides, routeSegments,
+      pilotageMarks } = await loadPlannerBundle();
     PLANNER_STATE.segments = routeSegments;
+    PLANNER_STATE.pilotageMarks = pilotageMarks;
     updateHeader(bundle);
     renderConditions(conditions);
     renderTides(tides);
