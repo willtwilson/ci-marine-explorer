@@ -39,7 +39,21 @@ const PLANNER_CONFIG = Object.freeze({
   // canonical distance. This is a planning estimate, not a schedule and not
   // a "go / no-go" recommendation. The user can change it.
   planningSpeedKnots: 27,
+  // Passage-check thresholds. These are PLANNING DEFAULTS chosen for a 43 ft
+  // planing cruiser at 27 kn — not published boat limits. Change them here;
+  // the panel shows them alongside every verdict so a judgement is never
+  // mistaken for a manufacturer's figure.
+  limits: Object.freeze({
+    wind_kt: 20,
+    gust_kt: 25,
+    hs_m: 1.2,
+    visibility_km: 5,
+  }),
 });
+
+// Latest bundle/conditions/route the passage check reads. Kept in one object
+// so the departure-time handler can re-run the check without re-rendering.
+const PLANNER_STATE = { bundle: null, conditions: null, feature: null };
 
 const KM_PER_NM = 1.852;
 
@@ -328,6 +342,111 @@ function renderDimension(container, key, dim) {
   }
 }
 
+function nextHourLocal() {
+  const d = new Date();
+  d.setMinutes(0, 0, 0);
+  d.setHours(d.getHours() + 1);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` +
+    `T${pad(d.getHours())}:00`;
+}
+
+function hourStamp(date) {
+  const d = new Date(date);
+  d.setMinutes(0, 0, 0);
+  return d.toISOString().slice(0, 13) + ':00:00Z';
+}
+
+// Nearest hourly sample within 90 minutes, else null. Never interpolates.
+function sampleSeries(series, when) {
+  if (!Array.isArray(series) || !series.length || !when) return null;
+  const want = new Date(hourStamp(when)).getTime();
+  let best = null, bestGap = Infinity;
+  for (const row of series) {
+    if (!row.valid_at) continue;
+    const gap = Math.abs(new Date(row.valid_at).getTime() - want);
+    if (gap < bestGap) { bestGap = gap; best = row; }
+  }
+  return bestGap <= 90 * 60 * 1000 ? best : null;
+}
+
+// Passage check: compares the forecast at departure and at ETA against the
+// planning limits, and says which limit is exceeded. It is a filter over the
+// same FCT series shown above — one forecast point, not along-track sampling.
+function refreshPassageCheck() {
+  const out = $('passage-check');
+  if (!out) return;
+  out.textContent = '';
+  const props = PLANNER_STATE.feature;
+  const cond = PLANNER_STATE.conditions;
+  const depEl = $('departure-time');
+  if (!props || !cond || !depEl || !depEl.value) {
+    addRow(out, 'Passage check', 'Choose a route and a departure time.');
+    return;
+  }
+  const dims = cond.dimensions || {};
+  const wx = (dims.weather && dims.weather.series) || [];
+  const sea = (dims.sea_state && dims.sea_state.series) || [];
+  if (!wx.length || !sea.length) {
+    addRow(out, 'Passage check', 'No forecast series available — nothing to compare.');
+    return;
+  }
+  const speedInput = $('planning-speed');
+  const speed = speedInput && Number(speedInput.value)
+    ? Number(speedInput.value) : PLANNER_CONFIG.planningSpeedKnots;
+  const dep = new Date(depEl.value);
+  const hours = typeof props.distance_km === 'number'
+    ? props.distance_km / (speed * KM_PER_NM) : null;
+  const arr = hours != null ? new Date(dep.getTime() + hours * 3600 * 1000) : null;
+
+  const wDep = sampleSeries(wx, dep), wArr = arr ? sampleSeries(wx, arr) : null;
+  const sDep = sampleSeries(sea, dep), sArr = arr ? sampleSeries(sea, arr) : null;
+  if (!wDep || !sDep) {
+    addRow(out, 'Passage check', 'Departure time is outside the forecast window.');
+    return;
+  }
+
+  const L = PLANNER_CONFIG.limits;
+  const exceeds = [];
+  const check = (label, value, limit, unit) => {
+    if (value == null) return;
+    if (value > limit) exceeds.push(`${label} ${value}${unit} > ${limit}${unit}`);
+  };
+  for (const [w, when] of [[wDep, 'departure'], [wArr, 'arrival']]) {
+    if (!w) continue;
+    check(`wind (${when})`, w.wind_kt, L.wind_kt, ' kt');
+    check(`gust (${when})`, w.gust_kt, L.gust_kt, ' kt');
+  }
+  for (const [s2, when] of [[sDep, 'departure'], [sArr, 'arrival']]) {
+    if (!s2) continue;
+    check(`sea (${when})`, s2.hs_m, L.hs_m, ' m');
+  }
+
+  const fmtW = (w) => w ? `${w.wind_kt != null ? w.wind_kt : '—'} kt`
+    + `${w.gust_kt != null ? ' gust ' + w.gust_kt : ''}`
+    + `${w.wind_dir_from_cardinal ? ' ' + w.wind_dir_from_cardinal : ''}` : 'n/a';
+  const fmtS = (s2) => s2 ? `${s2.hs_m != null ? s2.hs_m : '—'} m Hs`
+    + `${s2.wave_period_s != null ? ' · ' + s2.wave_period_s + ' s' : ''}`
+    + `${s2.swell_hs_m != null ? ' · swell ' + s2.swell_hs_m + ' m' : ''}` : 'n/a';
+
+  addRow(out, 'Departure', `${dep.toLocaleString('en-GB', { timeZone: 'Europe/Jersey' })} `
+    + `(wind ${fmtW(wDep)}, ${fmtS(sDep)})`);
+  if (arr) {
+    addRow(out, 'Arrival', `${arr.toLocaleString('en-GB', { timeZone: 'Europe/Jersey' })} `
+      + `(${humanHours(hours)} @ ${speed} kn) — wind ${fmtW(wArr)}, ${fmtS(sArr)}`);
+  }
+  addRow(out, 'Limits (planning, editable)', `wind ${L.wind_kt} kt · gust ${L.gust_kt} kt · Hs ${L.hs_m} m`);
+  if (!exceeds.length) {
+    addRow(out, 'Result', 'Within the planning limits at departure and arrival.');
+  } else {
+    addRow(out, 'Result', 'Exceeds planning limits: ' + exceeds.join('; '));
+  }
+  addRow(out, 'Scope', 'One forecast point (' + (cond.spatial_policy && cond.spatial_policy.query_points
+    ? cond.spatial_policy.query_points[0].lat + ', ' + cond.spatial_policy.query_points[0].lon
+    : 'n/a') + ') — not sampled along the route. Forecast values only; '
+    + 'not a go / no-go decision.');
+}
+
 function renderObservation(container, dim) {
   const status = (dim && dim.status) || 'unavailable';
   const badge = document.createElement('span');
@@ -519,6 +638,8 @@ function renderGuideDestination(bundle, origin, destination, ext) {
   addRow(metricsEl, 'Planning ETA', km != null
     ? `${humanHours(km / (speedKnots * KM_PER_NM))} @ ${speedKnots} kn` : '—');
   addRow(metricsEl, 'Route', 'No validated route — straight line only');
+  PLANNER_STATE.feature = { distance_km: km, distance_nm: km != null ? km / KM_PER_NM : null };
+  refreshPassageCheck();
 
   const diagEl = $('planner-diagnostic');
   diagEl.hidden = false;
@@ -585,6 +706,7 @@ function renderRoute(mapInstance, bundle, origin, destination) {
   // writes target. Clearing the container destroys that span and every
   // subsequent diagnostic silently writes nowhere. Clear the text instead.
   setText('planner-diagnostic-txt', '');
+  PLANNER_STATE.feature = null;
   diagEl.hidden = false;
   clearRoute(mapInstance);
 
@@ -682,6 +804,9 @@ function renderRoute(mapInstance, bundle, origin, destination) {
       'passage.');
   }
 
+  PLANNER_STATE.feature = props;
+  refreshPassageCheck();
+
   // Fit the camera to the canonical geometry.
   const bounds = new maplibregl.LngLatBounds();
   coords.forEach((c) => bounds.extend(c));
@@ -765,6 +890,12 @@ function fillDestinationSelect(selectEl, destinations, placeholder, selectedName
 }
 
 function bindPlanner(mapInstance, bundle, external) {
+  PLANNER_STATE.bundle = bundle;
+  const dep = $('departure-time');
+  if (dep) {
+    if (!dep.value) dep.value = nextHourLocal();
+    dep.addEventListener('change', () => refreshPassageCheck());
+  }
   const originSel = $('planner-origin');
   const destSel = $('planner-destination');
   const supported = [...bundle.destinations].sort((x, y) =>
@@ -935,6 +1066,7 @@ async function start() {
     updateHeader(bundle);
     renderConditions(conditions);
     renderTides(tides);
+    PLANNER_STATE.conditions = conditions;
     const plMap = addPlannerMap();
     plMap.on('load', () => {
       bindPlanner(plMap, bundle, externalDestinations);
