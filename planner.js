@@ -328,6 +328,37 @@ function renderDimension(container, key, dim) {
   }
 }
 
+function renderObservation(container, dim) {
+  const status = (dim && dim.status) || 'unavailable';
+  const badge = document.createElement('span');
+  badge.className = `cond-badge ${badgeClass(status)}`;
+  badge.textContent = `Observed (EGJJ): ${status}`;
+  container.appendChild(badge);
+  if (!dim || status === 'unavailable') {
+    addRow(container, 'Observation', (dim && dim.notes) || 'no observation');
+    return;
+  }
+  const smp = dim.sample || {};
+  addRow(container, 'Observed at', `${stampText(dim.observed_at)} · `
+    + `${ageText(dim.observed_at)} (OBS — airport, not a sea forecast)`);
+  if (smp.wind_kt != null) {
+    const dir = smp.wind_dir_deg != null ? `${Math.round(smp.wind_dir_deg)}° ` : '';
+    const gust = smp.gust_kt != null ? `, gust ${smp.gust_kt} kt` : '';
+    addRow(container, 'Wind (OBS)', `${dir}${smp.wind_kt} kt${gust}`);
+  }
+  if (smp.temp_c != null) addRow(container, 'Temp (OBS)', `${smp.temp_c} °C`);
+  if (smp.pressure_hpa != null) addRow(container, 'QNH (OBS)', `${smp.pressure_hpa} hPa`);
+  if (smp.visibility_m != null) {
+    addRow(container, 'Visibility (OBS)', `${(smp.visibility_m / 1000).toFixed(1)} km`);
+  }
+  if (Array.isArray(smp.clouds) && smp.clouds.length) {
+    addRow(container, 'Cloud (OBS)', smp.clouds.map((c) =>
+      `${c.cover || c.type || ''}${c.baseFt ? ' ' + c.baseFt + ' ft' : ''}`.trim())
+      .join(' · '));
+  }
+  addRow(container, 'Source', dim.source || 'EGJJ METAR');
+}
+
 function renderTide(container, dim) {
   const badge = document.createElement('span');
   badge.className = 'cond-badge missing';
@@ -436,6 +467,7 @@ function renderConditions(conditions) {
   if (dims.weather) renderDimension(valuesEl, 'weather', dims.weather);
   if (dims.sea_state) renderDimension(valuesEl, 'sea_state', dims.sea_state);
   if (dims.tide) renderTide(valuesEl, dims.tide);
+  if (dims.observation) renderObservation(valuesEl, dims.observation);
 
   if (noteEl) {
     noteEl.textContent = 'Planning context only — FCT (model forecast) values '
