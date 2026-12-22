@@ -12,7 +12,7 @@
   "files": [
     {
       "name": "destinations.json",
-      "sha256": "98039cde8adcdd9faa37a6bccca0467f179f724a24a5a2e85d3b3aeb88041986"
+      "sha256": "38db720180e8e05994c1f9b582e90dc1e8f8b0aa87aead28004892306020d443"
     },
     {
       "name": "hazards.geojson",
@@ -20,7 +20,7 @@
     },
     {
       "name": "routes.geojson",
-      "sha256": "0b0ddb80334fbcd17ab7bc0442605197f7dd087d240d552219eabb6d0c255cce"
+      "sha256": "73a87dbae40d3bab604c937236206ad72f836d32cec01579668a9321fe027ab4"
     }
   ],
   "freshness": "catalogue artifact as of its canonical build; see catalogue_build_id",

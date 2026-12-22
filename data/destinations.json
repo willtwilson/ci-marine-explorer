@@ -41,14 +41,14 @@
   {
     "classification": "portal_required",
     "display_point": [
-      -2.1099,
-      49.1837
+      -2.1172,
+      49.1816
     ],
     "id": "elizabeth-marina",
     "name": "Elizabeth Marina",
     "routing_portal": [
-      -2.123683,
-      49.1837
+      -2.1172,
+      49.1816
     ]
   },
   {
@@ -106,14 +106,14 @@
   {
     "classification": "portal_required",
     "display_point": [
-      -2.1167,
-      49.1667
+      -2.1443,
+      49.1865
     ],
     "id": "st-aubin",
     "name": "St Aubin",
     "routing_portal": [
-      -2.105677,
-      49.1667
+      -2.1443,
+      49.1865
     ]
   },
   {

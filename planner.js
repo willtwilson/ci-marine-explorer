@@ -1213,6 +1213,8 @@ function fillDestinationSelect(selectEl, destinations, placeholder, selectedName
           ? `${d.name} · ${Math.round(nmFrom(d))} nm`
           : d.name;
         opt.dataset.external = '1';
+        if (d.local) { opt.dataset.local = '1'; opt.textContent += ' · anchorage'; }
+        if (d.name === selectedName) opt.selected = true;
         group.appendChild(opt);
       }
       selectEl.appendChild(group);
@@ -1238,8 +1240,10 @@ function bindPlanner(mapInstance, bundle, external) {
   const routedPoints = supported
     .filter((d) => Array.isArray(d.display_point))
     .map((d) => d.display_point);
+  // Guide entries that merely duplicate a routed harbour are dropped; local
+  // anchorages (Ouaisne Bay) are kept even though they sit in the same bay.
   const extras = (external && Array.isArray(external.destinations))
-    ? external.destinations.filter((d) => routedPoints.every((pt) =>
+    ? external.destinations.filter((d) => d.local || routedPoints.every((pt) =>
       haversineKm(pt, [d.lon, d.lat]) / KM_PER_NM >= 2))
       .sort((a, b) => a.name.localeCompare(b.name))
     : [];
@@ -1249,8 +1253,10 @@ function bindPlanner(mapInstance, bundle, external) {
   // planner, so it is the default rather than merely first alphabetically.
   fillDestinationSelect(originSel, supported, 'Select origin…',
     'Elizabeth Marina');
+  // Default passage: the short hop west along the south coast from the home
+  // berth. Ouaisne Bay is the first sheltered anchorage outside St Helier.
   fillDestinationSelect(destSel, supported, 'Select destination…',
-    'St Brelade', extras, 'Elizabeth Marina');
+    'Ouaisne Bay', extras, 'Elizabeth Marina');
   $('planner-destination-count').textContent = extras.length
     ? `${supported.length} routed destinations · ${extras.length} marina guides`
     : `${supported.length} supported public destinations`;
