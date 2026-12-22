@@ -461,25 +461,71 @@ function paintRouteSegments(pairId, departure) {
     const gap = Math.abs(new Date(bins[i]).getTime() - departure.getTime());
     if (gap < best) { best = gap; binIdx = i; }
   }
-  const features = [];
+  const segs = [];
   for (const seg of route.segments) {
     const score = Array.isArray(seg.scores) ? seg.scores[binIdx] : null;
     if (score == null || !Array.isArray(seg.coords) || seg.coords.length < 2) continue;
-    features.push({
-      type: 'Feature',
-      properties: { score, band: score >= 80 ? 'comfortable'
-        : score >= 60 ? 'lively' : score >= 40 ? 'uncomfortable' : 'rough',
-        from_nm: seg.from_nm, to_nm: seg.to_nm },
-      geometry: { type: 'LineString', coordinates: seg.coords },
-    });
+    segs.push({ from: seg.from_nm, to: seg.to_nm, coords: seg.coords, score });
   }
+  // Pieces of ~0.1 nm with the score blended over a short window either side
+  // of each boundary, so bands cross-fade instead of stopping dead.
+  const features = buildTrafficPieces(segs, data.step_nm || 1);
   src.setData({ type: 'FeatureCollection', features });
   if (map.getLayer && map.getLayer('planner-route-line')) {
     map.setLayoutProperty('planner-route-line', 'visibility',
       features.length ? 'none' : 'visible');
   }
   updateSegmentLegend(features.length > 0, binIdx, bins);
-  return { features, bin: bins[binIdx] };
+  return { features, bin: bins[binIdx], count: segs.length,
+    scores: segs.map((x) => x.score) };
+}
+
+// Soft-edged colour bands, traffic-map style. Each segment keeps its own
+// colour; only a ~0.2 nm window at each join is interpolated between the two
+// neighbours.
+function buildTrafficPieces(segs, stepNm) {
+  if (!segs.length) return [];
+  const chain = [segs[0].coords[0]];
+  for (const s of segs) chain.push(s.coords[s.coords.length - 1]);
+  const cum = [0];
+  for (let i = 1; i < chain.length; i += 1) {
+    cum.push(cum[i - 1] + haversineKm(chain[i - 1], chain[i]) / KM_PER_NM);
+  }
+  const total = cum[cum.length - 1];
+  if (!(total > 0)) return [];
+  const at = (d) => {
+    if (d <= 0) return chain[0];
+    if (d >= total) return chain[chain.length - 1];
+    let i = 1;
+    while (i < cum.length - 1 && cum[i] < d) i += 1;
+    const len = cum[i] - cum[i - 1] || 1e-9;
+    const t = (d - cum[i - 1]) / len;
+    const a = chain[i - 1];
+    const b = chain[i];
+    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  };
+  const blend = Math.min(0.2, stepNm * 0.2);
+  const scoreAt = (d) => {
+    let idx = segs.findIndex((x) => d >= x.from && d < x.to);
+    if (idx < 0) idx = segs.length - 1;
+    let v = segs[idx].score;
+    if (idx > 0 && d < segs[idx].from + blend) {
+      const t = Math.max(0, Math.min(1, (d - (segs[idx].from - blend)) / (2 * blend)));
+      v = segs[idx - 1].score + (segs[idx].score - segs[idx - 1].score) * t;
+    } else if (idx < segs.length - 1 && d > segs[idx].to - blend) {
+      const t = Math.max(0, Math.min(1, (d - (segs[idx].to - blend)) / (2 * blend)));
+      v = segs[idx].score + (segs[idx + 1].score - segs[idx].score) * t;
+    }
+    return v;
+  };
+  const out = [];
+  const step = 0.1;
+  for (let d = 0; d < total; d += step) {
+    const d2 = Math.min(total, d + step);
+    out.push({ type: 'Feature', properties: { score: scoreAt((d + d2) / 2) },
+      geometry: { type: 'LineString', coordinates: [at(d), at(d2)] } });
+  }
+  return out;
 }
 
 // On-map key, so a screenshot explains itself the way a traffic map does.
@@ -529,10 +575,10 @@ function refreshPassageCheck() {
   const arr = hours != null ? new Date(dep.getTime() + hours * 3600 * 1000) : null;
 
   const segFeat = paintRouteSegments(props.pair_id, dep);
-  if (segFeat && segFeat.features.length) {
-    const sc = segFeat.features.map((f) => f.properties.score);
+  if (segFeat && segFeat.count) {
+    const sc = segFeat.scores;
     const mean = sc.reduce((a, b) => a + b, 0) / sc.length;
-    addRow(out, 'Segments (traffic)', `${segFeat.features.length} × ~${PLANNER_STATE.segments.step_nm} nm `
+    addRow(out, 'Segments (traffic)', `${segFeat.count} × ~${PLANNER_STATE.segments.step_nm} nm `
       + `· best ${Math.max(...sc)} · worst ${Math.min(...sc)} · mean ${mean.toFixed(1)} `
       + `(bin ${segFeat.bin.slice(11, 16)}Z)`);
     addRow(out, 'Segment colours', 'green ≥80 · amber 60–79 · red <60 — each '
