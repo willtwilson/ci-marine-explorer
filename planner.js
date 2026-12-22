@@ -467,24 +467,26 @@ function paintRouteSegments(pairId, departure) {
     if (score == null || !Array.isArray(seg.coords) || seg.coords.length < 2) continue;
     segs.push({ from: seg.from_nm, to: seg.to_nm, coords: seg.coords, score });
   }
-  // Pieces of ~0.1 nm with the score blended over a short window either side
-  // of each boundary, so bands cross-fade instead of stopping dead.
-  const features = buildTrafficPieces(segs, data.step_nm || 1);
-  src.setData({ type: 'FeatureCollection', features });
+  // One line with a line-gradient: colours follow the score along the route and
+  // fade across each band threshold instead of stopping dead.
+  const built = buildTrafficLine(segs, data.step_nm || 1);
+  src.setData(built.feature || { type: 'FeatureCollection', features: [] });
+  if (built.gradient && map.setPaintProperty) {
+    map.setPaintProperty('planner-segment-line', 'line-gradient', built.gradient);
+  }
   if (map.getLayer && map.getLayer('planner-route-line')) {
     map.setLayoutProperty('planner-route-line', 'visibility',
-      features.length ? 'none' : 'visible');
+      built.feature ? 'none' : 'visible');
   }
-  updateSegmentLegend(features.length > 0, binIdx, bins);
-  return { features, bin: bins[binIdx], count: segs.length,
-    scores: segs.map((x) => x.score) };
+  updateSegmentLegend(!!built.feature, binIdx, bins);
+  return { features: built.feature ? [built.feature] : [], bin: bins[binIdx],
+    count: segs.length, scores: segs.map((x) => x.score) };
 }
 
-// Soft-edged colour bands, traffic-map style. Each segment keeps its own
-// colour; a ~0.7 nm window (0.35 nm either side) at each join is interpolated between the two
-// neighbours.
-function buildTrafficPieces(segs, stepNm) {
-  if (!segs.length) return [];
+// Walks the route once, scoring at fine intervals, and turns the colour runs
+// into a line-gradient expression (line-progress -> colour).
+function buildTrafficLine(segs, stepNm) {
+  if (!segs.length) return {};
   const chain = [segs[0].coords[0]];
   for (const s of segs) chain.push(s.coords[s.coords.length - 1]);
   const cum = [0];
@@ -492,18 +494,7 @@ function buildTrafficPieces(segs, stepNm) {
     cum.push(cum[i - 1] + haversineKm(chain[i - 1], chain[i]) / KM_PER_NM);
   }
   const total = cum[cum.length - 1];
-  if (!(total > 0)) return [];
-  const at = (d) => {
-    if (d <= 0) return chain[0];
-    if (d >= total) return chain[chain.length - 1];
-    let i = 1;
-    while (i < cum.length - 1 && cum[i] < d) i += 1;
-    const len = cum[i] - cum[i - 1] || 1e-9;
-    const t = (d - cum[i - 1]) / len;
-    const a = chain[i - 1];
-    const b = chain[i];
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  };
+  if (!(total > 0)) return {};
   const blend = Math.min(0.35, stepNm * 0.35);
   const scoreAt = (d) => {
     let idx = segs.findIndex((x) => d >= x.from && d < x.to);
@@ -518,35 +509,29 @@ function buildTrafficPieces(segs, stepNm) {
     }
     return v;
   };
-  const out = [];
-  const step = 0.1;
-  for (let d = 0; d < total; d += step) {
-    const d2 = Math.min(total, d + step);
-    const sc = scoreAt((d + d2) / 2);
-    out.push({ type: 'Feature', properties: { score: sc, color: trafficColour(sc) },
-      geometry: { type: 'LineString', coordinates: [at(d), at(d2)] } });
-  }
-  return out;
-}
-
-// Band colours, with a short RGB ramp across each threshold so a colour change
-// reads as a fade rather than a cut.
-const TRAFFIC_STOPS = [
-  { at: 60, lo: [217, 48, 37], hi: [249, 171, 0] },   // red -> amber
-  { at: 80, lo: [249, 171, 0], hi: [24, 128, 56] },   // amber -> green
-];
-const TRAFFIC_RED = '#d93025', TRAFFIC_AMBER = '#f9ab00', TRAFFIC_GREEN = '#188038';
-const TRAFFIC_FEATHER = 3;
-
-function trafficColour(score) {
-  for (const s of TRAFFIC_STOPS) {
-    if (Math.abs(score - s.at) <= TRAFFIC_FEATHER) {
-      const t = (score - (s.at - TRAFFIC_FEATHER)) / (2 * TRAFFIC_FEATHER);
-      const c = s.lo.map((v, i) => Math.round(v + (s.hi[i] - v) * t));
-      return `rgb(${c[0]},${c[1]},${c[2]})`;
+  const n = Math.max(60, Math.ceil(total / 0.05));
+  const stops = [];
+  let last = null;
+  for (let k = 0; k <= n; k += 1) {
+    const prog = k / n;
+    const col = trafficColour(scoreAt(total * prog));
+    if (col !== last) {
+      if (stops.length && stops[stops.length - 1][0] === prog) stops.pop();
+      stops.push([prog, col]);
+      last = col;
     }
   }
-  return score >= 80 ? TRAFFIC_GREEN : score >= 60 ? TRAFFIC_AMBER : TRAFFIC_RED;
+  if (!stops.length) return {};
+  if (stops[0][0] > 0) stops.unshift([0, stops[0][1]]);
+  if (stops[stops.length - 1][0] < 1) stops.push([1, stops[stops.length - 1][1]]);
+  if (stops.length < 2) stops.push([1, stops[0][1]]);
+  const gradient = ['interpolate', ['linear'], ['line-progress']];
+  for (const [p, c] of stops) gradient.push(p, c);
+  return {
+    feature: { type: 'Feature', properties: {},
+      geometry: { type: 'LineString', coordinates: chain } },
+    gradient,
+  };
 }
 
 // On-map key, so a screenshot explains itself the way a traffic map does.
@@ -1209,12 +1194,14 @@ function addPlannerMap() {
       },
     });
     map.addSource('planner-segments', {
-      type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      type: 'geojson', lineMetrics: true,
+      data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({
       id: 'planner-segment-line', type: 'line', source: 'planner-segments',
       layout: { 'line-cap': 'butt', 'line-join': 'round' },
       paint: {
-        'line-color': ['get', 'color'],
+        'line-gradient': ['interpolate', ['linear'], ['line-progress'],
+          0, TRAFFIC_RED, 1, TRAFFIC_RED],
         'line-width': ['interpolate', ['linear'], ['zoom'], 8, 7, 12, 12],
         'line-opacity': 0.95,
       },
