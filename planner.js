@@ -510,8 +510,8 @@ function refreshPassageCheck() {
     addRow(out, 'Segments (traffic)', `${segFeat.features.length} × ~${PLANNER_STATE.segments.step_nm} nm `
       + `· best ${Math.max(...sc)} · worst ${Math.min(...sc)} · mean ${mean.toFixed(1)} `
       + `(bin ${segFeat.bin.slice(11, 16)}Z)`);
-    addRow(out, 'Segment colours', 'green ≥80 · amber 60–79 · red <60 — each ~4 nm '
-      + 'segment scored at its own midpoint forecast');
+    addRow(out, 'Segment colours', 'green ≥80 · amber 60–79 · red <60 — each '
+      + `~${PLANNER_STATE.segments.step_nm} nm segment scored at its own midpoint forecast`);
   }
 
   const wDep = sampleSeries(wx, dep), wArr = arr ? sampleSeries(wx, arr) : null;
@@ -594,8 +594,7 @@ function refreshPassageCheck() {
   addRow(out, 'Scope', 'Point figures use one forecast point (' + (cond.spatial_policy && cond.spatial_policy.query_points
     ? cond.spatial_policy.query_points[0].lat + ', ' + cond.spatial_policy.query_points[0].lon
     : 'n/a') + ') — not sampled along the route. Forecast values only; '
-    + 'traffic segments use a forecast point at each segment midpoint. Forecast values only; '
-    + 'not a go / no-go decision.');
+    + 'traffic segments use a forecast point at each segment midpoint. Not a go / no-go decision.');
 }
 
 function renderObservation(container, dim) {
