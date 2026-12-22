@@ -483,9 +483,10 @@ function paintRouteSegments(pairId, departure) {
   if (built.gradient && map.setPaintProperty) {
     map.setPaintProperty('planner-segment-line', 'line-gradient', built.gradient);
   }
-  if (map.getLayer && map.getLayer('planner-route-line')) {
-    map.setLayoutProperty('planner-route-line', 'visibility',
-      built.feature ? 'none' : 'visible');
+  for (const id of ['planner-route-line', 'planner-route-waypoints']) {
+    if (map.getLayer && map.getLayer(id)) {
+      map.setLayoutProperty(id, 'visibility', built.feature ? 'none' : 'visible');
+    }
   }
   updateSegmentLegend(!!built.feature, binIdx, bins);
   return { features: built.feature ? [built.feature] : [], bin: bins[binIdx],
