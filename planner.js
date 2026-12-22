@@ -522,10 +522,31 @@ function buildTrafficPieces(segs, stepNm) {
   const step = 0.1;
   for (let d = 0; d < total; d += step) {
     const d2 = Math.min(total, d + step);
-    out.push({ type: 'Feature', properties: { score: scoreAt((d + d2) / 2) },
+    const sc = scoreAt((d + d2) / 2);
+    out.push({ type: 'Feature', properties: { score: sc, color: trafficColour(sc) },
       geometry: { type: 'LineString', coordinates: [at(d), at(d2)] } });
   }
   return out;
+}
+
+// Band colours, with a short RGB ramp across each threshold so a colour change
+// reads as a fade rather than a cut.
+const TRAFFIC_STOPS = [
+  { at: 60, lo: [217, 48, 37], hi: [249, 171, 0] },   // red -> amber
+  { at: 80, lo: [249, 171, 0], hi: [24, 128, 56] },   // amber -> green
+];
+const TRAFFIC_RED = '#d93025', TRAFFIC_AMBER = '#f9ab00', TRAFFIC_GREEN = '#188038';
+const TRAFFIC_FEATHER = 3;
+
+function trafficColour(score) {
+  for (const s of TRAFFIC_STOPS) {
+    if (Math.abs(score - s.at) <= TRAFFIC_FEATHER) {
+      const t = (score - (s.at - TRAFFIC_FEATHER)) / (2 * TRAFFIC_FEATHER);
+      const c = s.lo.map((v, i) => Math.round(v + (s.hi[i] - v) * t));
+      return `rgb(${c[0]},${c[1]},${c[2]})`;
+    }
+  }
+  return score >= 80 ? TRAFFIC_GREEN : score >= 60 ? TRAFFIC_AMBER : TRAFFIC_RED;
 }
 
 // On-map key, so a screenshot explains itself the way a traffic map does.
@@ -1191,9 +1212,9 @@ function addPlannerMap() {
       type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({
       id: 'planner-segment-line', type: 'line', source: 'planner-segments',
-      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      layout: { 'line-cap': 'butt', 'line-join': 'round' },
       paint: {
-        'line-color': ['step', ['get', 'score'], '#d93025', 60, '#f9ab00', 80, '#188038'],
+        'line-color': ['get', 'color'],
         'line-width': ['interpolate', ['linear'], ['zoom'], 8, 7, 12, 12],
         'line-opacity': 0.95,
       },
