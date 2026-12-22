@@ -235,6 +235,29 @@
       #segment-legend .seg-bin { color: #abb7bf; }
     }
 
+    .cond-fold { border: 1px solid var(--border); border-radius: 8px;
+      background: #fff; margin: 6px 0; }
+    .cond-fold > summary { list-style: none; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; }
+    .cond-fold > summary::-webkit-details-marker { display: none; }
+    .cond-fold > summary::before { content: '\25B8'; color: var(--muted);
+      font-size: 0.8rem; margin-right: 2px; }
+    .cond-fold[open] > summary::before { content: '\25BE'; }
+    .cond-fold-title { display: inline-flex; align-items: center; gap: 6px; }
+    .cond-fold-hint { color: var(--muted); font-size: 0.76rem; margin-left: auto; }
+    .cond-fold-body { padding: 2px 10px 8px; }
+    .segment-popup .maplibregl-popup-content { padding: 8px 10px; border-radius: 8px;
+      font-size: 0.78rem; line-height: 1.4; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .seg-pop-score { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; }
+    .seg-pop-score i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .seg-pop-row { color: #55636e; }
+    @media (prefers-color-scheme: dark) {
+      .cond-fold { background: #1b262d; border-color: #39464f; }
+      .segment-popup .maplibregl-popup-content { background: #1b262d; color: #edf2f4; }
+      .seg-pop-row { color: #abb7bf; }
+    }
+
     .maplibregl-ctrl-attrib { font-size: 10px; }
 
     @media (max-width: 700px) {
@@ -358,12 +381,14 @@
         </section>
 
         <section aria-label="Tides — St Helier" id="tide-section" hidden>
-          <h2 class="section-title">Tides — St Helier</h2>
-          <div class="box">
-            <p class="cond-meta" id="tide-source">Source: —</p>
-            <div id="tide-values"></div>
-            <p id="tide-note" class="cond-meta"></p>
-          </div>
+          <details class="cond-fold">
+            <summary><span class="cond-fold-title"><span class="cond-badge fresh">Tides — St Helier (Ports of Jersey)</span></span><span class="cond-fold-hint">HW · LW · gate</span></summary>
+            <div class="cond-fold-body">
+              <p class="cond-meta" id="tide-source">Source: —</p>
+              <div id="tide-values"></div>
+              <p id="tide-note" class="cond-meta"></p>
+            </div>
+          </details>
         </section>
 
 <div class="nonauth">

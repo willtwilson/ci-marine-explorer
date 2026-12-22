@@ -282,49 +282,80 @@ function addSeriesRow(container, series, fields, title) {
   container.appendChild(div);
 }
 
+// Collapsible block ("twisty") used by the Conditions tab so each dimension
+// can be rolled up: the tab was one long scroll.
+function condFold(container, badge, open, hint) {
+  const det = document.createElement('details');
+  det.className = 'cond-fold';
+  if (open) det.open = true;
+  const sum = document.createElement('summary');
+  const title = document.createElement('span');
+  title.className = 'cond-fold-title';
+  title.appendChild(badge);
+  sum.appendChild(title);
+  if (hint) {
+    const h = document.createElement('span');
+    h.className = 'cond-fold-hint';
+    h.textContent = hint;
+    sum.appendChild(h);
+  }
+  det.appendChild(sum);
+  const body = document.createElement('div');
+  body.className = 'cond-fold-body';
+  det.appendChild(body);
+  container.appendChild(det);
+  return { det, body, summary: sum };
+}
+
 function renderDimension(container, key, dim) {
   const title = key === 'sea_state' ? 'Sea state' : 'Weather';
   const status = (dim && dim.status) || 'unavailable';
   const badge = document.createElement('span');
   badge.className = `cond-badge ${badgeClass(status)}`;
   badge.textContent = `${title}: ${status}`;
-  container.appendChild(badge);
+  const first = dim && Array.isArray(dim.series) && dim.series.length ? dim.series[0] : null;
+  const hint = first
+    ? (key === 'weather'
+      ? `${fmtInt(first.wind_kt, 'kt')} wind`
+      : `${fmtTenths(first.hs_m, 'm')} Hs`)
+    : '';
+  const body = condFold(container, badge, key === 'weather', hint).body;
 
   if (!dim || status === 'unavailable') {
-    addRow(container, `${title} source`,
+    addRow(body, `${title} source`,
       (dim && dim.source) || 'no approved source wired');
-    addRow(container, 'Reason', (dim && dim.notes) || 'no data');
+    addRow(body, 'Reason', (dim && dim.notes) || 'no data');
     return;
   }
 
   // Provenance: provider + explicit model, with fallbacks recorded.
-  addRow(container, 'Provider', dim.provider || 'n/a');
-  addRow(container, 'Model (explicit)', dim.model || 'n/a');
-  if (dim.model_selection) addRow(container, 'Model selection', dim.model_selection);
+  addRow(body, 'Provider', dim.provider || 'n/a');
+  addRow(body, 'Model (explicit)', dim.model || 'n/a');
+  if (dim.model_selection) addRow(body, 'Model selection', dim.model_selection);
   if (dim.model_fallback_used) {
-    addRow(container, 'Fallback', 'yes — primary model unavailable; provenance '
+    addRow(body, 'Fallback', 'yes — primary model unavailable; provenance '
       + 'reflects the model actually used (never averaged)');
   }
   if (Array.isArray(dim.provider_attempts) && dim.provider_attempts.length) {
-    addRow(container, 'Provider attempts',
+    addRow(body, 'Provider attempts',
       dim.provider_attempts.map((a) => `${a.model}: ${a.outcome}`).join(' · '));
   }
-  addRow(container, 'Retrieved at', `${stampText(dim.retrieved_at)} · `
+  addRow(body, 'Retrieved at', `${stampText(dim.retrieved_at)} · `
     + `${ageText(dim.retrieved_at)}`);
-  addRow(container, 'Model run at', `${stampText(dim.source_run_at)} · `
+  addRow(body, 'Model run at', `${stampText(dim.source_run_at)} · `
     + `${ageText(dim.source_run_at)}`);
-  addRow(container, 'Values', LABEL_LEGEND);
+  addRow(body, 'Values', LABEL_LEGEND);
   if (Array.isArray(dim.fields_missing) && dim.fields_missing.length) {
-    addRow(container, 'Missing fields',
+    addRow(body, 'Missing fields',
       `${dim.fields_missing.join(', ')} (rendered n/a — dimension is partial)`);
   }
   if (dim.sample && Number.isFinite(dim.sample.lat)) {
-    addRow(container, 'Sample point',
+    addRow(body, 'Sample point',
       `${dim.sample.lat.toFixed(2)}, ${dim.sample.lon.toFixed(2)} `
       + '(single provider point — no interpolation by Hermes)');
   }
   if (key === 'weather') {
-    addSeriesGroup(container, dim.series || [], [
+    addSeriesGroup(body, dim.series || [], [
         { label: 'Valid at (FCT)', render: (x) => stampText(x.valid_at) },
         { label: 'Wind (FCT)', render: (x) => fmtInt(x.wind_kt, 'kt') },
         { label: 'Gust (FCT)', render: (x) => fmtInt(x.gust_kt, 'kt') },
@@ -332,7 +363,7 @@ function renderDimension(container, key, dim) {
           render: (x) => fmtDir(x.wind_dir_from_deg, x.wind_dir_from_cardinal) },
       ], 'Hourly weather');
   } else if (key === 'sea_state') {
-    addSeriesGroup(container, dim.series || [], [
+    addSeriesGroup(body, dim.series || [], [
         { label: 'Valid at (FCT)', render: (x) => stampText(x.valid_at) },
         { label: 'Hs (FCT)', render: (x) => fmtTenths(x.hs_m, 'm') },
         { label: 'Wave period (FCT)',
@@ -347,7 +378,7 @@ function renderDimension(container, key, dim) {
         { label: 'Wind-wave Hs (FCT)',
           render: (x) => fmtTenths(x.wind_wave_hs_m, 'm') },
       ], 'Hourly sea state');
-    addRow(container, 'Wave height meaning',
+    addRow(body, 'Wave height meaning',
       'Hs = significant wave height (mean of the highest third). It is NOT a '
       + 'maximum wave height; individual waves can exceed it.');
   }
@@ -489,8 +520,56 @@ function paintRouteSegments(pairId, departure) {
     }
   }
   updateSegmentLegend(!!built.feature, binIdx, bins);
+  PLANNER_STATE.segmentBin = bins[binIdx] || null;
+  PLANNER_STATE.segmentPair = pairId;
+  // Invisible wide hit target: one feature per strip so a tap can name it.
+  const hitSrc = map.getSource && map.getSource('planner-segment-hit');
+  if (hitSrc) {
+    hitSrc.setData({ type: 'FeatureCollection', features: segs.map((seg, i) => ({
+      type: 'Feature',
+      properties: { idx: i, pair_id: pairId, from_nm: seg.from, to_nm: seg.to,
+        score: seg.score },
+      geometry: { type: 'LineString', coordinates: seg.coords },
+    })) });
+  }
   return { features: built.feature ? [built.feature] : [], bin: bins[binIdx],
     count: segs.length, scores: segs.map((x) => x.score) };
+}
+
+// Tap/click a strip: a small card with the score, band, distance along the
+// route and the forecast hour. Closes on click away (MapLibre's closeOnClick
+// plus a document listener for clicks outside the map).
+let segmentPopup = null;
+
+function segmentBandLabel(score) {
+  if (score >= 80) return 'comfortable';
+  if (score >= 60) return 'lively';
+  return 'uncomfortable';
+}
+
+function showSegmentPopup(lngLat, props) {
+  if (!map) return;
+  const score = Number(props.score);
+  const colour = score >= 80 ? TRAFFIC_GREEN : score >= 60 ? TRAFFIC_AMBER : TRAFFIC_RED;
+  const bin = PLANNER_STATE.segmentBin
+    ? new Date(PLANNER_STATE.segmentBin).toISOString().slice(11, 16) + 'Z' : '';
+  const pair = String(props.pair_id || PLANNER_STATE.segmentPair || '')
+    .replace('->', ' \u2192 ');
+  const from = Number(props.from_nm).toFixed(0);
+  const to = Number(props.to_nm).toFixed(0);
+  const html = '<div class="seg-pop">'
+    + `<div class="seg-pop-score"><i style="background:${colour}"></i>`
+    + `<strong>${score.toFixed(0)} · ${segmentBandLabel(score)}</strong></div>`
+    + `<div class="seg-pop-row">${pair}</div>`
+    + `<div class="seg-pop-row">Strip ${from}\u2013${to} nm along the route</div>`
+    + (bin ? `<div class="seg-pop-row">Forecast ${bin} · FCT planning score</div>` : '')
+    + '</div>';
+  if (segmentPopup) segmentPopup.remove();
+  segmentPopup = new maplibregl.Popup({
+    closeButton: true, closeOnClick: true, maxWidth: '250px',
+    className: 'segment-popup', offset: 12,
+  }).setLngLat(lngLat).setHTML(html).addTo(map);
+  segmentPopup.on('close', () => { segmentPopup = null; });
 }
 
 // Walks the route once, scoring at fine intervals, and turns the colour runs
@@ -700,41 +779,44 @@ function renderObservation(container, dim) {
   const badge = document.createElement('span');
   badge.className = `cond-badge ${badgeClass(status)}`;
   badge.textContent = `Observed (EGJJ): ${status}`;
-  container.appendChild(badge);
+  const smp = (dim && dim.sample) || {};
+  const hint = smp.wind_kt != null
+    ? `${smp.wind_kt} kt${smp.temp_c != null ? ' · ' + smp.temp_c + ' °C' : ''}`
+    : '';
+  const body = condFold(container, badge, false, hint).body;
   if (!dim || status === 'unavailable') {
-    addRow(container, 'Observation', (dim && dim.notes) || 'no observation');
+    addRow(body, 'Observation', (dim && dim.notes) || 'no observation');
     return;
   }
-  const smp = dim.sample || {};
-  addRow(container, 'Observed at', `${stampText(dim.observed_at)} · `
+  addRow(body, 'Observed at', `${stampText(dim.observed_at)} · `
     + `${ageText(dim.observed_at)} (OBS — airport, not a sea forecast)`);
   if (smp.wind_kt != null) {
     const dir = smp.wind_dir_deg != null ? `${Math.round(smp.wind_dir_deg)}° ` : '';
     const gust = smp.gust_kt != null ? `, gust ${smp.gust_kt} kt` : '';
-    addRow(container, 'Wind (OBS)', `${dir}${smp.wind_kt} kt${gust}`);
+    addRow(body, 'Wind (OBS)', `${dir}${smp.wind_kt} kt${gust}`);
   }
-  if (smp.temp_c != null) addRow(container, 'Temp (OBS)', `${smp.temp_c} °C`);
-  if (smp.pressure_hpa != null) addRow(container, 'QNH (OBS)', `${smp.pressure_hpa} hPa`);
+  if (smp.temp_c != null) addRow(body, 'Temp (OBS)', `${smp.temp_c} °C`);
+  if (smp.pressure_hpa != null) addRow(body, 'QNH (OBS)', `${smp.pressure_hpa} hPa`);
   if (smp.visibility_m != null) {
-    addRow(container, 'Visibility (OBS)', `${(smp.visibility_m / 1000).toFixed(1)} km`);
+    addRow(body, 'Visibility (OBS)', `${(smp.visibility_m / 1000).toFixed(1)} km`);
   }
   if (Array.isArray(smp.clouds) && smp.clouds.length) {
-    addRow(container, 'Cloud (OBS)', smp.clouds.map((c) =>
+    addRow(body, 'Cloud (OBS)', smp.clouds.map((c) =>
       `${c.cover || c.type || ''}${c.baseFt ? ' ' + c.baseFt + ' ft' : ''}`.trim())
       .join(' · '));
   }
-  addRow(container, 'Source', dim.source || 'EGJJ METAR');
+  addRow(body, 'Source', dim.source || 'EGJJ METAR');
 }
 
 function renderTide(container, dim) {
   const badge = document.createElement('span');
   badge.className = 'cond-badge missing';
   badge.textContent = 'Tide: unavailable';
-  container.appendChild(badge);
-  addRow(container, 'Status', 'unavailable — no approved prediction source');
-  addRow(container, 'Note', (dim && dim.note) ||
+  const body = condFold(container, badge, false, '').body;
+  addRow(body, 'Status', 'unavailable — no approved prediction source');
+  addRow(body, 'Note', (dim && dim.note) ||
     'No approved free/re-distributable Channel Islands tide prediction source.');
-  addRow(container, 'Sea-level model values',
+  addRow(body, 'Sea-level model values',
     'never used — sea_level_height_msl is MSL-referenced and unsuitable for '
     + 'coastal navigation (not inferred here)');
   const links = (dim && dim.reference_links) || [];
@@ -758,8 +840,8 @@ function renderTide(container, dim) {
     });
   }
   wrap.appendChild(list);
-  container.appendChild(wrap);
-  addRow(container, 'Reuse', 'links are reference-only — official forecast '
+  body.appendChild(wrap);
+  addRow(body, 'Reuse', 'links are reference-only — official forecast '
     + 'text is never auto-republished');
 }
 
@@ -1237,12 +1319,42 @@ function addPlannerMap() {
         'line-opacity': 0.95,
       },
     });
+    map.addSource('planner-segment-hit', {
+      type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({
+      id: 'planner-segment-hit', type: 'line', source: 'planner-segment-hit',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': '#000000',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 8, 20, 12, 28],
+        'line-opacity': 0,
+      },
+    });
     map.addLayer({
       id: 'planner-endpoints', type: 'circle', source: endpointSourceId,
       paint: {
         'circle-radius': 6, 'circle-color': '#0a7d36',
         'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5,
       },
+    });
+
+    // Segment popup: a tap on a strip shows its comfort score and band.
+    map.on('click', 'planner-segment-hit', (e) => {
+      if (!e.features || !e.features.length) return;
+      showSegmentPopup(e.lngLat, e.features[0].properties);
+    });
+    map.on('mouseenter', 'planner-segment-hit', () => {
+      if (map.getCanvas) map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', 'planner-segment-hit', () => {
+      if (map.getCanvas) map.getCanvas().style.cursor = '';
+    });
+    // Clicking anywhere outside the map (e.g. in the panel) closes the popup.
+    document.addEventListener('click', (ev) => {
+      if (!segmentPopup) return;
+      const el = ev.target;
+      if (el && el.closest && el.closest('#planner-map')) return;
+      segmentPopup.remove();
     });
 
     // Inspection: click a leg / waypoint / endpoint to show canonical metadata.
