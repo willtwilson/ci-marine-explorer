@@ -583,9 +583,10 @@ function refreshPassageCheck() {
   }
   addRow(out, 'Wind against tide', 'Not evaluated — needs a SHOM tidal-stream '
     + 'reference (HW Saint-Malo + coefficient) for this time.');
-  addRow(out, 'Scope', 'One forecast point (' + (cond.spatial_policy && cond.spatial_policy.query_points
+  addRow(out, 'Scope', 'Point figures use one forecast point (' + (cond.spatial_policy && cond.spatial_policy.query_points
     ? cond.spatial_policy.query_points[0].lat + ', ' + cond.spatial_policy.query_points[0].lon
     : 'n/a') + ') — not sampled along the route. Forecast values only; '
+    + 'traffic segments use a forecast point at each segment midpoint. Forecast values only; '
     + 'not a go / no-go decision.');
 }
 
