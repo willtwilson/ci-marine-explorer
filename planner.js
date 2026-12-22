@@ -481,7 +481,7 @@ function paintRouteSegments(pairId, departure) {
 }
 
 // Soft-edged colour bands, traffic-map style. Each segment keeps its own
-// colour; only a ~0.2 nm window at each join is interpolated between the two
+// colour; a ~0.7 nm window (0.35 nm either side) at each join is interpolated between the two
 // neighbours.
 function buildTrafficPieces(segs, stepNm) {
   if (!segs.length) return [];
@@ -504,7 +504,7 @@ function buildTrafficPieces(segs, stepNm) {
     const b = chain[i];
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   };
-  const blend = Math.min(0.2, stepNm * 0.2);
+  const blend = Math.min(0.35, stepNm * 0.35);
   const scoreAt = (d) => {
     let idx = segs.findIndex((x) => d >= x.from && d < x.to);
     if (idx < 0) idx = segs.length - 1;
