@@ -1134,6 +1134,17 @@ function renderRoute(mapInstance, bundle, origin, destination) {
       'public catalogue — treat it as a planning candidate, not a charted ' +
       'passage.');
   }
+  if (props.reason === 'pilotage_route') {
+    diagEl.hidden = false;
+    setText('planner-diagnostic-txt',
+      'Pilotage route: waypoints follow the published pilotage notes for this ' +
+      'reef, not a graph route. It is a planning sketch — the approach marks, ' +
+      'tide window and shifting sandbanks need the pilot book and a tidal ' +
+      'curve before you use it.');
+  }
+  if (Array.isArray(props.notes) && props.notes.length) {
+    props.notes.forEach((n, i) => addRow(metricsEl, i === 0 ? 'Pilotage' : '', n));
+  }
 
   PLANNER_STATE.feature = Object.assign({}, props, {
     course_deg: bearingDeg(coords[0], coords[coords.length - 1]) });
