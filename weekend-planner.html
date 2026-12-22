@@ -198,6 +198,30 @@
       font-size: 0.85rem;
     }
     #planner-map { position: sticky; top: 0; height: 100dvh; width: 100%; }
+    .tabs { display: flex; gap: 6px; position: sticky; top: -20px; z-index: 4;
+      background: var(--panel-bg); padding: 8px 0 0; margin-top: 2px; }
+    .tabs button { flex: 1 1 0; padding: 8px 4px; border: 1px solid var(--border);
+      border-bottom: none; border-radius: 8px 8px 0 0; background: #eef2f5;
+      color: var(--muted); font: inherit; font-size: 0.72rem; font-weight: 750;
+      letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: #fff; color: var(--ink);
+      box-shadow: inset 0 -2px 0 var(--accent); }
+    .tab-pane { display: flex; flex-direction: column; gap: 14px; }
+    .tab-pane[hidden] { display: none; }
+    body.map-focus .panel { display: none; }
+    body.map-focus .shell { grid-template-columns: 1fr; }
+    body.map-focus #planner-map { position: relative; height: 100dvh; min-height: 100dvh; }
+    #map-back { display: none; position: absolute; top: 12px; left: 12px; z-index: 8;
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.95); color: var(--ink); font: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+    body.map-focus #map-back { display: inline-block; }
+    @media (prefers-color-scheme: dark) {
+      .tabs button { background: #16222a; border-color: #39464f; }
+      .tabs button[aria-selected="true"] { background: #1b262d; }
+      #map-back { background: rgba(27,38,45,0.95); color: #edf2f4; border-color: #39464f; }
+    }
 #segment-legend { position: absolute; left: 12px; bottom: 26px; z-index: 5;
       background: rgba(255,255,255,0.94); color: #16222b; border-radius: 8px;
       padding: 8px 10px; font-size: 12px; line-height: 1.5;
@@ -226,7 +250,10 @@
       }
       h1 { font-size: 1.2rem; }
       .notice, .nonauth, #conditions-note { padding: 8px 10px; font-size: 0.76rem; }
-      #planner-map { position: static; height: auto; min-height: 48dvh; flex: 1 1 auto; }
+      /* position must stay relative: MapLibre's canvas is absolute, and static
+         here parked it at 0,0 behind the panel, leaving a blank map. */
+      #planner-map { position: relative; height: 48dvh; min-height: 48dvh; flex: 1 1 auto; }
+      .tabs { top: -12px; }
     }
     @media (prefers-color-scheme: dark) {
       :root { color: #edf2f4; background: #11181d; }
@@ -272,51 +299,30 @@
         </div>
       </section>
 
-      <section aria-label="Route metrics">
-        <h2 class="section-title">Route (canonical #288 geometry)</h2>
-        <div class="box">
-          <div id="planner-diagnostic">
-            <span id="planner-diagnostic-txt">Loading…</span>
+      <nav class="tabs" role="tablist" aria-label="Planner sections">
+        <button type="button" role="tab" id="tab-route" aria-controls="pane-route" aria-selected="true" data-tab="route">Route</button>
+        <button type="button" role="tab" id="tab-passage" aria-controls="pane-passage" aria-selected="false" tabindex="-1" data-tab="passage">Passage</button>
+        <button type="button" role="tab" id="tab-conditions" aria-controls="pane-conditions" aria-selected="false" tabindex="-1" data-tab="conditions">Conditions</button>
+        <button type="button" role="tab" id="tab-map" aria-controls="pane-map" aria-selected="false" tabindex="-1" data-tab="map">Map</button>
+      </nav>
+
+      <div class="tab-pane" role="tabpanel" id="pane-route" aria-labelledby="tab-route" data-pane="route">
+        <section aria-label="Route metrics">
+          <h2 class="section-title">Route (canonical #288 geometry)</h2>
+          <div class="box">
+            <div id="planner-diagnostic">
+              <span id="planner-diagnostic-txt">Loading…</span>
+            </div>
+            <div id="planner-metrics"></div>
           </div>
-          <div id="planner-metrics"></div>
-        </div>
-      </section>
+        </section>
 
-      <section aria-label="Passage check">
-        <h2 class="section-title">Passage check</h2>
-        <div class="box">
-          <label for="departure-time">Departure (Europe/Jersey)</label>
-          <input id="departure-time" type="datetime-local" />
-          <div id="passage-check"></div>
-        </div>
-      </section>
+        <section aria-label="Inspection" class="box" style="padding:10px 12px;">
+          <h2 class="section-title">Inspection</h2>
+          <div id="planner-inspection"></div>
+        </section>
 
-      <section aria-label="Conditions">
-        <h2 class="section-title">Weekend conditions</h2>
-        <div class="box">
-          <div><span id="conditions-badge" class="cond-badge">…</span></div>
-          <p class="cond-meta" id="conditions-source">Source: —</p>
-          <p class="cond-meta" id="conditions-freshness">Snapshot: —</p>
-          <div id="conditions-values"></div>
-          <p id="conditions-note"></p>
-        </div>
-      </section>
-
-      <section aria-label="Tides — St Helier" id="tide-section" hidden>
-        <h2 class="section-title">Tides — St Helier</h2>
-        <div class="box">
-          <p class="cond-meta" id="tide-source">Source: —</p>
-          <div id="tide-values"></div>
-          <p id="tide-note" class="cond-meta"></p>
-        </div>
-      </section>
-
-      <section aria-label="Inspection" class="box" style="padding:10px 12px;">
-        <h2 class="section-title">Inspection</h2>
-        <div id="planner-inspection"></div>
-      </section>
-
-      <div class="notice">
+<div class="notice">
         <strong>Planning aid only — not an official chart.</strong> This planner
         is not an official nautical chart and the displayed routes are not a
         guarantee of navigational safety. They are the geometrically validated
@@ -325,7 +331,42 @@
         “safe”. Use current official charts, notices, pilotage information and
         prudent seamanship for navigation.
       </div>
-      <div class="nonauth">
+      </div>
+
+      <div class="tab-pane" role="tabpanel" id="pane-passage" aria-labelledby="tab-passage" data-pane="passage" hidden>
+        <section aria-label="Passage check">
+          <h2 class="section-title">Passage check</h2>
+          <div class="box">
+            <label for="departure-time">Departure (Europe/Jersey)</label>
+            <input id="departure-time" type="datetime-local" />
+            <div id="passage-check"></div>
+          </div>
+        </section>
+        <p class="note">Comfort is a planning heuristic scored 0–100 from forecast wind, sea, swell, heading and (where a stream vector exists) wind-against-tide. The limits are editable planning defaults, not manufacturer figures.</p>
+      </div>
+
+      <div class="tab-pane" role="tabpanel" id="pane-conditions" aria-labelledby="tab-conditions" data-pane="conditions" hidden>
+        <section aria-label="Conditions">
+          <h2 class="section-title">Weekend conditions</h2>
+          <div class="box">
+            <div><span id="conditions-badge" class="cond-badge">…</span></div>
+            <p class="cond-meta" id="conditions-source">Source: —</p>
+            <p class="cond-meta" id="conditions-freshness">Snapshot: —</p>
+            <div id="conditions-values"></div>
+            <p id="conditions-note"></p>
+          </div>
+        </section>
+
+        <section aria-label="Tides — St Helier" id="tide-section" hidden>
+          <h2 class="section-title">Tides — St Helier</h2>
+          <div class="box">
+            <p class="cond-meta" id="tide-source">Source: —</p>
+            <div id="tide-values"></div>
+            <p id="tide-note" class="cond-meta"></p>
+          </div>
+        </section>
+
+<div class="nonauth">
         <strong>Conditions are context only.</strong> Every weather / sea-state
         value below is labelled <em>FCT</em> (forecast/model output) and comes
         from an explicitly named model (Open-Meteo; Météo-France / ECMWF / NOAA
@@ -335,6 +376,11 @@
         global sea-level model values. Nothing here is a “go / no-go” decision
         or a statement that conditions are safe. Hs is <em>significant</em>
         wave height, not a maximum wave height; individual waves can exceed it.
+      </div>
+      </div>
+
+      <div class="tab-pane" role="tabpanel" id="pane-map" aria-labelledby="tab-map" data-pane="map" hidden>
+        <p class="note">The Map tab opens the route map full screen: pick an origin and destination above, then use the traffic colouring and the on-map legend to read comfort along the passage. Use the back button to return to the planner tabs.</p>
       </div>
 
       <p class="note" id="planner-meta">Loading bundle metadata…</p>

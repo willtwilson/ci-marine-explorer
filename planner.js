@@ -1192,6 +1192,16 @@ function addPlannerMap() {
     zoom: 8,
     attributionControl: false,
   });
+  const back = document.createElement('button');
+  back.id = 'map-back';
+  back.type = 'button';
+  back.textContent = '\u2190 Planner';
+  back.addEventListener('click', () => setPlannerTab('route'));
+  map.getContainer().appendChild(back);
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver(() => { if (map) map.resize(); })
+      .observe(map.getContainer());
+  }
   map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'top-right');
   map.addControl(new maplibregl.AttributionControl({
     compact: false,
@@ -1330,6 +1340,40 @@ async function loadPlannerBundle() {
   return { bundle: validated, conditions, externalDestinations, tides, routeSegments };
 }
 
+// Tabs below the route selector: Route / Passage / Conditions / Map. The Map
+// tab hides the panel and lets the map fill the viewport (it can be tall on a
+// phone, and the old single column was one long scroll).
+const PLANNER_TABS = ['route', 'passage', 'conditions', 'map'];
+
+function setPlannerTab(name) {
+  const tab = PLANNER_TABS.includes(name) ? name : 'route';
+  for (const b of document.querySelectorAll('.tabs [role="tab"]')) {
+    const on = b.dataset.tab === tab;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  }
+  for (const p of document.querySelectorAll('.tab-pane')) {
+    p.hidden = p.dataset.pane !== tab;
+  }
+  document.body.classList.toggle('map-focus', tab === 'map');
+  if (map && map.resize) requestAnimationFrame(() => map.resize());
+}
+
+function initPlannerTabs() {
+  const tabs = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => setPlannerTab(b.dataset.tab));
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const j = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[j].focus();
+      setPlannerTab(tabs[j].dataset.tab);
+    });
+  });
+  setPlannerTab('route');
+}
+
 async function start() {
   const errorBox = $('planner-error');
   try {
@@ -1341,6 +1385,7 @@ async function start() {
     renderTides(tides);
     PLANNER_STATE.conditions = conditions;
     const plMap = addPlannerMap();
+    initPlannerTabs();
     plMap.on('load', () => {
       bindPlanner(plMap, bundle, externalDestinations);
     });
