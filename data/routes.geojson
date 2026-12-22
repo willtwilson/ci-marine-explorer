@@ -125,8 +125,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 42.673,
-        "distance_nm": 23.041,
+        "distance_km": 43.193,
+        "distance_nm": 23.322,
         "dst_id": "Elizabeth Marina",
         "pair_id": "Carteret->Elizabeth Marina",
         "reason": "validated_route",
@@ -303,8 +303,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 38.013,
-        "distance_nm": 20.525,
+        "distance_km": 41.58,
+        "distance_nm": 22.451,
         "dst_id": "St Aubin",
         "pair_id": "Carteret->St Aubin",
         "reason": "validated_route",
@@ -519,8 +519,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 57.23,
-        "distance_nm": 30.902,
+        "distance_km": 57.75,
+        "distance_nm": 31.183,
         "dst_id": "Elizabeth Marina",
         "pair_id": "Chausey->Elizabeth Marina",
         "reason": "validated_route",
@@ -749,8 +749,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 52.57,
-        "distance_nm": 28.386,
+        "distance_km": 56.137,
+        "distance_nm": 30.312,
         "dst_id": "St Aubin",
         "pair_id": "Chausey->St Aubin",
         "reason": "validated_route",
@@ -946,8 +946,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 41.121,
-        "distance_nm": 22.203,
+        "distance_km": 41.64,
+        "distance_nm": 22.484,
         "dst_id": "Elizabeth Marina",
         "pair_id": "Dielette->Elizabeth Marina",
         "reason": "validated_route",
@@ -1104,8 +1104,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 36.461,
-        "distance_nm": 19.687,
+        "distance_km": 40.028,
+        "distance_nm": 21.613,
         "dst_id": "St Aubin",
         "pair_id": "Dielette->St Aubin",
         "reason": "validated_route",
@@ -1241,8 +1241,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 70.543,
-        "distance_nm": 38.09,
+        "distance_km": 71.063,
+        "distance_nm": 38.371,
         "dst_id": "Granville",
         "pair_id": "Elizabeth Marina->Granville",
         "reason": "validated_route",
@@ -1288,8 +1288,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 47.495,
-        "distance_nm": 25.645,
+        "distance_km": 48.015,
+        "distance_nm": 25.926,
         "dst_id": "Guernsey",
         "pair_id": "Elizabeth Marina->Guernsey",
         "reason": "validated_route",
@@ -1361,8 +1361,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 41.059,
-        "distance_nm": 22.17,
+        "distance_km": 41.579,
+        "distance_nm": 22.451,
         "dst_id": "Sark",
         "pair_id": "Elizabeth Marina->Sark",
         "reason": "validated_route",
@@ -1404,8 +1404,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 5.211,
-        "distance_nm": 2.814,
+        "distance_km": 7.182,
+        "distance_nm": 3.878,
         "dst_id": "St Aubin",
         "pair_id": "Elizabeth Marina->St Aubin",
         "reason": "validated_route",
@@ -1455,8 +1455,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 9.206,
-        "distance_nm": 4.971,
+        "distance_km": 9.726,
+        "distance_nm": 5.252,
         "dst_id": "St Brelade",
         "pair_id": "Elizabeth Marina->St Brelade",
         "reason": "validated_route",
@@ -1502,8 +1502,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 47.495,
-        "distance_nm": 25.645,
+        "distance_km": 48.015,
+        "distance_nm": 25.926,
         "dst_id": "St Peter Port",
         "pair_id": "Elizabeth Marina->St Peter Port",
         "reason": "validated_route",
@@ -1685,8 +1685,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 66.273,
-        "distance_nm": 35.785,
+        "distance_km": 69.84,
+        "distance_nm": 37.711,
         "dst_id": "St Aubin",
         "pair_id": "Granville->St Aubin",
         "reason": "validated_route",
@@ -1911,8 +1911,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 47.445,
-        "distance_nm": 25.618,
+        "distance_km": 46.457,
+        "distance_nm": 25.085,
         "dst_id": "St Aubin",
         "pair_id": "Guernsey->St Aubin",
         "reason": "validated_route",
@@ -2076,8 +2076,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 41.01,
-        "distance_nm": 22.144,
+        "distance_km": 40.022,
+        "distance_nm": 21.61,
         "dst_id": "St Aubin",
         "pair_id": "Sark->St Aubin",
         "reason": "validated_route",
@@ -2213,8 +2213,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 9.167,
-        "distance_nm": 4.95,
+        "distance_km": 7.945,
+        "distance_nm": 4.29,
         "dst_id": "St Brelade",
         "pair_id": "St Aubin->St Brelade",
         "reason": "validated_route",
@@ -2248,8 +2248,8 @@
         "type": "LineString"
       },
       "properties": {
-        "distance_km": 47.451,
-        "distance_nm": 25.622,
+        "distance_km": 46.23,
+        "distance_nm": 24.962,
         "dst_id": "St Peter Port",
         "pair_id": "St Aubin->St Peter Port",
         "reason": "validated_route",
