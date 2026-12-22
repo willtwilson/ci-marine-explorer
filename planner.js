@@ -474,7 +474,32 @@ function paintRouteSegments(pairId, departure) {
     });
   }
   src.setData({ type: 'FeatureCollection', features });
+  if (map.getLayer && map.getLayer('planner-route-line')) {
+    map.setLayoutProperty('planner-route-line', 'visibility',
+      features.length ? 'none' : 'visible');
+  }
+  updateSegmentLegend(features.length > 0, binIdx, bins);
   return { features, bin: bins[binIdx] };
+}
+
+// On-map key, so a screenshot explains itself the way a traffic map does.
+function updateSegmentLegend(show, binIdx, bins) {
+  if (!map) return;
+  let el = document.getElementById('segment-legend');
+  if (!show) { if (el) el.hidden = true; return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'segment-legend';
+    el.innerHTML = '<strong>Passage comfort</strong>'
+      + '<div class="seg-row"><i style="background:#188038"></i>≥ 80 · comfortable</div>'
+      + '<div class="seg-row"><i style="background:#f9ab00"></i>60–79 · lively</div>'
+      + '<div class="seg-row"><i style="background:#d93025"></i>&lt; 60 · uncomfortable</div>'
+      + '<div class="seg-bin"></div>';
+    map.getContainer().appendChild(el);
+  }
+  el.hidden = false;
+  const bin = bins && bins[binIdx] ? bins[binIdx].slice(11, 16) + 'Z' : '';
+  el.querySelector('.seg-bin').textContent = bin ? 'forecast ' + bin : '';
 }
 
 function refreshPassageCheck() {
@@ -1120,9 +1145,11 @@ function addPlannerMap() {
       type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addLayer({
       id: 'planner-segment-line', type: 'line', source: 'planner-segments',
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
-        'line-color': ['step', ['get', 'score'], '#c62828', 60, '#f9a825', 80, '#2e7d32'],
-        'line-width': 6, 'line-opacity': 0.9,
+        'line-color': ['step', ['get', 'score'], '#d93025', 60, '#f9ab00', 80, '#188038'],
+        'line-width': ['interpolate', ['linear'], ['zoom'], 8, 7, 12, 12],
+        'line-opacity': 0.95,
       },
     });
     map.addLayer({
