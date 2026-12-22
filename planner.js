@@ -537,6 +537,8 @@ function refreshPassageCheck() {
   } else {
     addRow(out, 'Result', 'Exceeds planning limits: ' + exceeds.join('; '));
   }
+  addRow(out, 'Wind against tide', 'Not evaluated — needs a SHOM tidal-stream '
+    + 'reference (HW Saint-Malo + coefficient) for this time.');
   addRow(out, 'Scope', 'One forecast point (' + (cond.spatial_policy && cond.spatial_policy.query_points
     ? cond.spatial_policy.query_points[0].lat + ', ' + cond.spatial_policy.query_points[0].lon
     : 'n/a') + ') — not sampled along the route. Forecast values only; '
