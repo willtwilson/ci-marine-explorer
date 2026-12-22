@@ -28,6 +28,7 @@ const PLANNER_CONFIG = Object.freeze({
   },
   // Read-only inputs from the #288/#259 canonical spine. Paths are relative to
   // this viewer directory (serve the repository root with `python3 -m http.server`).
+  segments: './data/route-segments.json',
   bundle: {
     routes: './data/routes.geojson',
     destinations: './data/destinations.json',
@@ -53,7 +54,8 @@ const PLANNER_CONFIG = Object.freeze({
 
 // Latest bundle/conditions/route the passage check reads. Kept in one object
 // so the departure-time handler can re-run the check without re-rendering.
-const PLANNER_STATE = { bundle: null, conditions: null, feature: null };
+const PLANNER_STATE = { bundle: null, conditions: null, feature: null,
+  segments: null };
 
 const KM_PER_NM = 1.852;
 
@@ -442,6 +444,39 @@ function sampleSeries(series, when) {
 // Passage check: compares the forecast at departure and at ETA against the
 // planning limits, and says which limit is exceeded. It is a filter over the
 // same FCT series shown above — one forecast point, not along-track sampling.
+// Paint the selected route's segments in the band colour for the forecast bin
+// nearest to the chosen departure time (3-hourly bins, like a traffic map).
+function paintRouteSegments(pairId, departure) {
+  const src = map && map.getSource && map.getSource('planner-segments');
+  if (!src) return null;
+  const data = PLANNER_STATE.segments;
+  const route = data && data.routes ? data.routes[pairId] : null;
+  if (!route || !Array.isArray(route.segments) || !route.segments.length) {
+    src.setData({ type: 'FeatureCollection', features: [] });
+    return null;
+  }
+  const bins = data.bins || [];
+  let binIdx = 0, best = Infinity;
+  for (let i = 0; i < bins.length; i += 1) {
+    const gap = Math.abs(new Date(bins[i]).getTime() - departure.getTime());
+    if (gap < best) { best = gap; binIdx = i; }
+  }
+  const features = [];
+  for (const seg of route.segments) {
+    const score = Array.isArray(seg.scores) ? seg.scores[binIdx] : null;
+    if (score == null || !Array.isArray(seg.coords) || seg.coords.length < 2) continue;
+    features.push({
+      type: 'Feature',
+      properties: { score, band: score >= 80 ? 'comfortable'
+        : score >= 60 ? 'lively' : score >= 40 ? 'uncomfortable' : 'rough',
+        from_nm: seg.from_nm, to_nm: seg.to_nm },
+      geometry: { type: 'LineString', coordinates: seg.coords },
+    });
+  }
+  src.setData({ type: 'FeatureCollection', features });
+  return { features, bin: bins[binIdx] };
+}
+
 function refreshPassageCheck() {
   const out = $('passage-check');
   if (!out) return;
@@ -467,6 +502,15 @@ function refreshPassageCheck() {
   const hours = typeof props.distance_km === 'number'
     ? props.distance_km / (speed * KM_PER_NM) : null;
   const arr = hours != null ? new Date(dep.getTime() + hours * 3600 * 1000) : null;
+
+  const segFeat = paintRouteSegments(props.pair_id, dep);
+  if (segFeat && segFeat.features.length) {
+    const sc = segFeat.features.map((f) => f.properties.score);
+    addRow(out, 'Segments (traffic)', `${segFeat.features.length} × ~${PLANNER_STATE.segments.step_nm} nm `
+      + `· best ${Math.max(...sc)} · worst ${Math.min(...sc)} (bin ${segFeat.bin.slice(11, 16)}Z)`);
+    addRow(out, 'Segment colours', 'green ≥80 · amber 60–79 · red <60 — each ~4 nm '
+      + 'segment scored at its own midpoint forecast');
+  }
 
   const wDep = sampleSeries(wx, dep), wArr = arr ? sampleSeries(wx, arr) : null;
   const sDep = sampleSeries(sea, dep), sArr = arr ? sampleSeries(sea, arr) : null;
@@ -1064,6 +1108,15 @@ function addPlannerMap() {
         'circle-stroke-color': '#1463ff', 'circle-stroke-width': 1.5,
       },
     });
+    map.addSource('planner-segments', {
+      type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({
+      id: 'planner-segment-line', type: 'line', source: 'planner-segments',
+      paint: {
+        'line-color': ['step', ['get', 'score'], '#c62828', 60, '#f9a825', 80, '#2e7d32'],
+        'line-width': 6, 'line-opacity': 0.9,
+      },
+    });
     map.addLayer({
       id: 'planner-endpoints', type: 'circle', source: endpointSourceId,
       paint: {
@@ -1131,6 +1184,15 @@ async function loadPlannerBundle() {
   } catch (_e) {
     externalDestinations = null;
   }
+  // Optional per-segment comfort timeline (private, derived from the private
+  // route geometries). 404 on the public bundle simply means no colouring.
+  let routeSegments = null;
+  try {
+    const segRes = await fetch(PLANNER_CONFIG.segments, { cache: 'no-store' });
+    if (segRes.ok) routeSegments = await segRes.json();
+  } catch (_e) {
+    routeSegments = null;
+  }
   // Optional private tide table (Ports of Jersey, personal use). Absent from
   // the public bundle by licence: a 404 there simply hides the section.
   let tides = null;
@@ -1155,14 +1217,15 @@ async function loadPlannerBundle() {
     validated.routes.features =
       validated.routes.features.concat(guideRoutes.features);
   }
-  return { bundle: validated, conditions, externalDestinations, tides };
+  return { bundle: validated, conditions, externalDestinations, tides, routeSegments };
 }
 
 async function start() {
   const errorBox = $('planner-error');
   try {
-    const { bundle, conditions, externalDestinations, tides } =
+    const { bundle, conditions, externalDestinations, tides, routeSegments } =
       await loadPlannerBundle();
+    PLANNER_STATE.segments = routeSegments;
     updateHeader(bundle);
     renderConditions(conditions);
     renderTides(tides);
