@@ -506,8 +506,10 @@ function refreshPassageCheck() {
   const segFeat = paintRouteSegments(props.pair_id, dep);
   if (segFeat && segFeat.features.length) {
     const sc = segFeat.features.map((f) => f.properties.score);
+    const mean = sc.reduce((a, b) => a + b, 0) / sc.length;
     addRow(out, 'Segments (traffic)', `${segFeat.features.length} × ~${PLANNER_STATE.segments.step_nm} nm `
-      + `· best ${Math.max(...sc)} · worst ${Math.min(...sc)} (bin ${segFeat.bin.slice(11, 16)}Z)`);
+      + `· best ${Math.max(...sc)} · worst ${Math.min(...sc)} · mean ${mean.toFixed(1)} `
+      + `(bin ${segFeat.bin.slice(11, 16)}Z)`);
     addRow(out, 'Segment colours', 'green ≥80 · amber 60–79 · red <60 — each ~4 nm '
       + 'segment scored at its own midpoint forecast');
   }
@@ -568,11 +570,11 @@ function refreshPassageCheck() {
   if (Number.isFinite(props.course_deg)) {
     const depC = comfortScore(comfortSample(wDep, sDep),
       { courseDeg: props.course_deg, speedKt: speed, distanceNm: distNm });
-    addRow(out, 'Comfort at departure', describe(depC));
+    addRow(out, 'Comfort at departure (point)', describe(depC));
     if (wArr && sArr) {
       const arrC = comfortScore(comfortSample(wArr, sArr),
         { courseDeg: props.course_deg, speedKt: speed, distanceNm: distNm });
-      addRow(out, 'Comfort at arrival', describe(arrC));
+      addRow(out, 'Comfort at arrival (point)', describe(arrC));
     }
   }
 
@@ -581,8 +583,14 @@ function refreshPassageCheck() {
   } else {
     addRow(out, 'Result', 'Exceeds planning limits: ' + exceeds.join('; '));
   }
-  addRow(out, 'Wind against tide', 'Not evaluated — needs a SHOM tidal-stream '
-    + 'reference (HW Saint-Malo + coefficient) for this time.');
+  const streamMeta = PLANNER_STATE.segments && PLANNER_STATE.segments.stream;
+  if (streamMeta && streamMeta.evaluated) {
+    addRow(out, 'Wind against tide', 'Applied in the segment scores — Shom 500 m currents '
+      + `on HW Saint-Malo + coefficient (api-maree.fr) · ${Math.round(streamMeta.coverage * 100)}% `
+      + 'of segment-hours had a stream; point figures above do not include it.');
+  } else {
+    addRow(out, 'Wind against tide', 'Not evaluated — no stream reference in this payload.');
+  }
   addRow(out, 'Scope', 'Point figures use one forecast point (' + (cond.spatial_policy && cond.spatial_policy.query_points
     ? cond.spatial_policy.query_points[0].lat + ', ' + cond.spatial_policy.query_points[0].lon
     : 'n/a') + ') — not sampled along the route. Forecast values only; '
