@@ -1763,6 +1763,7 @@ function addPlannerMap() {
       .then((r) => (r.ok ? r.json() : null))
       .then((gj) => {
         if (!gj) return;
+        window.__plannerSeamarksData = gj;
         const src = map.getSource('planner-seamarks');
         if (src) src.setData(gj);
         const btn = document.createElement('button');
