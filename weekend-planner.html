@@ -295,6 +295,13 @@
       .cond-badge.missing { background: #3a1616; color: #ffb3b3; }
       .cond-badge.stale { background: #3b2b12; color: #ffdca5; }
     }
+  .dep-mode { display: flex; gap: 6px; margin-bottom: 8px; }
+  .dep-mode-btn { flex: 1 1 0; padding: 6px 8px; border: 1px solid #c9d2dc;
+    border-radius: 6px; background: #fff; font: inherit; cursor: pointer; }
+  .dep-mode-btn[aria-pressed="true"] { background: #1463ff; border-color: #1463ff;
+    color: #fff; }
+  .dep-best { font-weight: 600; }
+
   </style>
 </head>
 <body>
@@ -360,8 +367,25 @@
         <section aria-label="Passage check">
           <h2 class="section-title">Passage check</h2>
           <div class="box">
-            <label for="departure-time">Departure (Europe/Jersey)</label>
-            <input id="departure-time" type="datetime-local" />
+            <div class="dep-mode" role="group" aria-label="Departure time mode">
+              <button type="button" id="dep-mode-auto" class="dep-mode-btn"
+                      aria-pressed="true">Auto — best time</button>
+              <button type="button" id="dep-mode-manual" class="dep-mode-btn"
+                      aria-pressed="false">Manual</button>
+            </div>
+            <div id="dep-auto-box">
+              <label for="dep-window">Search window</label>
+              <select id="dep-window">
+                <option value="tomorrow">Tomorrow</option>
+                <option value="weekend">This weekend (Sat–Sun)</option>
+                <option value="3days">Next 3 days</option>
+              </select>
+              <div id="dep-suggestion"></div>
+            </div>
+            <div id="dep-manual-box" hidden>
+              <label for="departure-time">Departure (Europe/Jersey)</label>
+              <input id="departure-time" type="datetime-local" />
+            </div>
             <div id="passage-check"></div>
           </div>
         </section>

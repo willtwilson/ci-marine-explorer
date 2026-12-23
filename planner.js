@@ -486,7 +486,7 @@ function sampleSeries(series, when) {
 // same FCT series shown above — one forecast point, not along-track sampling.
 // Paint the selected route's segments in the band colour for the forecast bin
 // nearest to the chosen departure time (3-hourly bins, like a traffic map).
-function paintRouteSegments(pairId, departure) {
+function paintRouteSegments(pairId, departure, speed) {
   const src = map && map.getSource && map.getSource('planner-segments');
   if (!src) return null;
   const data = PLANNER_STATE.segments;
@@ -501,9 +501,19 @@ function paintRouteSegments(pairId, departure) {
     const gap = Math.abs(new Date(bins[i]).getTime() - departure.getTime());
     if (gap < best) { best = gap; binIdx = i; }
   }
+  const speedKn = speed || PLANNER_CONFIG.planningSpeedKnots;
+  const depMs = departure.getTime();
   const segs = [];
   for (const seg of route.segments) {
-    const score = Array.isArray(seg.scores) ? seg.scores[binIdx] : null;
+    // Score each strip at the forecast hour the boat is actually on it
+    // (departure + midpoint ETA), interpolated over the 3 h bins; fall back to
+    // the departure bin when the passage runs past the end of the forecast.
+    let score = null;
+    if (Array.isArray(seg.scores)) {
+      const midNm = ((seg.from_nm || 0) + (seg.to_nm || 0)) / 2;
+      score = segmentScoreAt(seg, depMs + (midNm / speedKn) * 3600e3);
+      if (score == null) score = seg.scores[binIdx];
+    }
     if (score == null || !Array.isArray(seg.coords) || seg.coords.length < 2) continue;
     segs.push({ from: seg.from_nm, to: seg.to_nm, coords: seg.coords, score });
   }
@@ -651,7 +661,187 @@ function updateSegmentLegend(show, binIdx, bins) {
   }
   el.hidden = false;
   const bin = bins && bins[binIdx] ? bins[binIdx].slice(11, 16) + 'Z' : '';
-  el.querySelector('.seg-bin').textContent = bin ? 'forecast ' + bin : '';
+  el.querySelector('.seg-bin').textContent = bin
+    ? 'departure forecast ' + bin + ' · strips scored at their own ETA' : '';
+}
+
+// ---------------------------------------------------------------------------
+// Departure-time modes. Auto scans a window for the most comfortable gate-open
+// departure: each strip is scored at the time the boat reaches it, the route
+// mean is ranked, and Ports of Jersey gate windows (St Helier — Elizabeth
+// Marina) filter the candidates. Manual simply uses #departure-time.
+const DEPARTURE = { mode: 'auto', window: 'tomorrow' };
+
+function localDayStart(d) {
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+}
+function localDateStr(d) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+function localClockMs(dateStr, hhmm) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const [hh, mm] = hhmm.split(':').map(Number);
+  return new Date(y, m - 1, d, hh, mm).getTime();
+}
+function localInputValue(ms) {
+  const d = new Date(ms);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` +
+    `T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function clockHM(ms) {
+  const d = new Date(ms);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+function fareLabel(ms) {
+  return new Date(ms).toLocaleString('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short',
+    hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Jersey' });
+}
+
+// Gate (sill) windows for a local calendar date: [{openMs, closeMs}]. Returns
+// null when the tide table has no row for that date (e.g. next month).
+function gateWindows(dateStr) {
+  const tides = PLANNER_STATE.tides;
+  const day = tides && tides.days ? tides.days.find((x) => x.date === dateStr) : null;
+  if (!day || !day.gates) return null;
+  const out = [];
+  for (const g of Object.values(day.gates)) {
+    if (!g || !g.open || !g.closed || !g.high) continue;
+    let open = localClockMs(dateStr, g.open);
+    let close = localClockMs(dateStr, g.closed);
+    const high = localClockMs(dateStr, g.high);
+    if (open > high) open -= 86400e3;   // gate opened the previous evening
+    if (close < high) close += 86400e3;
+    out.push({ openMs: open, closeMs: close });
+  }
+  return out.length ? out : null;
+}
+
+// Route comfort at a departure instant: linear interpolation of each strip's
+// 3 h score series at the time the boat reaches that strip's midpoint.
+function routeComfortAt(pairId, depMs, speedKn) {
+  const data = PLANNER_STATE.segments;
+  const route = data && data.routes ? data.routes[pairId] : null;
+  if (!route || !Array.isArray(route.segments) || !route.segments.length) return null;
+  const scores = [];
+  for (const seg of route.segments) {
+    const mid = ((seg.from_nm || 0) + (seg.to_nm || 0)) / 2;
+    const s = segmentScoreAt(seg, depMs + (mid / speedKn) * 3600e3);
+    if (s == null) return null;
+    scores.push(s);
+  }
+  const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
+  return { mean, min: Math.min(...scores), max: Math.max(...scores), scores };
+}
+
+function departureWindow(kind) {
+  const now = new Date();
+  const day = localDayStart(now);
+  if (kind === 'tomorrow') {
+    const s = new Date(day); s.setDate(s.getDate() + 1);
+    return [s.getTime(), s.getTime() + 86400e3];
+  }
+  if (kind === 'weekend') {
+    const dow = day.getDay();              // 0 = Sun … 6 = Sat
+    const sat = new Date(day);
+    if (dow === 0) sat.setDate(sat.getDate() - 1);
+    else if (dow !== 6) sat.setDate(sat.getDate() + (6 - dow));
+    const start = Math.max(sat.getTime(), now.getTime());
+    return [start, sat.getTime() + 2 * 86400e3];   // Sat 00:00 → Mon 00:00
+  }
+  if (kind === '3days') return [now.getTime(), now.getTime() + 3 * 86400e3];
+  return [now.getTime(), now.getTime() + 86400e3];
+}
+
+function bestDepartures(pairId, windowKind, speedKn) {
+  const [start, end] = departureWindow(windowKind);
+  const STEP = 30 * 60e3;
+  const departsEM = pairId.startsWith('Elizabeth Marina->');
+  const cands = [];
+  let gateMissing = false;
+  for (let t = Math.ceil(start / STEP) * STEP; t <= end; t += STEP) {
+    let gate = null;
+    if (departsEM) {
+      const wins = gateWindows(localDateStr(new Date(t)));
+      if (!wins) gateMissing = true;
+      else {
+        gate = wins.find((w) => t >= w.openMs && t <= w.closeMs) || null;
+        if (!gate) continue;
+      }
+    }
+    const c = routeComfortAt(pairId, t, speedKn);
+    if (!c) continue;
+    cands.push({ t, gate, ...c });
+  }
+  cands.sort((a, b) => (b.mean - a.mean) || (b.min - a.min) || (a.t - b.t));
+  return { cands, gateMissing };
+}
+
+function applyAutoDeparture(fromRoute) {
+  const props = PLANNER_STATE.feature;
+  const box = $('dep-suggestion');
+  if (!box) return;
+  box.textContent = '';
+  if (DEPARTURE.mode !== 'auto' || !props) return;
+  const speedInput = $('planning-speed');
+  const speed = speedInput && Number(speedInput.value)
+    ? Number(speedInput.value) : PLANNER_CONFIG.planningSpeedKnots;
+  const res = bestDepartures(props.pair_id, DEPARTURE.window, speed);
+  if (!res.cands.length) {
+    addRow(box, 'Best departure', 'No gate-open slot inside the forecast window — '
+      + 'switch to Manual or widen the window.');
+    return;
+  }
+  const best = res.cands[0];
+  addRow(box, 'Best departure', `${fareLabel(best.t)} · mean comfort `
+    + `${best.mean.toFixed(0)} · worst strip ${best.min.toFixed(0)}`);
+  if (best.gate) {
+    addRow(box, 'Gate (St Helier)', `${clockHM(best.gate.openMs)}–${clockHM(best.gate.closeMs)}`
+      + ' · Ports of Jersey predicted opening');
+  } else if (res.gateMissing) {
+    addRow(box, 'Gate', 'Gate times are not in the tide table for this date — check Ports of Jersey.');
+  }
+  const picks = [];
+  for (const c of res.cands) {
+    if (!picks.length || picks.every((p) => Math.abs(p.t - c.t) >= 2 * 3600e3)) picks.push(c);
+    if (picks.length >= 4) break;
+  }
+  picks.slice(1).forEach((c) => addRow(box, 'Also good',
+    `${fareLabel(c.t)} · mean ${c.mean.toFixed(0)} · worst ${c.min.toFixed(0)}`));
+  const depEl = $('departure-time');
+  if (depEl) depEl.value = localInputValue(best.t);
+  if (fromRoute) {
+    const metricsEl = $('planner-metrics');
+    if (metricsEl) addRow(metricsEl, 'Best departure (auto)',
+      `${fareLabel(best.t)} · mean ${best.mean.toFixed(0)}`);
+  }
+  refreshPassageCheck();
+}
+
+function initDepartureMode() {
+  const autoBtn = $('dep-mode-auto');
+  const manualBtn = $('dep-mode-manual');
+  const autoBox = $('dep-auto-box');
+  const manualBox = $('dep-manual-box');
+  const winSel = $('dep-window');
+  const setMode = (mode) => {
+    DEPARTURE.mode = mode;
+    if (autoBtn) autoBtn.setAttribute('aria-pressed', mode === 'auto' ? 'true' : 'false');
+    if (manualBtn) manualBtn.setAttribute('aria-pressed', mode === 'manual' ? 'true' : 'false');
+    if (autoBox) autoBox.hidden = mode !== 'auto';
+    if (manualBox) manualBox.hidden = mode !== 'manual';
+    const box = $('dep-suggestion');
+    if (mode === 'auto') { applyAutoDeparture(false); }
+    else { if (box) box.textContent = ''; refreshPassageCheck(); }
+  };
+  if (autoBtn) autoBtn.addEventListener('click', () => setMode('auto'));
+  if (manualBtn) manualBtn.addEventListener('click', () => setMode('manual'));
+  if (winSel) winSel.addEventListener('change', () => {
+    DEPARTURE.window = winSel.value;
+    if (DEPARTURE.mode === 'auto') applyAutoDeparture(false);
+  });
 }
 
 function refreshPassageCheck() {
@@ -680,13 +870,13 @@ function refreshPassageCheck() {
     ? props.distance_km / (speed * KM_PER_NM) : null;
   const arr = hours != null ? new Date(dep.getTime() + hours * 3600 * 1000) : null;
 
-  const segFeat = paintRouteSegments(props.pair_id, dep);
+  const segFeat = paintRouteSegments(props.pair_id, dep, speed);
   if (segFeat && segFeat.count) {
     const sc = segFeat.scores;
     const mean = sc.reduce((a, b) => a + b, 0) / sc.length;
     addRow(out, 'Segments (traffic)', `${segFeat.count} × ~${PLANNER_STATE.segments.step_nm} nm `
-      + `· best ${Math.max(...sc)} · worst ${Math.min(...sc)} · mean ${mean.toFixed(1)} `
-      + `(bin ${segFeat.bin.slice(11, 16)}Z)`);
+      + `· best ${Math.max(...sc).toFixed(0)} · worst ${Math.min(...sc).toFixed(0)} `
+      + `· mean ${mean.toFixed(1)} (each strip scored at its ETA from departure)`);
     addRow(out, 'Segment colours', 'green ≥80 · amber 60–79 · red <60 — each '
       + `~${PLANNER_STATE.segments.step_nm} nm segment scored at its own midpoint forecast`);
   }
@@ -1160,7 +1350,8 @@ function renderRoute(mapInstance, bundle, origin, destination) {
 
   PLANNER_STATE.feature = Object.assign({}, props, {
     course_deg: bearingDeg(coords[0], coords[coords.length - 1]) });
-  refreshPassageCheck();
+  if (DEPARTURE.mode === 'auto') applyAutoDeparture(true);
+  else refreshPassageCheck();
 
   // Fit the camera to the canonical geometry.
   const bounds = new maplibregl.LngLatBounds();
@@ -1251,8 +1442,11 @@ function bindPlanner(mapInstance, bundle, external) {
   const dep = $('departure-time');
   if (dep) {
     if (!dep.value) dep.value = nextHourLocal();
-    dep.addEventListener('change', () => refreshPassageCheck());
+    dep.addEventListener('change', () => {
+      if (DEPARTURE.mode === 'manual') refreshPassageCheck();
+    });
   }
+  initDepartureMode();
   const originSel = $('planner-origin');
   const destSel = $('planner-destination');
   const supported = [...bundle.destinations].sort((x, y) =>
@@ -1561,6 +1755,7 @@ async function start() {
     renderConditions(conditions);
     renderTides(tides);
     PLANNER_STATE.conditions = conditions;
+    PLANNER_STATE.tides = tides;
     const plMap = addPlannerMap();
     initPlannerTabs();
     plMap.on('load', () => {
