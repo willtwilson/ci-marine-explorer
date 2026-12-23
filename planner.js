@@ -1723,7 +1723,7 @@ function addPlannerMap() {
     window.dispatchEvent(mapReady);
   });
   // Small debug/test hook: read the map + open a segment popup from e2e tests.
-  window.__plannerDebug = { map, showSegmentPopup };
+  window.__plannerDebug = { map, showSegmentPopup, segmentFactors, state: PLANNER_STATE };
   return map;
 }
 
