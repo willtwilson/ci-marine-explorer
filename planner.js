@@ -1689,6 +1689,37 @@ function addPlannerMap() {
         'text-halo-width': 1.4,
       },
     });
+    // Regional buoys/beacons/lights/hazards layer (OSM seamarks) — off by default.
+    map.addSource('planner-seamarks', {
+      type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addLayer({
+      id: 'planner-seamarks-point', type: 'circle', source: 'planner-seamarks',
+      layout: { visibility: 'none' },
+      paint: {
+        'circle-radius': ['match', ['get', 'kind'], 'hazard', 2.4, 'buoy', 3.2,
+          'beacon', 2.8, 'light', 3, 3],
+        'circle-color': ['match', ['get', 'kind'],
+          'buoy', '#1f6fb2', 'beacon', '#0d7f84', 'light', '#c99700',
+          'hazard', '#c0392b', 'anchorage', '#6b3fa0', '#555555'],
+        'circle-opacity': 0.9,
+        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 0.8,
+      },
+    });
+    map.addLayer({
+      id: 'planner-seamarks-label', type: 'symbol', source: 'planner-seamarks',
+      minzoom: 11.5,
+      filter: ['!=', ['get', 'name'], null],
+      layout: {
+        visibility: 'none',
+        'text-field': ['get', 'name'],
+        'text-size': 10, 'text-offset': [0, 0.75], 'text-anchor': 'top',
+        'text-max-width': 9,
+      },
+      paint: {
+        'text-color': '#16303f', 'text-halo-color': '#ffffff',
+        'text-halo-width': 1.3,
+      },
+    });
     map.addLayer({
       id: 'planner-endpoints', type: 'circle', source: endpointSourceId,
       paint: {
@@ -1726,6 +1757,36 @@ function addPlannerMap() {
         ['Geometry source', 'Canonical #288 public bundle — read-only'],
       ]);
     });
+
+    // Buoys & hazards: fetch once, toggle from a map button.
+    fetch('./data/seamarks.geojson', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((gj) => {
+        if (!gj) return;
+        const src = map.getSource('planner-seamarks');
+        if (src) src.setData(gj);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'planner-seamarks-toggle';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = 'Buoys & hazards';
+        btn.style.cssText = 'position:absolute;top:12px;left:12px;z-index:6;'
+          + 'padding:6px 10px;border-radius:14px;border:1px solid #9db8c9;'
+          + 'background:rgba(255,255,255,0.94);color:#16303f;'
+          + 'font:600 12px/1 system-ui,sans-serif;cursor:pointer;'
+          + 'box-shadow:0 1px 4px rgba(0,0,0,0.18);';
+        btn.addEventListener('click', () => {
+          const on = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(on));
+          const vis = on ? 'visible' : 'none';
+          ['planner-seamarks-point', 'planner-seamarks-label']
+            .forEach((id) => map.setLayoutProperty(id, 'visibility', vis));
+          btn.style.background = on ? '#16303f' : 'rgba(255,255,255,0.94)';
+          btn.style.color = on ? '#ffffff' : '#16303f';
+        });
+        map.getContainer().appendChild(btn);
+      })
+      .catch((e) => console.warn('seamarks layer failed', e));
 
     const mapReady = new CustomEvent('planner-map-ready');
     window.dispatchEvent(mapReady);
