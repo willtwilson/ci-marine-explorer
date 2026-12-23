@@ -1770,7 +1770,7 @@ function addPlannerMap() {
         btn.id = 'planner-seamarks-toggle';
         btn.setAttribute('aria-pressed', 'false');
         btn.textContent = 'Buoys & hazards';
-        btn.style.cssText = 'position:absolute;top:12px;left:12px;z-index:6;'
+        btn.style.cssText = 'position:absolute;top:56px;left:12px;z-index:6;'
           + 'padding:6px 10px;border-radius:14px;border:1px solid #9db8c9;'
           + 'background:rgba(255,255,255,0.94);color:#16303f;'
           + 'font:600 12px/1 system-ui,sans-serif;cursor:pointer;'
