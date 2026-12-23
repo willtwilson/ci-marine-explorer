@@ -1775,6 +1775,7 @@ function addPlannerMap() {
     .then((gj) => {
       if (!gj) return;
       window.__plannerChartData = gj;
+      map.getSource('planner-chart').setData(gj);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.id = 'planner-chart-toggle';
@@ -1788,7 +1789,6 @@ function addPlannerMap() {
       btn.addEventListener('click', () => {
         const on = btn.getAttribute('aria-pressed') !== 'true';
         btn.setAttribute('aria-pressed', String(on));
-        if (on) map.getSource('planner-chart').setData(window.__plannerChartData);
         const vis = on ? 'visible' : 'none';
         ['planner-chart-transits', 'planner-chart-chain', 'planner-chart-marks', 'planner-chart-labels']
           .forEach((id) => map.setLayoutProperty(id, 'visibility', vis));
