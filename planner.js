@@ -1766,40 +1766,40 @@ function addPlannerMap() {
       ]);
     });
 
+    // Gument Passage chart reference layer: fetch once, toggle from a map button.
+    fetch('./data/pilotage/gument-passage.geojson', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((gj) => {
+        if (!gj) return;
+        window.__plannerChartData = gj;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'planner-chart-toggle';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = 'Gument Passage chart';
+        btn.style.cssText = 'position:absolute;top:12px;left:12px;z-index:6;'
+          + 'padding:6px 10px;border-radius:14px;border:1px solid #b9a7d6;'
+          + 'background:rgba(255,255,255,0.94);color:#3d1f6b;'
+          + 'font:600 12px/1 system-ui,sans-serif;cursor:pointer;'
+          + 'box-shadow:0 1px 4px rgba(0,0,0,0.18);';
+        btn.addEventListener('click', () => {
+          const on = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(on));
+          const vis = on ? 'visible' : 'none';
+          ['planner-chart-transits', 'planner-chart-chain', 'planner-chart-marks', 'planner-chart-labels']
+            .forEach((id) => map.setLayoutProperty(id, 'visibility', vis));
+          btn.style.background = on ? '#6b3fa0' : 'rgba(255,255,255,0.94)';
+          btn.style.color = on ? '#ffffff' : '#3d1f6b';
+        });
+        map.getContainer().appendChild(btn);
+        const src = map.getSource('planner-chart');
+        if (src) src.setData(gj);
+      })
+      .catch((e) => console.warn('gument chart layer failed', e));
+
     const mapReady = new CustomEvent('planner-map-ready');
     window.dispatchEvent(mapReady);
   });
-  // Gument Passage chart reference layer: fetch once, toggle from a map button.
-  fetch('./data/pilotage/gument-passage.geojson', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((gj) => {
-      if (!gj) return;
-      window.__plannerChartData = gj;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'planner-chart-toggle';
-      btn.setAttribute('aria-pressed', 'false');
-      btn.textContent = 'Gument Passage chart';
-      btn.style.cssText = 'position:absolute;top:12px;left:12px;z-index:6;'
-        + 'padding:6px 10px;border-radius:14px;border:1px solid #b9a7d6;'
-        + 'background:rgba(255,255,255,0.94);color:#3d1f6b;'
-        + 'font:600 12px/1 system-ui,sans-serif;cursor:pointer;'
-        + 'box-shadow:0 1px 4px rgba(0,0,0,0.18);';
-      btn.addEventListener('click', () => {
-        const on = btn.getAttribute('aria-pressed') !== 'true';
-        btn.setAttribute('aria-pressed', String(on));
-        const vis = on ? 'visible' : 'none';
-        ['planner-chart-transits', 'planner-chart-chain', 'planner-chart-marks', 'planner-chart-labels']
-          .forEach((id) => map.setLayoutProperty(id, 'visibility', vis));
-        btn.style.background = on ? '#6b3fa0' : 'rgba(255,255,255,0.94)';
-        btn.style.color = on ? '#ffffff' : '#3d1f6b';
-      });
-      map.getContainer().appendChild(btn);
-      const src = map.getSource('planner-chart');
-      if (src) src.setData(gj);
-    })
-    .catch((e) => console.warn('gument chart layer failed', e));
-
   // Small debug/test hook: read the map + open a segment popup from e2e tests.
   window.__plannerDebug = { map, showSegmentPopup, segmentFactors, state: PLANNER_STATE };
   return map;
