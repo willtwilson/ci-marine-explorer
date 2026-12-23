@@ -1665,7 +1665,10 @@ function addPlannerMap() {
       id: 'planner-pilotage-marks-point', type: 'circle',
       source: 'planner-pilotage-marks',
       paint: {
-        'circle-radius': 4, 'circle-color': '#6b3fa0',
+        'circle-radius': ['match', ['get', 'kind'], 'hazard', 3.2, 'buoy', 4, 4.2],
+        'circle-color': ['match', ['get', 'kind'],
+          'hazard', '#c0392b', 'buoy', '#1f6fb2',
+          'landmark', '#1f7a5a', '#6b3fa0'],
         'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.2,
       },
     });
@@ -1674,13 +1677,14 @@ function addPlannerMap() {
       source: 'planner-pilotage-marks',
       layout: {
         'text-field': ['get', 'name'],
-        'text-size': 11,
+        'text-size': ['match', ['get', 'kind'], 'hazard', 10, 11],
         'text-offset': [0, 0.9],
         'text-anchor': 'top',
         'text-max-width': 10,
       },
       paint: {
-        'text-color': '#3d1f6b',
+        'text-color': ['match', ['get', 'kind'],
+          'hazard', '#8a2418', 'buoy', '#144e7d', 'landmark', '#155a43', '#3d1f6b'],
         'text-halo-color': '#ffffff',
         'text-halo-width': 1.4,
       },
