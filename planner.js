@@ -561,6 +561,34 @@ function segmentBandLabel(score) {
   return 'uncomfortable';
 }
 
+// The two comfort terms dragging this strip's score most at the time the boat
+// is on it (codes come from build_route_segments.py). One popup line, max.
+const FACTOR_LABELS = {
+  s: 'sea height', p: 'steepness', d: 'wave direction', w: 'wind',
+  g: 'gusts', v: 'swell', t: 'wind against tide',
+};
+function segmentFactors(pairId, idx) {
+  const data = PLANNER_STATE.segments;
+  const route = data && data.routes ? data.routes[pairId] : null;
+  const seg = route && route.segments ? route.segments[idx] : null;
+  if (!seg || !Array.isArray(seg.factors) || !seg.factors.length) return null;
+  const depEl = $('departure-time');
+  const depMs = depEl && depEl.value ? new Date(depEl.value).getTime() : Date.now();
+  const speedInput = $('planning-speed');
+  const speed = speedInput && Number(speedInput.value)
+    ? Number(speedInput.value) : PLANNER_CONFIG.planningSpeedKnots;
+  const mid = ((seg.from_nm || 0) + (seg.to_nm || 0)) / 2;
+  const tMs = depMs + (mid / speed) * 3600e3;
+  const bins = data.bins || [];
+  const stepMs = (data.bin_hours || 3) * 3600e3;
+  const bi = Math.max(0, Math.min(bins.length - 1,
+    Math.round((tMs - new Date(bins[0]).getTime()) / stepMs)));
+  const code = String(seg.factors || '').slice(bi * 2, bi * 2 + 2);
+  const labels = [...new Set(code.split('')
+    .map((c) => FACTOR_LABELS[c]).filter(Boolean))];
+  return labels.length ? labels : null;
+}
+
 function showSegmentPopup(lngLat, props) {
   if (!map) return;
   const score = Number(props.score);
@@ -569,6 +597,8 @@ function showSegmentPopup(lngLat, props) {
     ? new Date(PLANNER_STATE.segmentBin).toISOString().slice(11, 16) + 'Z' : '';
   const pair = String(props.pair_id || PLANNER_STATE.segmentPair || '')
     .replace('->', ' \u2192 ');
+  const fac = segmentFactors(String(props.pair_id || PLANNER_STATE.segmentPair || ''),
+    Number(props.idx));
   const from = Number(props.from_nm).toFixed(0);
   const to = Number(props.to_nm).toFixed(0);
   const html = '<div class="seg-pop">'
@@ -577,6 +607,7 @@ function showSegmentPopup(lngLat, props) {
     + `<div class="seg-pop-row">${pair}</div>`
     + `<div class="seg-pop-row">Strip ${from}\u2013${to} nm along the route</div>`
     + (bin ? `<div class="seg-pop-row">Forecast ${bin} · FCT planning score</div>` : '')
+    + (fac ? `<div class="seg-pop-row">Main factors: ${fac.join(' · ')}</div>` : '')
     + '</div>';
   if (segmentPopup) segmentPopup.remove();
   segmentPopup = new maplibregl.Popup({
@@ -1691,6 +1722,8 @@ function addPlannerMap() {
     const mapReady = new CustomEvent('planner-map-ready');
     window.dispatchEvent(mapReady);
   });
+  // Small debug/test hook: read the map + open a segment popup from e2e tests.
+  window.__plannerDebug = { map, showSegmentPopup };
   return map;
 }
 
