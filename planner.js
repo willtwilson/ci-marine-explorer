@@ -1685,49 +1685,6 @@ function addPlannerMap() {
         'text-halo-width': 1.4,
       },
     });
-    // Gument Passage chart reference layer (marks + transit rays) — off by default.
-    map.addSource('planner-chart', {
-      type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    map.addLayer({
-      id: 'planner-chart-transits', type: 'line', source: 'planner-chart',
-      filter: ['==', ['get', 'kind'], 'chart_transit'],
-      layout: { visibility: 'none' },
-      paint: {
-        'line-color': '#6b3fa0', 'line-width': 1.6,
-        'line-dasharray': [2, 2], 'line-opacity': 0.85,
-      },
-    });
-    map.addLayer({
-      id: 'planner-chart-chain', type: 'line', source: 'planner-chart',
-      filter: ['==', ['get', 'kind'], 'chart_chain'],
-      layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
-      paint: {
-        'line-color': '#b2452e', 'line-width': 2.2,
-        'line-dasharray': [0.6, 1.6], 'line-opacity': 0.95,
-      },
-    });
-    map.addLayer({
-      id: 'planner-chart-marks', type: 'circle', source: 'planner-chart',
-      filter: ['==', ['get', 'kind'], 'chart_mark'],
-      layout: { visibility: 'none' },
-      paint: {
-        'circle-radius': 4.5, 'circle-color': '#6b3fa0',
-        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.2,
-      },
-    });
-    map.addLayer({
-      id: 'planner-chart-labels', type: 'symbol', source: 'planner-chart',
-      layout: {
-        visibility: 'none',
-        'text-field': ['coalesce', ['get', 'short'], ['get', 'label']],
-        'text-size': 11, 'text-offset': [0, 0.9], 'text-anchor': 'top',
-        'text-max-width': 9,
-      },
-      paint: {
-        'text-color': '#4a2173', 'text-halo-color': '#ffffff',
-        'text-halo-width': 1.4,
-      },
-    });
     map.addLayer({
       id: 'planner-endpoints', type: 'circle', source: endpointSourceId,
       paint: {
@@ -1765,37 +1722,6 @@ function addPlannerMap() {
         ['Geometry source', 'Canonical #288 public bundle — read-only'],
       ]);
     });
-
-    // Gument Passage chart reference layer: fetch once, toggle from a map button.
-    fetch('./data/pilotage/gument-passage.geojson', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((gj) => {
-        if (!gj) return;
-        window.__plannerChartData = gj;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.id = 'planner-chart-toggle';
-        btn.setAttribute('aria-pressed', 'false');
-        btn.textContent = 'Gument Passage chart';
-        btn.style.cssText = 'position:absolute;top:12px;left:12px;z-index:6;'
-          + 'padding:6px 10px;border-radius:14px;border:1px solid #b9a7d6;'
-          + 'background:rgba(255,255,255,0.94);color:#3d1f6b;'
-          + 'font:600 12px/1 system-ui,sans-serif;cursor:pointer;'
-          + 'box-shadow:0 1px 4px rgba(0,0,0,0.18);';
-        btn.addEventListener('click', () => {
-          const on = btn.getAttribute('aria-pressed') !== 'true';
-          btn.setAttribute('aria-pressed', String(on));
-          const vis = on ? 'visible' : 'none';
-          ['planner-chart-transits', 'planner-chart-chain', 'planner-chart-marks', 'planner-chart-labels']
-            .forEach((id) => map.setLayoutProperty(id, 'visibility', vis));
-          btn.style.background = on ? '#6b3fa0' : 'rgba(255,255,255,0.94)';
-          btn.style.color = on ? '#ffffff' : '#3d1f6b';
-        });
-        map.getContainer().appendChild(btn);
-        const src = map.getSource('planner-chart');
-        if (src) src.setData(gj);
-      })
-      .catch((e) => console.warn('gument chart layer failed', e));
 
     const mapReady = new CustomEvent('planner-map-ready');
     window.dispatchEvent(mapReady);
