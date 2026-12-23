@@ -1775,7 +1775,6 @@ function addPlannerMap() {
     .then((gj) => {
       if (!gj) return;
       window.__plannerChartData = gj;
-      map.getSource('planner-chart').setData(gj);
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.id = 'planner-chart-toggle';
@@ -1796,8 +1795,10 @@ function addPlannerMap() {
         btn.style.color = on ? '#ffffff' : '#3d1f6b';
       });
       map.getContainer().appendChild(btn);
+      const src = map.getSource('planner-chart');
+      if (src) src.setData(gj);
     })
-    .catch(() => {});
+    .catch((e) => console.warn('gument chart layer failed', e));
 
   // Small debug/test hook: read the map + open a segment popup from e2e tests.
   window.__plannerDebug = { map, showSegmentPopup, segmentFactors, state: PLANNER_STATE };
