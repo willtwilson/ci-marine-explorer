@@ -529,7 +529,11 @@ function paintRouteSegments(pairId, departure, speed) {
       map.setLayoutProperty(id, 'visibility', built.feature ? 'none' : 'visible');
     }
   }
-  updateSegmentLegend(!!built.feature, binIdx, bins);
+  const segMean = segs.length
+    ? segs.reduce((a, x) => a + x.score, 0) / segs.length : null;
+  const caption = `${DEPARTURE.mode === 'auto' ? 'auto' : 'manual'} departure `
+    + `${clockHM(depMs)}` + (segMean != null ? ` \u00b7 mean ${segMean.toFixed(0)}` : '');
+  updateSegmentLegend(!!built.feature, binIdx, bins, caption);
   PLANNER_STATE.segmentBin = bins[binIdx] || null;
   PLANNER_STATE.segmentPair = pairId;
   // Invisible wide hit target: one feature per strip so a tap can name it.
@@ -645,7 +649,7 @@ function trafficColour(score) {
 }
 
 // On-map key, so a screenshot explains itself the way a traffic map does.
-function updateSegmentLegend(show, binIdx, bins) {
+function updateSegmentLegend(show, binIdx, bins, caption) {
   if (!map) return;
   let el = document.getElementById('segment-legend');
   if (!show) { if (el) el.hidden = true; return; }
@@ -661,8 +665,9 @@ function updateSegmentLegend(show, binIdx, bins) {
   }
   el.hidden = false;
   const bin = bins && bins[binIdx] ? bins[binIdx].slice(11, 16) + 'Z' : '';
-  el.querySelector('.seg-bin').textContent = bin
-    ? 'departure forecast ' + bin + ' · strips scored at their own ETA' : '';
+  el.querySelector('.seg-bin').textContent = caption
+    ? caption + ' · each strip scored at its ETA'
+    : (bin ? 'departure forecast ' + bin : '');
 }
 
 // ---------------------------------------------------------------------------
@@ -853,6 +858,7 @@ function applyAutoDeparture(fromRoute) {
   if (!res.cands.length) {
     addRow(box, 'Best departure', 'No gate-open daylight slot inside the forecast '
       + 'window — switch to Manual or widen the window.');
+    refreshPassageCheck();
     return;
   }
   const best = res.cands[0];
