@@ -1807,7 +1807,7 @@ async function loadPlannerBundle() {
   // Optional pilotage marks (named leading marks for the offshore reefs).
   let pilotageMarks = null;
   try {
-    const pm = await fetch('./data/pilotage-marks.json', { cache: 'no-store' });
+    const pm = await fetch('./data/pilotage-marks.geojson', { cache: 'no-store' });
     if (pm.ok) pilotageMarks = await pm.json();
   } catch (_e) {
     pilotageMarks = null;
