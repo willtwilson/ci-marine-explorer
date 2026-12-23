@@ -1698,6 +1698,15 @@ function addPlannerMap() {
       },
     });
     map.addLayer({
+      id: 'planner-chart-chain', type: 'line', source: 'planner-chart',
+      filter: ['==', ['get', 'kind'], 'chart_chain'],
+      layout: { visibility: 'none', 'line-cap': 'round', 'line-join': 'round' },
+      paint: {
+        'line-color': '#b2452e', 'line-width': 2.2,
+        'line-dasharray': [0.6, 1.6], 'line-opacity': 0.95,
+      },
+    });
+    map.addLayer({
       id: 'planner-chart-marks', type: 'circle', source: 'planner-chart',
       filter: ['==', ['get', 'kind'], 'chart_mark'],
       layout: { visibility: 'none' },
@@ -1781,7 +1790,7 @@ function addPlannerMap() {
         btn.setAttribute('aria-pressed', String(on));
         if (on) map.getSource('planner-chart').setData(window.__plannerChartData);
         const vis = on ? 'visible' : 'none';
-        ['planner-chart-transits', 'planner-chart-marks', 'planner-chart-labels']
+        ['planner-chart-transits', 'planner-chart-chain', 'planner-chart-marks', 'planner-chart-labels']
           .forEach((id) => map.setLayoutProperty(id, 'visibility', vis));
         btn.style.background = on ? '#6b3fa0' : 'rgba(255,255,255,0.94)';
         btn.style.color = on ? '#ffffff' : '#3d1f6b';
