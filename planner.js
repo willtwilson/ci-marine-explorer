@@ -694,6 +694,44 @@ function clockHM(ms) {
   const d = new Date(ms);
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
+// Sunrise / sunset (civil daylight) for a local calendar date, NOAA sunrise
+// equation at the vessel's departure position. Returns null inside polar
+// day/night.
+function sunTimes(dateStr, lat, lon) {
+  const [y, mo, da] = dateStr.split('-').map(Number);
+  const n = Math.round((Date.UTC(y, mo - 1, da, 12) - Date.UTC(2000, 0, 1, 12)) / 86400000);
+  const rad = Math.PI / 180;
+  const jStar = n - lon / 360;
+  const M = (357.5291 + 0.98560028 * jStar) % 360;
+  const Mr = M * rad;
+  const C = 1.9148 * Math.sin(Mr) + 0.02 * Math.sin(2 * Mr) + 0.0003 * Math.sin(3 * Mr);
+  const lambda = (M + C + 180 + 102.9372) % 360;
+  const lr = lambda * rad;
+  const jTransit = 2451545.0 + jStar + 0.0053 * Math.sin(Mr) - 0.0069 * Math.sin(2 * lr);
+  const sinDec = Math.sin(lr) * Math.sin(23.44 * rad);
+  const cosDec = Math.cos(Math.asin(sinDec));
+  const cosOmega = (Math.sin(-0.833 * rad) - Math.sin(lat * rad) * sinDec)
+    / (Math.cos(lat * rad) * cosDec);
+  if (cosOmega < -1 || cosOmega > 1) return null;
+  const omega = Math.acos(cosOmega) / rad;
+  const toMs = (J) => (J - 2440587.5) * 86400000;
+  return { sunrise: toMs(jTransit - omega / 360), sunset: toMs(jTransit + omega / 360) };
+}
+
+// Departure position for the daylight calc (Jersey, used only for sunrise and
+// sunset — ±1 minute is plenty for a daylight filter).
+function daylightPosition() {
+  const dests = (PLANNER_STATE.bundle && PLANNER_STATE.bundle.destinations) || [];
+  const em = dests.find((d) => d.name === 'Elizabeth Marina');
+  const pt = em && Array.isArray(em.display_point) ? em.display_point : [-2.1172, 49.1816];
+  return { lat: pt[1], lon: pt[0] };
+}
+function daylightFor(ms) {
+  const pos = daylightPosition();
+  const s = sunTimes(localDateStr(new Date(ms)), pos.lat, pos.lon);
+  return s;
+}
+
 function fareLabel(ms) {
   return new Date(ms).toLocaleString('en-GB', {
     weekday: 'short', day: 'numeric', month: 'short',
@@ -750,7 +788,9 @@ function routeComfortAt(pairId, depMs, speedKn) {
     scores.push(s);
   }
   const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
-  return { mean, min: Math.min(...scores), max: Math.max(...scores), scores };
+  const last = route.segments[route.segments.length - 1];
+  return { mean, min: Math.min(...scores), max: Math.max(...scores), scores,
+    totalNm: last.to_nm || 0 };
 }
 
 function departureWindow(kind) {
@@ -779,6 +819,9 @@ function bestDepartures(pairId, windowKind, speedKn) {
   const cands = [];
   let gateMissing = false;
   for (let t = Math.ceil(start / STEP) * STEP; t <= end; t += STEP) {
+    // Civil daylight: the whole passage must fit between sunrise and sunset.
+    const day = daylightFor(t);
+    if (!day) continue;
     let gate = null;
     if (departsEM) {
       const wins = gateWindows(localDateStr(new Date(t)));
@@ -790,7 +833,8 @@ function bestDepartures(pairId, windowKind, speedKn) {
     }
     const c = routeComfortAt(pairId, t, speedKn);
     if (!c) continue;
-    cands.push({ t, gate, ...c });
+    if (t < day.sunrise || t + (c.totalNm / speedKn) * 3600e3 > day.sunset) continue;
+    cands.push({ t, gate, day, ...c });
   }
   cands.sort((a, b) => (b.mean - a.mean) || (b.min - a.min) || (a.t - b.t));
   return { cands, gateMissing };
@@ -807,13 +851,17 @@ function applyAutoDeparture(fromRoute) {
     ? Number(speedInput.value) : PLANNER_CONFIG.planningSpeedKnots;
   const res = bestDepartures(props.pair_id, DEPARTURE.window, speed);
   if (!res.cands.length) {
-    addRow(box, 'Best departure', 'No gate-open slot inside the forecast window — '
-      + 'switch to Manual or widen the window.');
+    addRow(box, 'Best departure', 'No gate-open daylight slot inside the forecast '
+      + 'window — switch to Manual or widen the window.');
     return;
   }
   const best = res.cands[0];
   addRow(box, 'Best departure', `${fareLabel(best.t)} · mean comfort `
     + `${best.mean.toFixed(0)} · worst strip ${best.min.toFixed(0)}`);
+  if (best.day) {
+    addRow(box, 'Civil daylight', `${clockHM(best.day.sunrise)}–${clockHM(best.day.sunset)}`
+      + ' · passage must fit inside it');
+  }
   if (best.gate) {
     addRow(box, 'Gate (St Helier)', `${clockHM(best.gate.openMs)}–${clockHM(best.gate.closeMs)}`
       + ' · Ports of Jersey predicted opening');
