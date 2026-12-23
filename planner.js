@@ -586,7 +586,7 @@ function segmentFactors(pairId, idx) {
   const code = String(seg.factors || '').slice(bi * 2, bi * 2 + 2);
   const labels = [...new Set(code.split('')
     .map((c) => FACTOR_LABELS[c]).filter(Boolean))];
-  return labels.length ? labels : null;
+  return labels.length ? { labels, bin: bins[bi] } : null;
 }
 
 function showSegmentPopup(lngLat, props) {
@@ -597,8 +597,11 @@ function showSegmentPopup(lngLat, props) {
     ? new Date(PLANNER_STATE.segmentBin).toISOString().slice(11, 16) + 'Z' : '';
   const pair = String(props.pair_id || PLANNER_STATE.segmentPair || '')
     .replace('->', ' \u2192 ');
-  const fac = segmentFactors(String(props.pair_id || PLANNER_STATE.segmentPair || ''),
+  const facInfo = segmentFactors(String(props.pair_id || PLANNER_STATE.segmentPair || ''),
     Number(props.idx));
+  const fac = facInfo ? facInfo.labels : null;
+  const facBin = facInfo && facInfo.bin
+    ? new Date(facInfo.bin).toISOString().slice(11, 16) + 'Z' : null;
   const from = Number(props.from_nm).toFixed(0);
   const to = Number(props.to_nm).toFixed(0);
   const html = '<div class="seg-pop">'
@@ -606,7 +609,8 @@ function showSegmentPopup(lngLat, props) {
     + `<strong>${score.toFixed(0)} · ${segmentBandLabel(score)}</strong></div>`
     + `<div class="seg-pop-row">${pair}</div>`
     + `<div class="seg-pop-row">Strip ${from}\u2013${to} nm along the route</div>`
-    + (bin ? `<div class="seg-pop-row">Forecast ${bin} · FCT planning score</div>` : '')
+    + ((facBin || bin)
+      ? `<div class="seg-pop-row">Forecast ${facBin || bin} · FCT planning score</div>` : '')
     + (fac ? `<div class="seg-pop-row">Main factors: ${fac.join(' · ')}</div>` : '')
     + '</div>';
   if (segmentPopup) segmentPopup.remove();
