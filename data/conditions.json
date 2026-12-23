@@ -9,7 +9,7 @@
   },
   "dimensions": {
     "observation": {
-      "age_s": 1639,
+      "age_s": 3445,
       "kind": "observation",
       "labels": {
         "observations_present": true,
@@ -17,9 +17,9 @@
       },
       "model": "EGJJ METAR",
       "notes": "Observed conditions at Jersey Airport (EGJJ) as relayed by alexcliffordweather.je. An airport observation, not a sea state or a forecast for your route.",
-      "observed_at": "2026-12-23T09:50:00.000Z",
+      "observed_at": "2026-12-23T10:20:00.000Z",
       "provider": "alex-clifford-weather",
-      "retrieved_at": "2026-12-23T10:15:02Z",
+      "retrieved_at": "2026-12-23T11:15:01Z",
       "sample": {
         "clouds": [
           {
@@ -28,19 +28,19 @@
             "type": null
           },
           {
-            "baseFt": 1500,
+            "baseFt": 1400,
             "cover": "SCT",
             "type": null
           }
         ],
         "gust_kt": null,
-        "pressure_hpa": 1024,
-        "raw": "METAR EGJJ 230950Z 28014KT 9999 FEW012 SCT015 12/10 Q1024",
+        "pressure_hpa": 1025,
+        "raw": "METAR EGJJ 231020Z 28015KT 9999 FEW012 SCT014 12/10 Q1025",
         "station": "EGJJ",
         "temp_c": 12,
         "visibility_m": 9999,
         "wind_dir_deg": 280,
-        "wind_kt": 14
+        "wind_kt": 15
       },
       "series": [],
       "source": "EGJJ METAR via alexcliffordweather.je — public aviation observation relay; not a marine forecast",
@@ -55,7 +55,7 @@
         "values": "fct"
       },
       "metadata_reason": null,
-      "metadata_retrieved_at": "2026-12-23T10:17:18Z",
+      "metadata_retrieved_at": "2026-12-23T11:17:25Z",
       "metadata_url": "https://marine-api.open-meteo.com/data/meteofrance_wave/static/meta.json",
       "metadata_verified": true,
       "model": "meteofrance_wave",
@@ -70,7 +70,7 @@
         }
       ],
       "request_url": "https://marine-api.open-meteo.com/v1/marine?latitude=49.18&longitude=-2.11&hourly=wave_height,wave_period,wave_direction,swell_wave_height,swell_wave_period,swell_wave_direction,wind_wave_height&models=meteofrance_wave&wind_speed_unit=kn&timezone=UTC&forecast_days=7",
-      "retrieved_at": "2026-12-23T10:17:18Z",
+      "retrieved_at": "2026-12-23T11:17:25Z",
       "sample": {
         "lat": 49.18,
         "lon": -2.11
@@ -2314,7 +2314,7 @@
         "values": "fct"
       },
       "metadata_reason": null,
-      "metadata_retrieved_at": "2026-12-23T10:17:18Z",
+      "metadata_retrieved_at": "2026-12-23T11:17:25Z",
       "metadata_url": "https://api.open-meteo.com/data/meteofrance_arome_france_hd/static/meta.json",
       "metadata_verified": true,
       "model": "meteofrance_arome_france_hd",
@@ -2329,7 +2329,7 @@
         }
       ],
       "request_url": "https://api.open-meteo.com/v1/forecast?latitude=49.18&longitude=-2.11&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&models=meteofrance_arome_france_hd&wind_speed_unit=kn&timezone=UTC&forecast_days=7",
-      "retrieved_at": "2026-12-23T10:17:18Z",
+      "retrieved_at": "2026-12-23T11:17:25Z",
       "sample": {
         "lat": 49.18,
         "lon": -2.11
@@ -3705,7 +3705,7 @@
     "run_stale_intervals": 4,
     "target_refresh": "hourly"
   },
-  "generated_at": "2026-12-23T10:17:18Z",
+  "generated_at": "2026-12-23T11:17:25Z",
   "limitations": "Single explicit provider point; no local interpolation by Hermes (brief §7). Provider-side post-processing/interpolation is not disclosed by the API. Model identity is preserved per series — series from different models are never stitched into one homogeneous forecast. Providers are never averaged.",
   "note": "Weekend weather + sea-state context for the planner. This snapshot is refreshed ONLY by refresh_conditions.py (updates conditions data, never route geometry). Every value is FCT (forecast/model output) from an explicitly named model, with retrieval + model-run timestamps so freshness is auditable. Tide has no approved source and stays unavailable. Planning context only — not a navigation product and not a go/no-go decision.",
   "provenance_policy": {
