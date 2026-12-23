@@ -571,7 +571,7 @@ function segmentFactors(pairId, idx) {
   const data = PLANNER_STATE.segments;
   const route = data && data.routes ? data.routes[pairId] : null;
   const seg = route && route.segments ? route.segments[idx] : null;
-  if (!seg || !Array.isArray(seg.factors) || !seg.factors.length) return null;
+  if (!seg || !seg.factors || !String(seg.factors).length) return null;
   const depEl = $('departure-time');
   const depMs = depEl && depEl.value ? new Date(depEl.value).getTime() : Date.now();
   const speedInput = $('planning-speed');
