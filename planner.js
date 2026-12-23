@@ -719,6 +719,23 @@ function gateWindows(dateStr) {
   return out.length ? out : null;
 }
 
+// Score of one strip at an arbitrary instant, interpolated linearly between
+// the 3 h forecast bins; null when the instant is outside the series.
+function segmentScoreAt(seg, timeMs) {
+  const data = PLANNER_STATE.segments;
+  const bins = (data && data.bins) || [];
+  const stepMs = ((data && data.bin_hours) || 3) * 3600e3;
+  if (!Array.isArray(seg.scores) || !seg.scores.length || !bins.length) return null;
+  const f = (timeMs - new Date(bins[0]).getTime()) / stepMs;
+  if (!(f >= 0) || f > seg.scores.length - 1) return null;
+  const i = Math.min(seg.scores.length - 2, Math.floor(f));
+  const t = f - i;
+  const a = seg.scores[i];
+  const b = seg.scores[i + 1];
+  if (a == null || b == null) return a != null ? a : b;
+  return a + (b - a) * t;
+}
+
 // Route comfort at a departure instant: linear interpolation of each strip's
 // 3 h score series at the time the boat reaches that strip's midpoint.
 function routeComfortAt(pairId, depMs, speedKn) {
