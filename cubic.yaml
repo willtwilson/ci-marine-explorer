@@ -1,0 +1,16 @@
+# cubic configuration — automatic reviews are OFF for every PR on purpose.
+# Free-tier cubic is dispatched deliberately: comment `@cubic-dev-ai review`
+# on a PR when you want a review, and it will run even though these filters
+# suppress the automatic trigger. See https://docs.cubic.dev/configure/cubic-yaml
+version: 1
+
+reviews:
+  enabled: true
+  incremental_commits: false
+  # Suppress automatic review for any PR. PR filters are bypassed by an explicit
+  # `@cubic-dev-ai review` request, so on-demand reviews still work.
+  ignore:
+    head_branches:
+      - '**'
+    pr_titles:
+      - '*'
