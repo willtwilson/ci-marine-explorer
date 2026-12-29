@@ -1401,10 +1401,12 @@ function renderRoute(mapInstance, bundle, origin, destination) {
       geometry: { type: 'Point', coordinates: coords[coords.length - 1] } },
   ];
 
-  mapInstance.getSource(routeSourceId).setData({
-    type: 'FeatureCollection', features: [routeFeature] });
-  mapInstance.getSource(endpointSourceId).setData({
-    type: 'FeatureCollection', features: endpointFeatures });
+  if (mapInstance) {
+    mapInstance.getSource(routeSourceId).setData({
+      type: 'FeatureCollection', features: [routeFeature] });
+    mapInstance.getSource(endpointSourceId).setData({
+      type: 'FeatureCollection', features: endpointFeatures });
+  }
 
   // Metrics from the CANONICAL bundle properties.
   const distanceKm = props.distance_km;
@@ -1440,10 +1442,12 @@ function renderRoute(mapInstance, bundle, origin, destination) {
       && PLANNER_STATE.pilotageMarks.features) || [];
     const routeName = props.src_id === 'Elizabeth Marina'
       ? props.dst_id : props.src_id;
-    mapInstance.getSource('planner-pilotage-marks').setData({
-      type: 'FeatureCollection',
-      features: allMarks.filter((f) => f.properties.route === routeName),
-    });
+    if (mapInstance) {
+      mapInstance.getSource('planner-pilotage-marks').setData({
+        type: 'FeatureCollection',
+        features: allMarks.filter((f) => f.properties.route === routeName),
+      });
+    }
     setText('planner-diagnostic-txt',
       'Pilotage route: waypoints follow the published pilotage notes for this ' +
       'reef, not a graph route. It is a planning sketch — the approach marks, ' +
@@ -1460,11 +1464,13 @@ function renderRoute(mapInstance, bundle, origin, destination) {
   else refreshPassageCheck();
 
   // Fit the camera to the canonical geometry.
-  const bounds = new maplibregl.LngLatBounds();
-  coords.forEach((c) => bounds.extend(c));
-  if (!bounds.isEmpty()) {
-    mapInstance.fitBounds(bounds, {
-      padding: 48, maxZoom: 12, duration: 350 });
+  if (mapInstance) {
+    const bounds = new maplibregl.LngLatBounds();
+    coords.forEach((c) => bounds.extend(c));
+    if (!bounds.isEmpty()) {
+      mapInstance.fitBounds(bounds, {
+        padding: 48, maxZoom: 12, duration: 350 });
+    }
   }
 }
 
@@ -1565,12 +1571,41 @@ function bindPlanner(mapInstance, bundle, external) {
     .map((d) => d.display_point);
   // Guide entries that merely duplicate a routed harbour are dropped; local
   // anchorages (Ouaisne Bay) are kept even though they sit in the same bay.
+  // Overlay box (2026-12-29, mirrors scripts/overlay_bounds.py selection
+  // box): guide destinations inside it are all routed end to end from
+  // Elizabeth Marina in the private overlay, so a near-public duplicate
+  // (Saint Malo - Vauban vs Saint-Malo, Jersey Marina vs Elizabeth Marina,
+  // Sark Moorings vs Sark, ...) is a real destination and must stay listed.
+  const OVERLAY_BOX = { latMin: 48.55, latMax: 49.85, lngMin: -3.15, lngMax: -1.4 };
+  const inOverlayBox = (d) => d.lat >= OVERLAY_BOX.latMin
+    && d.lat <= OVERLAY_BOX.latMax
+    && d.lon >= OVERLAY_BOX.lngMin && d.lon <= OVERLAY_BOX.lngMax;
   const extras = (external && Array.isArray(external.destinations))
-    ? external.destinations.filter((d) => d.local || routedPoints.every((pt) =>
-      haversineKm(pt, [d.lon, d.lat]) / KM_PER_NM >= 2))
+    ? external.destinations.filter((d) => d.local || inOverlayBox(d) ||
+      routedPoints.every((pt) =>
+        haversineKm(pt, [d.lon, d.lat]) / KM_PER_NM >= 2))
       .sort((a, b) => a.name.localeCompare(b.name))
     : [];
   bundle.externalDestinations = extras;
+
+  // Initial camera: fit the WHOLE catalogue extent — routed public destinations
+  // plus every private guide entry (not just the deduped selection). Without
+  // this the planner opens on a Jersey-only view and the overlay's new reaches
+  // (Alderney in the north, Saint-Malo/Saint-Cast/Saint-Quay and the Brittany
+  // marinas in the south) are off-screen by default. Called once at bind time,
+  // before any route rendering; selecting a route re-fits to that route.
+  const homeBounds = new maplibregl.LngLatBounds();
+  supported.forEach((d) => {
+    if (Array.isArray(d.display_point)) homeBounds.extend(d.display_point);
+  });
+  ((external && external.destinations) || []).forEach((d) => {
+    if (Number.isFinite(d.lon) && Number.isFinite(d.lat)) {
+      homeBounds.extend([d.lon, d.lat]);
+    }
+  });
+  if (mapInstance && !homeBounds.isEmpty()) {
+    mapInstance.fitBounds(homeBounds, { padding: 40, maxZoom: 8 });
+  }
 
   // Starting point is always Elizabeth Marina: it is the home berth for this
   // planner, so it is the default rather than merely first alphabetically.
@@ -1595,12 +1630,25 @@ function bindPlanner(mapInstance, bundle, external) {
 // ---------------------------------------------------------------------------
 // Map + boot
 // ---------------------------------------------------------------------------
+function hasWebGL2() {
+  try {
+    const c = document.createElement('canvas');
+    return !!c.getContext('webgl2'); // maplibre-gl v6 needs WebGL2, not WebGL1
+  } catch (e) {
+    return false;
+  }
+}
+
 function addPlannerMap() {
   map = new maplibregl.Map({
     container: 'planner-map',
     style: PLANNER_CONFIG.basemap.styleUrl,
-    center: [-1.95, 49.28],
-    zoom: 8,
+    // Catalogue-extent default view (2026-12-29 overlay): the planner now
+    // reaches Saint-Malo / Saint-Cast / Saint-Quay / Brittany and Alderney, so
+    // a Jersey-centred zoom-8 start cut both ends off. This static view is the
+    // pre-data fallback; bindPlanner() fits the loaded catalogue itself below.
+    center: [-2.28, 49.2],
+    zoom: 7,
     attributionControl: false,
   });
   const back = document.createElement('button');
@@ -1930,6 +1978,20 @@ async function start() {
     renderTides(tides);
     PLANNER_STATE.conditions = conditions;
     PLANNER_STATE.tides = tides;
+    // No WebGL2 (headless browsers, locked-down clients): the selectors,
+    // passage check and conditions tabs still work without a map — only the
+    // Map tab needs the canvas. Say so plainly instead of a dead error page.
+    if (!hasWebGL2()) {
+      errorBox.hidden = false;
+      errorBox.textContent = 'Map rendering unavailable: this browser reports no ' +
+        'WebGL2 support. Routes, passage check and conditions still work here; ' +
+        'the Map tab is disabled.';
+      const mapTab = $('tab-map');
+      if (mapTab) { mapTab.disabled = true; mapTab.setAttribute('aria-disabled', 'true'); }
+      initPlannerTabs();
+      bindPlanner(null, bundle, externalDestinations);
+      return;
+    }
     const plMap = addPlannerMap();
     initPlannerTabs();
     plMap.on('load', () => {
@@ -1944,7 +2006,7 @@ async function start() {
 
 function updateHeader(bundle) {
   const counts = bundle.metadata.counts || {};
-  setText('planner-title', 'Weekend boat planner — A to B');
+  setText('planner-title', 'Route planner — A to B');
   setText('planner-subtitle',
     'Canonical #288 routes over the public bundle — planning aid only');
   setText('planner-meta', `Bundle: ${bundle.metadata.bundle_name || '—'} · ` +
