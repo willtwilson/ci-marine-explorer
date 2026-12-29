@@ -399,7 +399,10 @@ const COMFORT_WEIGHTS = Object.freeze({
   sea_height: 0.26, steepness: 0.14, direction: 0.12, wind: 0.14,
   gust: 0.08, swell: 0.14,
 });
-const AURA_LOA_M = 13.25;
+// Sunseeker Superhawk 43 (Sunseeker spec PDF): LOA incl. pulpit 13.49 m,
+// hull incl. platform 12.45 m. The reference wave height uses the hull — the
+// length that meets a sea (the pulpit/overhang adds no buoyancy).
+const AURA_HULL_M = 12.45;
 
 function comfortRamp(value, good, bad) {
   if (good === bad) return 100;
@@ -411,8 +414,8 @@ function comfortAngle(a, b) {
   return d <= 180 ? d : 360 - d;
 }
 
-function comfortScore(sample, { courseDeg, speedKt, distanceNm, loaM = AURA_LOA_M }) {
-  const ref = 0.09 * loaM;
+function comfortScore(sample, { courseDeg, speedKt, distanceNm, hullM = AURA_HULL_M }) {
+  const ref = 0.09 * hullM;
   const parts = {};
   const add = (k, v) => { if (v != null && Number.isFinite(v)) parts[k] = Math.max(0, Math.min(100, v)); };
 
