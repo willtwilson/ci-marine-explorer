@@ -793,8 +793,8 @@ async function start() {
 
 function updateSummary(metadata, bundle) {
   const counts = metadata.counts || {};
-  document.querySelector('#route-title').textContent = 'Channel Islands marine routes';
-  document.querySelector('#route-subtitle').textContent = 'Planning inspection — public bundle #259';
+  document.querySelector('#route-title').textContent = 'Catalogue inspector';
+  document.querySelector('#route-subtitle').textContent = 'Every route pair in the bundle — QA view, not an operator tool';
   const supported = bundle.routes.features.filter(
     (f) => f.properties.state === 'supported').length;
   setMetric('#metric-routes', `${supported} planned`, `${counts.routes ?? '?'} pairs`);

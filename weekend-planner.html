@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Hermes Weekend Boat Planner — Planning Aid</title>
+  <title>Route planner — Boating</title>
+  <link rel="stylesheet" href="./boating-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.9.0/dist/maplibre-gl.css" />
   <style>
     :root {
@@ -308,7 +309,7 @@
   <main class="shell">
     <aside class="panel" aria-label="Weekend planner controls">
       <div>
-        <p class="eyebrow">Hermes marine planning</p>
+        <p class="eyebrow">Boating</p>
         <h1 id="planner-title">Loading planner…</h1>
         <p class="subtitle" id="planner-subtitle">Canonical A→B planning — public bundle</p>
       </div>
@@ -452,5 +453,6 @@
   </main>
 
   <script type="module" src="./planner.js"></script>
+  <script src="./boating-shell.js" defer></script>
 </body>
 </html>

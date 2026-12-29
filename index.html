@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Hermes Marine Route Explorer — Planning Inspection</title>
+  <title>Catalogue inspector — Boating</title>
+  <link rel="stylesheet" href="./boating-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.9.0/dist/maplibre-gl.css" />
   <style>
     :root {
@@ -189,7 +190,7 @@
   <main class="shell">
     <aside class="panel" aria-label="Planning bundle summary">
       <div>
-        <p class="eyebrow">Hermes marine planning</p>
+        <p class="eyebrow">Boating</p>
         <h1 id="route-title">Loading planning bundle…</h1>
         <p class="subtitle" id="route-subtitle">Planning inspection — sanitized public bundle</p>
       </div>
@@ -253,5 +254,6 @@
   </main>
 
   <script type="module" src="./app.js"></script>
+  <script src="./boating-shell.js" defer></script>
 </body>
 </html>
